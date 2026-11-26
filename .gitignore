@@ -1,0 +1,38 @@
+# BICE LMS repository - gitignore
+# Secrets and environment-specific files are never committed.
+
+# Runtime / environment files
+wp-config.php
+.env
+.env.*
+*.local.php
+
+# Local dev artifacts
+/logs/
+/tmp/
+/runtime/
+/node_modules/
+/vendor/
+*.log
+.DS_Store
+Thumbs.db
+
+# Uploads (content is deployed via hostable/website.zip + database.sql)
+wp-content/uploads/
+!wp-content/uploads/.gitkeep
+
+# Secure media (videos/resources) - deployed to server out-of-band
+wp-content/bice-secure-media/
+
+# Caches and transient junk
+wp-content/cache/
+wp-content/advanced-cache.php
+wp-content/object-cache.php
+wp-content/upgrade/
+wp-content/backup-db/
+*.sql.gz
+
+# OS / editor
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,5 @@
+/* BICE LMS - auth modal enhancements (modal base styles live in the theme). */
+.bice-modal-overlay { z-index: 9999; }
+#bice-auth-submit:disabled { opacity: .7; cursor: wait; }
+.bice-auth-tab { font-family: var(--bice-font-body, sans-serif); }
+.bice-google-btn svg { flex: 0 0 auto; }
