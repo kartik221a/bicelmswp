@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BICE — Admin dashboard</title>
+  <link rel="stylesheet" href="../design-system.css">
+  <style>
+    /* Screen-specific helpers (x- prefix, do not conflict with design system) */
+    .x-side-nav { display: contents; }
+    .x-side-logo { margin-bottom: 14px; }
+    .x-logout { margin-top: auto; }
+    .x-mt { margin-top: 24px; }
+    .x-bar-val { font: 600 11px/1 var(--f-body); color: var(--bice-slate-600); }
+    .bar-col.is-accent .x-bar-val { color: var(--bice-accent-strong); }
+    .x-chart-note { font: 500 13px/1.4 var(--f-body); color: var(--bice-slate-400); margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+<div class="dash-shell">
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="dash-side">
+    <a class="logo x-side-logo" href="01-homepage-desktop.html"><span class="logo__mark">B</span>BICE<em>.</em></a>
+    <div class="dash-side__user">
+      <div class="bice-testimonial__avatar">B</div>
+      <div>
+        <b>BICE Admin</b>
+        <small>admin@bice.in</small>
+      </div>
+    </div>
+    <nav class="x-side-nav" aria-label="Admin navigation">
+      <div class="dash-side__sec">Overview</div>
+      <a class="dash-nav active" href="08-admin-dashboard.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        Analytics
+      </a>
+      <div class="dash-side__sec">Catalog</div>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Courses
+        <span class="count">12</span>
+      </a>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        Add new course
+      </a>
+      <div class="dash-side__sec">Students</div>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Students
+        <span class="count">12k</span>
+      </a>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+        Enrollments
+      </a>
+      <div class="dash-side__sec">Payments</div>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Orders
+        <span class="count">1,284</span>
+      </a>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/></svg>
+        Refunds
+        <span class="count">9</span>
+      </a>
+      <div class="dash-side__sec">System</div>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
+        Certificates
+      </a>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </a>
+      <a class="dash-nav x-logout" href="04-login.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        Log out
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <main class="dash-main">
+
+    <!-- Topbar -->
+    <div class="dash-topbar">
+      <div>
+        <h1>Dashboard overview</h1>
+        <p>November 2026 · Cashfree payments · live data</p>
+      </div>
+      <div class="dash-topbar__actions">
+        <a class="bice-btn bice-btn--ghost bice-btn--sm" href="#">Export CSV</a>
+        <button class="icon-btn" type="button" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+          <span class="dot"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi__label">Revenue</div>
+        <div class="kpi__value">₹8,64,500</div>
+        <div class="kpi__delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          +18.2% vs last month
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">New students</div>
+        <div class="kpi__value">312</div>
+        <div class="kpi__delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          +9.4% vs last month
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Enrollments this month</div>
+        <div class="kpi__value">1,284</div>
+        <div class="kpi__delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          +6.1% vs last month
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Refund rate</div>
+        <div class="kpi__value">0.8%</div>
+        <div class="kpi__delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          -0.2% vs last month
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column zone -->
+    <div class="grid-2col">
+
+      <!-- Revenue chart -->
+      <section class="panel">
+        <div class="panel__head">
+          <h3>Revenue by month</h3>
+          <div class="chart-legend">
+            <span><i style="background:#3B5BDB"></i>UPI</span>
+            <span><i style="background:#F59E0B"></i>Cards</span>
+            <span><i style="background:#64748B"></i>Net banking</span>
+          </div>
+        </div>
+        <div class="panel__body">
+          <div class="bars">
+            <div class="bar-col"><span class="x-bar-val">₹4.2L</span><i style="height:49%"></i><small>Apr</small></div>
+            <div class="bar-col"><span class="x-bar-val">₹5.1L</span><i style="height:59%"></i><small>May</small></div>
+            <div class="bar-col"><span class="x-bar-val">₹4.8L</span><i style="height:56%"></i><small>Jun</small></div>
+            <div class="bar-col"><span class="x-bar-val">₹6.0L</span><i style="height:69%"></i><small>Jul</small></div>
+            <div class="bar-col"><span class="x-bar-val">₹5.6L</span><i style="height:65%"></i><small>Aug</small></div>
+            <div class="bar-col"><span class="x-bar-val">₹6.8L</span><i style="height:79%"></i><small>Sep</small></div>
+            <div class="bar-col"><span class="x-bar-val">₹7.3L</span><i style="height:85%"></i><small>Oct</small></div>
+            <div class="bar-col is-accent"><span class="x-bar-val">₹8.64L</span><i style="height:100%"></i><small>Nov</small></div>
+          </div>
+          <p class="x-chart-note">UPI contributes 62% of collections.</p>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:24px">
+        <div class="panel__head">
+          <h3>Payment method mix</h3>
+          <span class="chip">November</span>
+        </div>
+        <div class="panel__body">
+          <div>
+            <div class="progress-label"><span>UPI</span><span>62% · ₹5.36L</span></div>
+            <div class="progress"><div class="progress__fill" style="width:62%"></div></div>
+          </div>
+          <div style="margin-top:16px">
+            <div class="progress-label"><span>Cards</span><span>27% · ₹2.33L</span></div>
+            <div class="progress"><div class="progress__fill" style="width:27%;background:linear-gradient(90deg,#FBBF24,var(--bice-accent-strong))"></div></div>
+          </div>
+          <div style="margin-top:16px">
+            <div class="progress-label"><span>Net banking</span><span>11% · ₹0.95L</span></div>
+            <div class="progress"><div class="progress__fill" style="width:11%;background:linear-gradient(90deg,#94A3B8,#475569)"></div></div>
+          </div>
+          <p style="font:500 13px/1.5 var(--f-body);color:var(--bice-slate-400);margin-top:16px">Settled to your bank account via Cashfree. Payout cycle T+1 working day.</p>
+        </div>
+      </section>
+
+      <!-- Top courses + needs attention -->
+      <div class="stack">
+
+        <section class="panel">
+          <div class="panel__head">
+            <h3>Top courses this month</h3>
+          </div>
+          <div class="panel__body">
+            <div class="list-row">
+              <div class="list-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              </div>
+              <div>
+                <b>Data Analyst Bootcamp</b>
+                <p>₹2.4L · 312 enrollments</p>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              </div>
+              <div>
+                <b>Power BI Mastery</b>
+                <p>₹2.1L · 268 enrollments</p>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+              </div>
+              <div>
+                <b>Excel Foundations</b>
+                <p>₹1.6L · 421 enrollments</p>
+              </div>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div>
+                <b>SQL for Data Analysis</b>
+                <p>₹0.9L · 197 enrollments</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head">
+            <h3>Needs attention</h3>
+          </div>
+          <div class="panel__body">
+            <div class="list-row">
+              <div class="list-row__icon is-amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/></svg>
+              </div>
+              <div>
+                <b>1 refund request to review</b>
+                <p>Vikram Singh · ₹2,999</p>
+              </div>
+              <time>1h ago</time>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon is-amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              </div>
+              <div>
+                <b>2 lessons awaiting publish</b>
+                <p>Power BI Mastery · Module 5</p>
+              </div>
+              <time>Today</time>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon is-amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <div>
+                <b>Payout of ₹6.4L scheduled tomorrow</b>
+                <p>Cashfree weekly settlement</p>
+              </div>
+              <time>Tomorrow</time>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Recent orders -->
+    <section class="panel x-mt">
+      <div class="panel__head">
+        <h3>Recent orders - Cashfree</h3>
+      </div>
+      <div class="panel__body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Student</th>
+              <th>Course</th>
+              <th>Method</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>CF-20871</b></td>
+              <td>Priya Sharma</td>
+              <td>Power BI Mastery</td>
+              <td><span class="chip">UPI</span></td>
+              <td><b>₹4,999</b></td>
+              <td><span class="status status--paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td><b>CF-20870</b></td>
+              <td>Rahul Mehta</td>
+              <td>Data Analyst Bootcamp</td>
+              <td><span class="chip">Card</span></td>
+              <td><b>₹7,999</b></td>
+              <td><span class="status status--paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td><b>CF-20869</b></td>
+              <td>Ankit Kumar</td>
+              <td>Excel Foundations</td>
+              <td><span class="chip">Net Banking</span></td>
+              <td><b>₹1,499</b></td>
+              <td><span class="status status--pending">Pending</span></td>
+            </tr>
+            <tr>
+              <td><b>CF-20868</b></td>
+              <td>Neha Verma</td>
+              <td>Power Query Deep Dive</td>
+              <td><span class="chip">UPI</span></td>
+              <td><b>₹1,999</b></td>
+              <td><span class="status status--paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td><b>CF-20867</b></td>
+              <td>Vikram Singh</td>
+              <td>Python for Analysts</td>
+              <td><span class="chip">Card</span></td>
+              <td><b>₹2,999</b></td>
+              <td><span class="status status--refunded">Refunded</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

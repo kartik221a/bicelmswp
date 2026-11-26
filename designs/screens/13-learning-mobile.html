@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BICE — Lesson player (mobile)</title>
+<link rel="stylesheet" href="../design-system.css">
+<style>
+  /* 13-learning-mobile — screen-specific styles (x- prefixed) */
+  .x-device-col { display: flex; flex-direction: column; }
+
+  /* Dark top bar + progress strip */
+  .x-dark-head { position: sticky; top: 0; z-index: 40; background: var(--bice-primary-900); }
+  .x-top-row { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px; }
+  .x-top-btn { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.08); border: 0; flex: none; cursor: pointer; }
+  .x-top-title { flex: 1; text-align: center; font: 600 13px/1.2 var(--f-body); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+  .x-top-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: linear-gradient(135deg, #3B5BDB, #6B84E8); color: #fff; font: 700 13px/1 var(--f-display); border: 2px solid rgba(255,255,255,.32); }
+  .x-head-progress { padding: 0 14px 10px; }
+  .x-head-progress small { display: block; font: 600 11px/1 var(--f-body); color: #A9B8E2; margin-bottom: 6px; }
+  .x-head-progress .progress { height: 5px; background: rgba(255,255,255,.16); }
+
+  /* Player stage */
+  .x-stage-mobile { min-height: 200px; overflow: hidden; }
+  .x-stage-mobile .play-btn { width: 56px; height: 56px; border: 0; padding: 0; cursor: pointer; box-shadow: 0 0 0 10px rgba(245,158,11,.18), var(--sh-lg); }
+  .x-stage-mobile .watermark { grid-template-columns: repeat(2, 1fr); }
+  .x-stage-mobile .watermark span { font-size: 10px; }
+  .x-stage-chip { position: absolute; top: 12px; font: 600 11px/1 var(--f-body); color: #E2E8F0; background: rgba(11,18,36,.66); border: 1px solid rgba(255,255,255,.22); border-radius: var(--r-pill); padding: 6px 10px; backdrop-filter: blur(4px); white-space: nowrap; }
+  .x-stage-chip--left { left: 12px; }
+  .x-stage-chip--right { right: 12px; }
+
+  /* Compact player bar */
+  .x-playerbar-mobile { padding: 10px 14px; gap: 10px; }
+  .x-playerbar-mobile .ctrl { width: 30px; height: 30px; }
+  .x-speed { font: 600 12px/1 var(--f-body); color: #CBD5F0; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; padding: 7px 9px; flex: none; }
+
+  /* Lesson body */
+  .x-lesson-body { flex: 1; background: var(--bice-surface); padding: 18px 18px 24px; }
+  .x-lesson-body h1 { font-size: 18px; }
+  .x-lesson-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .x-tabs-scroll { overflow-x: auto; margin: 18px -18px 0; padding: 0 18px; }
+  .x-tabs-scroll .learn-tabs { min-width: max-content; margin-bottom: 16px; }
+  .x-tabs-scroll .learn-tab { white-space: nowrap; flex: none; }
+  .x-overview { font-size: 14.5px; color: var(--bice-slate-600); }
+  .x-panel-title { font: 700 15px/1 var(--f-display); margin-bottom: 4px; }
+
+  /* Sticky bottom actions */
+  .x-actions { position: sticky; bottom: 0; z-index: 30; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border-top: 1px solid var(--bice-border); padding: 12px 18px; box-shadow: 0 -6px 16px rgba(15,31,68,.06); }
+</style>
+</head>
+<body>
+
+<div class="device x-device-col">
+
+  <!-- ================= Dark top bar + progress ================= -->
+  <header class="x-dark-head">
+    <div class="x-top-row">
+      <button class="x-top-btn" type="button" aria-label="Back to course">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+      </button>
+      <div class="x-top-title">Power BI Mastery</div>
+      <div class="x-top-avatar">P</div>
+    </div>
+    <div class="x-head-progress">
+      <small>68% · Lesson 18/26</small>
+      <div class="progress"><div class="progress__fill" style="width:68%"></div></div>
+    </div>
+  </header>
+
+  <!-- ================= Player stage ================= -->
+  <div class="player-stage x-stage-mobile">
+    <div class="watermark">
+      <span>Priya Sharma · pri***@gmail.com</span>
+      <span>Priya Sharma · pri***@gmail.com</span>
+      <span>Priya Sharma · pri***@gmail.com</span>
+      <span>Priya Sharma · pri***@gmail.com</span>
+      <span>Priya Sharma · pri***@gmail.com</span>
+      <span>Priya Sharma · pri***@gmail.com</span>
+    </div>
+    <span class="x-stage-chip x-stage-chip--left">Lesson 18 · 12:36</span>
+    <span class="x-stage-chip x-stage-chip--right">HD</span>
+    <button class="play-btn" type="button" aria-label="Play lesson">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#0F1F44"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+  </div>
+
+  <!-- ================= Compact player bar ================= -->
+  <div class="player-bar x-playerbar-mobile">
+    <span class="time">04:41 / 12:36</span>
+    <div class="progress"><div class="progress__fill"></div></div>
+    <span class="x-speed">1.25x</span>
+    <span class="ctrl" aria-label="Volume">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+    </span>
+    <span class="ctrl" aria-label="Fullscreen">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </span>
+  </div>
+
+  <!-- ================= Lesson body ================= -->
+  <main class="x-lesson-body">
+    <h1>DAX: CALCULATE deep dive</h1>
+    <div class="x-lesson-meta">
+      <div class="cc-meta"><span>Lesson 18 · 12:36 · Module 3</span></div>
+      <span class="badge badge--beginner">Enrolled</span>
+    </div>
+
+    <div class="x-tabs-scroll">
+      <div class="learn-tabs">
+        <a class="learn-tab active" href="#">Overview</a>
+        <a class="learn-tab" href="#">My notes (4)</a>
+        <a class="learn-tab" href="#">Resources (3)</a>
+        <a class="learn-tab" href="#">Discussion (12)</a>
+      </div>
+    </div>
+
+    <p class="x-overview">CALCULATE is the one DAX function every Power BI report depends on. In this lesson we rebuild a Total Sales measure step by step, see exactly how CALCULATE replaces filter context, and sanity-check the result in a matrix visual against the Region slicer.</p>
+
+    <div class="notes-panel">
+      <div class="x-panel-title">My notes</div>
+      <div class="note-row">
+        <time>04:12</time>
+        <span>KEEPFILTERS keeps the filter context on other columns - test it on the Region slicer.</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= Sticky bottom actions ================= -->
+  <div class="x-actions">
+    <a class="bice-btn bice-btn--ghost bice-btn--sm" href="#">← Prev</a>
+    <a class="bice-btn bice-btn--accent bice-btn--sm" href="#">Next lesson →</a>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BICE — Homepage (Mobile 375px)</title>
+<link rel="stylesheet" href="../design-system.css">
+<style>
+  /* x- helpers scoped to the 375px homepage mockup */
+  .x-hit { width: 44px; height: 44px; }
+  .x-header-actions { display: flex; align-items: center; gap: 10px; }
+  .x-burger { width: 44px; height: 44px; border-radius: 12px; background: #fff; border: 1px solid var(--bice-border); display: grid; place-items: center; color: var(--bice-slate-600); cursor: pointer; }
+  .x-hero-title { font-size: 28px; font-weight: 800; letter-spacing: -.01em; color: #fff; margin-top: 18px; }
+  .x-hero-title span { color: #FFC24D; }
+  .x-hero-sub { color: #C7D2F0; font-size: 15px; margin-top: 14px; }
+  .x-hero-cta { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+  .x-trust { display: flex; align-items: center; gap: 12px; margin-top: 24px; font: 500 13px/1.5 var(--f-body); color: #C7D2F0; }
+  .x-stats-wrap { position: relative; z-index: 2; padding: 0 18px; margin-top: -46px; }
+  .x-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .x-stat-card { background: #fff; border: 1px solid var(--bice-border); border-radius: 14px; box-shadow: var(--sh-sm); padding: 16px 10px; }
+  .x-stat-card .stat { padding: 0; }
+  .x-stat-card .stat__num { font-size: 22px; }
+  .x-stat-card .stat__label { font-size: 12px; margin-top: 5px; }
+  .x-bleed { margin: 8px -18px 0; }
+  .x-stack { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+  .x-stack .bice-feature-card { padding: 20px; }
+  .x-cta-band { background:
+      radial-gradient(360px 180px at 92% 0%, rgba(245, 158, 11, .2), transparent 55%),
+      linear-gradient(120deg, #0F1F44, #1E3A8A);
+    border-radius: 20px; padding: 26px 22px; color: #fff; box-shadow: var(--sh-md); }
+  .x-cta-band h2 { color: #fff; font-size: 21px; }
+  .x-cta-band p { color: #C7D2F0; font-size: 14px; margin-top: 8px; }
+  .x-cta-band .bice-btn { margin-top: 18px; }
+  .x-footer { background: var(--bice-primary-900); color: #B6C2E2; padding: 26px 18px 30px; }
+  .x-footer .logo { color: #fff; }
+  .x-footer-about { font-size: 13.5px; margin-top: 12px; }
+  .x-footer-copy { font-size: 12.5px; color: #8FA0CC; border-top: 1px solid rgba(255,255,255,.12); margin-top: 20px; padding-top: 16px; }
+  .m-bottom-nav a { padding: 3px 8px; }
+</style>
+</head>
+<body>
+
+<div class="device">
+
+  <!-- ================= Mobile header ================= -->
+  <header class="m-header">
+    <a class="logo" href="#"><span class="logo__mark">B</span>BICE<em>.</em></a>
+    <div class="x-header-actions">
+      <a class="icon-btn x-hit" href="#" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+      </a>
+      <button class="x-burger" type="button" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= Mobile hero ================= -->
+  <section class="m-hero">
+    <span class="bice-hero__eyebrow">Practical data-skills training</span>
+    <h1 class="x-hero-title">Master Excel, Power Query and <span>Power BI</span></h1>
+    <p class="x-hero-sub">Project-based courses with downloadable notes, practice files and step-by-step video lessons. Learn at your pace, track your progress, and get certified.</p>
+    <div class="x-hero-cta">
+      <a class="bice-btn bice-btn--accent bice-btn--block" href="#">Explore courses
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="bice-btn bice-btn--ghost-w bice-btn--block" href="#">Create free account</a>
+    </div>
+    <div class="x-trust">
+      <div class="avatar-stack"><span>P</span><span>R</span><span>A</span><span>N</span></div>
+      <div>12,000+ learners &middot; 4.8/5 rating</div>
+    </div>
+  </section>
+
+  <!-- ================= Stats (2x2 cards) ================= -->
+  <div class="x-stats-wrap">
+    <div class="x-stat-grid">
+      <div class="x-stat-card"><div class="stat"><div class="stat__num">12,000<em>+</em></div><div class="stat__label">Learners</div></div></div>
+      <div class="x-stat-card"><div class="stat"><div class="stat__num">300<em>+</em></div><div class="stat__label">Lessons</div></div></div>
+      <div class="x-stat-card"><div class="stat"><div class="stat__num">40<em>+</em></div><div class="stat__label">Practice files</div></div></div>
+      <div class="x-stat-card"><div class="stat"><div class="stat__num">4.8<em>/5</em></div><div class="stat__label">Rating</div></div></div>
+    </div>
+  </div>
+
+  <!-- ================= Featured courses ================= -->
+  <section class="m-section">
+    <span class="eyebrow">Featured courses</span>
+    <h2 class="m-h2">Learn the skills employers actually want</h2>
+    <div class="h-scroll x-bleed">
+
+      <article class="bice-course-card">
+        <div class="cc-thumb cc-thumb--pbi">
+          <span class="badge badge--bestseller">Bestseller</span>
+          <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><rect x="6" y="36" width="14" height="24" rx="3" fill="#fff" opacity=".55"/><rect x="28" y="22" width="14" height="38" rx="3" fill="#fff" opacity=".75"/><rect x="50" y="10" width="14" height="50" rx="3" fill="#F59E0B"/><rect x="72" y="28" width="14" height="32" rx="3" fill="#fff" opacity=".4"/></svg>
+          <span class="cc-thumb__chip chip" style="background:rgba(15,31,68,.72);border-color:transparent;color:#fff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>32h
+          </span>
+        </div>
+        <div class="cc-body">
+          <span class="cc-cat">Power BI</span>
+          <h3 class="cc-title">Power BI Mastery: Dashboards &amp; DAX</h3>
+          <div class="cc-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>96 lessons</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>32h</span>
+            <span>Hindi + English</span>
+          </div>
+          <div class="cc-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 (1,842 reviews)</div>
+          <div class="cc-foot">
+            <span class="cc-price">&#8377;4,999<s>&#8377;9,999</s></span>
+            <a class="cc-enrol" href="#">Enrol now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bice-course-card">
+        <div class="cc-thumb cc-thumb--excel">
+          <span class="badge badge--beginner">Beginner</span>
+          <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><rect x="10" y="14" width="76" height="8" rx="3" fill="#fff" opacity=".8"/><rect x="10" y="28" width="56" height="8" rx="3" fill="#fff" opacity=".55"/><rect x="10" y="42" width="66" height="8" rx="3" fill="#fff" opacity=".35"/></svg>
+          <span class="cc-thumb__chip chip" style="background:rgba(15,31,68,.72);border-color:transparent;color:#fff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>18h
+          </span>
+        </div>
+        <div class="cc-body">
+          <span class="cc-cat">Microsoft Excel</span>
+          <h3 class="cc-title">Excel: Foundations to Advanced</h3>
+          <div class="cc-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>62 lessons</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>18h</span>
+            <span>Hindi + English</span>
+          </div>
+          <div class="cc-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.8 (2,104 reviews)</div>
+          <div class="cc-foot">
+            <span class="cc-price">&#8377;1,499<s>&#8377;2,999</s></span>
+            <a class="cc-enrol" href="#">Enrol now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bice-course-card">
+        <div class="cc-thumb cc-thumb--pq">
+          <span class="badge badge--intermediate">Intermediate</span>
+          <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><path d="M8 12h50l-10 14h30l-14 14h32" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><circle cx="8" cy="12" r="6" fill="#F59E0B"/><circle cx="86" cy="40" r="6" fill="#F59E0B"/></svg>
+          <span class="cc-thumb__chip chip" style="background:rgba(15,31,68,.72);border-color:transparent;color:#fff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>14h
+          </span>
+        </div>
+        <div class="cc-body">
+          <span class="cc-cat">Power Query</span>
+          <h3 class="cc-title">Power Query Deep Dive: Clean &amp; Automate Data</h3>
+          <div class="cc-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>48 lessons</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>14h</span>
+            <span>Hindi + English</span>
+          </div>
+          <div class="cc-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.8 (964 reviews)</div>
+          <div class="cc-foot">
+            <span class="cc-price">&#8377;1,999<s>&#8377;3,999</s></span>
+            <a class="cc-enrol" href="#">Enrol now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= Why learn with us ================= -->
+  <section class="m-section">
+    <span class="eyebrow">Why learn with us</span>
+    <h2 class="m-h2">Built for real jobs, not certificates on a wall</h2>
+    <div class="x-stack">
+
+      <div class="bice-feature-card">
+        <div class="bice-feature-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Structured video lessons</h3>
+        <p>Every module builds on the last. Watch in HD, resume where you left off, and revisit any lesson any time.</p>
+      </div>
+
+      <div class="bice-feature-card">
+        <div class="bice-feature-card__icon is-accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>Notes and practice files</h3>
+        <p>Cheat sheets, formula guides and real practice datasets accompany every module.</p>
+      </div>
+
+      <div class="bice-feature-card">
+        <div class="bice-feature-card__icon is-green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1 4 4 0 0 0 4 4M17 6h3a1 1 0 0 1 1 1 4 4 0 0 1-4 4"/></svg></div>
+        <h3>Certificates on completion</h3>
+        <p>Finish quizzes and assignments to earn a verifiable course completion certificate.</p>
+      </div>
+
+      <div class="bice-feature-card">
+        <div class="bice-feature-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 18h6"/><rect x="16" y="9" width="6" height="11" rx="1.5"/></svg></div>
+        <h3>Learn on any device</h3>
+        <p>Desktop, tablet or phone - your dashboard and lessons are fully responsive.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= What students say ================= -->
+  <section class="m-section">
+    <span class="eyebrow">Trusted by learners</span>
+    <h2 class="m-h2">What students say</h2>
+    <div class="x-stack">
+      <div class="bice-testimonial">
+        <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <p class="bice-testimonial__quote">&ldquo;The Power Query course finally made sense of messy reports. The practice files are exactly like my daily work files.&rdquo;</p>
+        <div class="bice-testimonial__who">
+          <span class="bice-testimonial__avatar">P</span>
+          <div><div class="bice-testimonial__name">Priya S.</div><div class="bice-testimonial__role">MIS Analyst</div></div>
+        </div>
+      </div>
+      <a class="bice-btn bice-btn--ghost bice-btn--block" href="#">Read more reviews</a>
+    </div>
+  </section>
+
+  <!-- ================= Compact CTA band ================= -->
+  <section class="m-section">
+    <div class="x-cta-band">
+      <h2>Start learning today</h2>
+      <p>First module of every course is free.</p>
+      <a class="bice-btn bice-btn--accent bice-btn--block" href="#">Create free account</a>
+    </div>
+  </section>
+
+  <!-- ================= Slim footer ================= -->
+  <footer class="x-footer">
+    <a class="logo" href="#"><span class="logo__mark">B</span>BICE<em>.</em></a>
+    <p class="x-footer-about">Practical, project-based training for Indian learners.</p>
+    <div class="pay-pills">
+      <span class="pay-pill">UPI</span>
+      <span class="pay-pill">RuPay</span>
+      <span class="pay-pill">Visa</span>
+      <span class="pay-pill pay-pill--cashfree">Cashfree secured</span>
+    </div>
+    <p class="x-footer-copy">&copy; 2026 BICE. All rights reserved.</p>
+  </footer>
+
+  <!-- ================= Bottom nav ================= -->
+  <nav class="m-bottom-nav">
+    <a href="#" class="active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.8 9-7.3 9 7.3"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Courses</span>
+    </a>
+    <a href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 4.5L12 13 2 8.5z"/><path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11"/></svg>
+      <span>My Learning</span>
+    </a>
+    <a href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1 4 4 0 0 0 4 4M17 6h3a1 1 0 0 1 1 1 4 4 0 0 1-4 4"/></svg>
+      <span>Certificates</span>
+    </a>
+    <a href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-3.5 3.9-5.5 7.5-5.5s6.7 2 7.5 5.5"/></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+</div>
+
+</body>
+</html>

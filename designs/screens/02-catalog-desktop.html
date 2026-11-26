@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BICE — All courses</title>
+<link rel="stylesheet" href="../design-system.css">
+<style>
+  /* Catalog screen-specific styles (x- prefixed) */
+  .x-page-hero { background: var(--bice-surface); border-bottom: 1px solid var(--bice-border); padding: 40px 0 32px; }
+  .x-page-hero h1 { font-size: 34px; margin-top: 16px; }
+  .x-page-hero .x-sub { color: var(--bice-slate-600); margin-top: 10px; max-width: 640px; }
+  .x-light-crumbs .crumbs { color: var(--bice-slate-400); margin-bottom: 0; }
+  .x-light-crumbs .crumbs a:hover { color: var(--bice-primary-500); }
+  .x-light-crumbs .crumbs em { color: var(--bice-ink); }
+  .x-toolbar { display: flex; align-items: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+  .x-search { position: relative; flex: 1 1 260px; max-width: 480px; }
+  .x-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--bice-slate-400); }
+  .x-search .input { padding-left: 42px; }
+  .x-sort-wrap { position: relative; flex: none; }
+  .x-sort { appearance: none; -webkit-appearance: none; font: 500 13px/1 var(--f-body); color: var(--bice-slate-600); background: var(--bice-bg); border: 1px solid var(--bice-border); border-radius: var(--r-pill); padding: 10px 36px 10px 14px; cursor: pointer; outline: none; }
+  .x-sort-wrap svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--bice-slate-400); }
+  .x-count { margin-left: auto; font: 500 13.5px/1 var(--f-body); color: var(--bice-slate-400); }
+  .x-catalog-wrap { padding: 36px 0 8px; }
+  .x-catalog { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
+  .x-filters { display: flex; flex-direction: column; gap: 14px; }
+  .x-filter-top { display: flex; align-items: center; justify-content: space-between; background: var(--bice-surface); border: 1px solid var(--bice-border); border-radius: var(--r-card); padding: 16px 20px; box-shadow: var(--sh-sm); }
+  .x-filter-top b { font: 700 15px/1 var(--f-display); }
+  .x-filter-top a { font: 600 13px/1 var(--f-body); color: var(--bice-primary-500); }
+  .x-fgroup { background: var(--bice-surface); border: 1px solid var(--bice-border); border-radius: var(--r-card); padding: 18px 20px 20px; box-shadow: var(--sh-sm); }
+  .x-fgroup h4 { font: 700 12.5px/1 var(--f-body); letter-spacing: .07em; text-transform: uppercase; color: var(--bice-slate-400); margin-bottom: 14px; }
+  .x-flist { display: flex; flex-direction: column; gap: 12px; }
+  .x-flist .checkbox { font-size: 14.5px; }
+  .x-check { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; flex: none; margin: 0; border: 1.5px solid var(--bice-border); border-radius: 5px; background: #fff; cursor: pointer; position: relative; transition: background .15s ease, border-color .15s ease; }
+  .x-check:hover { border-color: var(--bice-primary-500); }
+  .x-check:checked { background: var(--bice-primary-500); border-color: var(--bice-primary-500); }
+  .x-check:checked::after { content: ""; position: absolute; left: 5px; top: 2px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .x-catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+</style>
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<header class="bice-header">
+  <div class="container bice-header__inner">
+    <a class="logo" href="01-homepage-desktop.html"><span class="logo__mark">B</span>BICE<em>.</em></a>
+    <nav class="bice-nav">
+      <a href="02-catalog-desktop.html" class="active">Courses</a>
+      <a href="#">Resources</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="bice-header__cta">
+      <a class="login-link" href="04-login.html">Log in</a>
+      <a class="bice-btn bice-btn--accent" href="05-register.html">Get started</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Page hero ================= -->
+<section class="x-page-hero x-light-crumbs">
+  <div class="container">
+    <div class="crumbs">
+      <a href="01-homepage-desktop.html">Home</a>
+      <span>/</span>
+      <em>Courses</em>
+    </div>
+    <h1>All courses</h1>
+    <p class="x-sub">Hands-on courses in Excel, Power Query, Power BI, SQL and Python - taught in Hindi + English, with practice files, notes and certificates included.</p>
+    <div class="x-toolbar">
+      <label class="x-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="input" type="text" placeholder="Search courses, e.g. Power BI">
+      </label>
+      <span class="x-sort-wrap">
+        <select class="x-sort" aria-label="Sort courses">
+          <option>Sort: Most popular</option>
+          <option>Sort: Highest rated</option>
+          <option>Sort: Newest first</option>
+          <option>Sort: Price: Low to High</option>
+          <option>Sort: Price: High to Low</option>
+        </select>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </span>
+      <span class="x-count">Showing 6 of 6 courses</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Catalog: filters + grid ================= -->
+<section class="x-catalog-wrap">
+  <div class="container x-catalog">
+
+    <aside class="x-filters">
+      <div class="x-filter-top">
+        <b>Filters</b>
+        <a href="#">Clear all filters</a>
+      </div>
+      <div class="x-fgroup">
+        <h4>Search</h4>
+        <input class="input" type="text" placeholder="e.g. DAX, dashboards">
+      </div>
+      <div class="x-fgroup">
+        <h4>Topic</h4>
+        <div class="x-flist">
+          <label class="checkbox"><input class="x-check" type="checkbox"> Microsoft Excel</label>
+          <label class="checkbox"><input class="x-check" type="checkbox"> Power Query</label>
+          <label class="checkbox"><input class="x-check" type="checkbox" checked> Power BI</label>
+          <label class="checkbox"><input class="x-check" type="checkbox"> SQL</label>
+          <label class="checkbox"><input class="x-check" type="checkbox"> Python</label>
+          <label class="checkbox"><input class="x-check" type="checkbox"> Career tracks</label>
+        </div>
+      </div>
+      <div class="x-fgroup">
+        <h4>Level</h4>
+        <div class="x-flist">
+          <label class="checkbox"><input class="x-check" type="checkbox"> Beginner</label>
+          <label class="checkbox"><input class="x-check" type="checkbox"> Intermediate</label>
+          <label class="checkbox"><input class="x-check" type="checkbox"> All levels</label>
+        </div>
+      </div>
+      <div class="x-fgroup">
+        <h4>Price</h4>
+        <div class="x-flist">
+          <label class="checkbox"><input class="x-check" type="checkbox"> Free</label>
+          <label class="checkbox"><input class="x-check" type="checkbox" checked> Paid</label>
+        </div>
+      </div>
+      <div class="x-fgroup">
+        <h4>Rating</h4>
+        <div class="x-flist">
+          <label class="checkbox"><input class="x-check" type="checkbox"> 4.5+</label>
+          <label class="checkbox"><input class="x-check" type="checkbox"> 4.0+</label>
+        </div>
+      </div>
+    </aside>
+
+    <div class="x-catalog-grid">
+
+      <article class="bice-course-card">
+        <div class="cc-thumb cc-thumb--pbi">
+          <span class="badge badge--bestseller">Bestseller</span>
+          <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><rect x="6" y="36" width="14" height="24" rx="3" fill="#fff" opacity=".55"/><rect x="28" y="22" width="14" height="38" rx="3" fill="#fff" opacity=".75"/><rect x="50" y="10" width="14" height="50" rx="3" fill="#F59E0B"/><rect x="72" y="28" width="14" height="32" rx="3" fill="#fff" opacity=".4"/></svg>
+          <span class="cc-thumb__chip chip" style="background:rgba(15,31,68,.72);border-color:transparent;color:#fff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>32h
+          </span>
+        </div>
+        <div class="cc-body">
+          <span class="cc-cat">Power BI</span>
+          <h3 class="cc-title">Power BI Mastery: Dashboards &amp; DAX</h3>
+          <div class="cc-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>96 lessons</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>32h</span>
+            <span>Hindi + English</span>
+          </div>
+          <div class="cc-rating"><span class="stars">★★★★★</span> 4.9 (1,842 reviews)</div>
+          <div class="cc-foot">
+            <span class="cc-price">₹4,999<s>₹9,999</s></span>
+            <a class="cc-enrol" href="03-course-landing-desktop.html">Enrol now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bice-course-card">
+        <div class="cc-thumb cc-thumb--excel">
+          <span class="badge badge--beginner">Beginner</span>
+          <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><rect x="10" y="14" width="76" height="8" rx="3" fill="#fff" opacity=".8"/><rect x="10" y="28" width="56" height="8" rx="3" fill="#fff" opacity=".55"/><rect x="10" y="42" width="66" height="8" rx="3" fill="#fff" opacity=".35"/></svg>
+          <span class="cc-thumb__chip chip" style="background:rgba(15,31,68,.72);border-color:transparent;color:#fff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>18h
+          </span>
+        </div>
+        <div class="cc-body">
+          <span class="cc-cat">Microsoft Excel</span>
+          <h3 class="cc-title">Excel: Foundations to Advanced</h3>
+          <div class="cc-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>62 lessons</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>18h</span>
+            <span>Hindi + English</span>
+          </div>
+          <div class="cc-rating"><span class="stars">★★★★★</span> 4.8 (2,104 reviews)</div>
+          <div class="cc-foot">
+            <span class="cc-price">₹1,499<s>₹2,999</s></span>
+            <a class="cc-enrol" href="03-course-landing-desktop.html">Enrol now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bice-course-card">
+        <div class="cc-thumb cc-thumb--pq">
+          <span class="badge badge--intermediate">Intermediate</span>
+          <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><path d="M8 12h50l-10 14h30l-14 14h32" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><circle cx="8" cy="12" r="6" fill="#F59E0B"/><circle cx="86" cy="40" r="6" fill="#F59E0B"/></svg>
+          <span class="cc-thumb__chip chip" style="background:rgba(15,31,68,.72);border-color:transparent;color:#fff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>14h
+          </span>
+        </div>
+        <div class="cc-body">
+          <span class="cc-cat">Power Query</span>
+          <h3 class="cc-title">Power Query Deep Dive: Clean &amp; Automate Data</h3>
+          <div class="cc-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>48 lessons</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>14h</span>
+            <span>Hindi + English</span>
+          </div>
+          <div class="cc-rating"><span class="stars">★★★★★</span> 4.8 (964 reviews)</div>
+          <div class="cc-foot">
+            <span class="cc-price">₹1,999<s>₹3,999</s></span>
+            <a class="cc-enrol" href="03-course-landing-desktop.html">Enrol now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bice-course-card">
+        <div class="cc-thumb cc-thumb--sql">
+          <span class="badge badge--beginner">Beginner</span>
+          <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><ellipse cx="48" cy="16" rx="30" ry="10" fill="#fff" opacity=".8"/><path d="M18 16v32c0 5.5 13.4 10 30 10s30-4.5 30-10V16" stroke="#fff" stroke-width="4" fill="none" opacity=".55"/><path d="M18 32c0 5.5 13.4 10 30 10s30-4.5 30-10" stroke="#fff" stroke-width="4" fill="none" opacity=".35"/></svg>
+          <span class="cc-thumb__chip chip" style="background:rgba(15,31,68,.72);border-color:transparent;color:#fff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>16h
+          </span>
+        </div>
+        <div class="cc-body">
+          <span class="cc-cat">SQL</span>
+          <h3 class="cc-title">SQL for Data Analysis</h3>
+          <div class="cc-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>55 lessons</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>16h</span>
+            <span>Hindi + English</span>
+          </div>
+          <div class="cc-rating"><span class="stars">★★★★☆</span> 4.8 (738 reviews)</div>
+          <div class="cc-foot">
+            <span class="cc-price">₹1,799<s>₹3,499</s></span>
+            <a class="cc-enrol" href="03-course-landing-desktop.html">Enrol now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bice-course-card">
+        <div class="cc-thumb cc-thumb--boot">
+          <span class="badge badge--all">All levels</span>
+          <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><path d="M10 52 30 34l18 10 22-26 16 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><circle cx="30" cy="34" r="5" fill="#F59E0B"/><circle cx="70" cy="18" r="5" fill="#F59E0B"/></svg>
+          <span class="cc-thumb__chip chip" style="background:rgba(15,31,68,.72);border-color:transparent;color:#fff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>60h
+          </span>
+        </div>
+        <div class="cc-body">
+          <span class="cc-cat">Career Track</span>
+          <h3 class="cc-title">Data Analyst Bootcamp: Excel to Power BI</h3>
+          <div class="cc-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>180 lessons</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>60h</span>
+            <span>Hindi + English</span>
+          </div>
+          <div class="cc-rating"><span class="stars">★★★★★</span> 4.9 (412 reviews)</div>
+          <div class="cc-foot">
+            <span class="cc-price">₹7,999<s>₹14,999</s></span>
+            <a class="cc-enrol" href="03-course-landing-desktop.html">Enrol now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bice-course-card">
+        <div class="cc-thumb cc-thumb--py">
+          <span class="badge badge--new">New</span>
+          <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><path d="M30 14h24a10 10 0 0 1 0 20H40a10 10 0 0 0 0 20h26" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="30" cy="14" r="6" fill="#F59E0B"/><circle cx="56" cy="54" r="6" fill="#F59E0B"/></svg>
+          <span class="cc-thumb__chip chip" style="background:rgba(15,31,68,.72);border-color:transparent;color:#fff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>22h
+          </span>
+        </div>
+        <div class="cc-body">
+          <span class="cc-cat">Python</span>
+          <h3 class="cc-title">Python for Analysts</h3>
+          <div class="cc-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>70 lessons</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>22h</span>
+            <span>Hindi + English</span>
+          </div>
+          <div class="cc-rating"><span class="stars">★★★★☆</span> 4.8 (126 reviews)</div>
+          <div class="cc-foot">
+            <span class="cc-price">₹2,999<s>₹5,999</s></span>
+            <a class="cc-enrol" href="03-course-landing-desktop.html">Enrol now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="bice-footer">
+  <div class="container">
+    <div class="bice-footer__grid">
+      <div>
+        <a class="logo" href="01-homepage-desktop.html"><span class="logo__mark">B</span>BICE<em>.</em></a>
+        <p class="bice-footer__about">Practical, project-based training in Excel, Power Query, Power BI and SQL for Indian learners. Learn the skills employers actually want.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="02-catalog-desktop.html">All courses</a></li>
+          <li><a href="#">Free resources</a></li>
+          <li><a href="#">Certificates</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Refund policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Payments</h4>
+        <p class="bice-footer__about" style="margin-top:0;margin-bottom:12px">Secure payments via Cashfree. UPI, cards and net banking accepted.</p>
+        <div class="pay-pills">
+          <span class="pay-pill">UPI</span>
+          <span class="pay-pill">RuPay</span>
+          <span class="pay-pill">Visa</span>
+          <span class="pay-pill">Mastercard</span>
+          <span class="pay-pill">Net Banking</span>
+          <span class="pay-pill pay-pill--cashfree">Cashfree secured</span>
+        </div>
+      </div>
+    </div>
+    <div class="bice-footer__bottom">
+      <span>© 2026 BICE. All rights reserved.</span>
+      <span>Made for Indian learners</span>
+      <span><a href="#" style="margin-right:16px">Terms</a><a href="#" style="margin-right:16px">Privacy</a><a href="#">Refunds</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

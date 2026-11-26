@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BICE — Learning interface (tablet)</title>
+<link rel="stylesheet" href="../design-system.css">
+<style>
+  /* 15-learning-tablet — screen-specific styles (x- prefixed) */
+  .x-learn-topbar { padding: 0 20px; gap: 16px; }
+  .x-learn-topbar .learn-topbar__course { max-width: 270px; }
+  .x-learn-topbar .learn-topbar__progress { flex: none; max-width: 200px; margin-left: auto; }
+  .x-top-avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; background: linear-gradient(135deg, #3B5BDB, #6B84E8); color: #fff; font: 700 14px/1 var(--f-display); border: 2px solid rgba(255,255,255,.35); }
+
+  /* Two-column shell: 264px sidebar + player zone */
+  .x-learn-shell { grid-template-columns: 264px 1fr; height: auto; min-height: calc(100vh - 60px); }
+
+  /* Sidebar curriculum */
+  .x-side-back { margin-bottom: 10px; }
+  .x-side-mod { padding: 6px 0; }
+  .x-side-mod + .x-side-mod { border-top: 1px solid var(--bice-border); }
+  .x-side-mod__head { display: flex; align-items: flex-start; gap: 8px; padding: 9px 8px; border-radius: 8px; font: 600 13px/1.4 var(--f-body); color: var(--bice-ink); cursor: pointer; }
+  .x-side-mod__head:hover { background: var(--bice-bg); }
+  .x-side-mod__head small { margin-left: auto; flex: none; font: 600 11.5px/1.4 var(--f-body); color: var(--bice-slate-400); }
+  .x-side-mod__head svg { flex: none; color: var(--bice-primary-500); margin-top: 1px; }
+  .x-les { display: flex; align-items: flex-start; gap: 10px; padding: 8px 8px 8px 13px; border-radius: 8px; font: 500 13px/1.4 var(--f-body); color: var(--bice-slate-600); }
+  .x-les-icon { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex: none; margin-top: 1px; }
+  .x-les-icon--done { background: #D9F5EA; color: #067647; }
+  .x-les-icon--play { background: #FDF0D5; color: var(--bice-accent-strong); }
+  .x-les-icon--lock { background: var(--bice-bg); color: var(--bice-slate-400); border: 1px solid var(--bice-border); }
+  .x-les-name { flex: 1; min-width: 0; }
+  .x-les-time { flex: none; font: 500 11.5px/1.7 var(--f-body); color: var(--bice-slate-400); font-variant-numeric: tabular-nums; }
+  .x-les--locked { opacity: .55; }
+  .x-les--active { background: var(--bice-primary-100); border-left: 3px solid var(--bice-accent); padding-left: 10px; }
+  .x-les--active .x-les-name { font-weight: 700; color: var(--bice-primary-900); }
+  .x-les-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .x-les-chip { font: 700 10px/1 var(--f-body); color: #26200A; background: var(--bice-accent); padding: 4px 8px; border-radius: var(--r-pill); }
+
+  /* Player zone */
+  .x-stage-tablet { min-height: 340px; overflow: hidden; }
+  .x-wm-2col { grid-template-columns: repeat(2, 1fr); }
+  .x-stage-chip { position: absolute; top: 14px; font: 600 11.5px/1 var(--f-body); color: #E2E8F0; background: rgba(11,18,36,.66); border: 1px solid rgba(255,255,255,.22); border-radius: var(--r-pill); padding: 7px 11px; backdrop-filter: blur(4px); white-space: nowrap; }
+  .x-stage-chip--left { left: 14px; }
+  .x-stage-chip--right { right: 14px; }
+  .x-playerbar-tablet { gap: 10px; padding: 12px 16px; }
+  .x-playerbar-tablet .ctrl { width: 30px; height: 30px; }
+  .x-playerbar-tablet .time { font-size: 12px; }
+  .x-speed { font: 600 12px/1 var(--f-body); color: #CBD5F0; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; padding: 7px 9px; flex: none; }
+
+  /* Lesson body */
+  .x-lesson-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .x-tabs-fit { overflow-x: auto; gap: 18px; }
+  .x-tabs-fit .learn-tab { white-space: nowrap; flex: none; }
+  .x-overview { font-size: 14.5px; color: var(--bice-slate-600); }
+  .x-code { margin-top: 16px; background: #0B1224; color: #E2E8F0; border-radius: 12px; padding: 16px 18px; font: 500 13px/1.8 Consolas, 'Courier New', monospace; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+  .x-code__measure { color: #7DD3FC; }
+  .x-code__fn { color: #FFC24D; }
+  .x-code__col { color: #A9B8E2; }
+  .x-code__dim { color: #8FA0CC; }
+  .x-panel-title { font: 700 15px/1 var(--f-display); margin-bottom: 4px; }
+  .x-lesson-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--bice-border); }
+  .x-lesson-nav .bice-btn { font-size: 13.5px; padding: 11px 14px; }
+</style>
+</head>
+<body>
+
+<div class="device">
+
+  <!-- ================= Learn topbar ================= -->
+  <header class="learn-topbar x-learn-topbar">
+    <a class="logo" href="14-course-landing-tablet.html"><span class="logo__mark">B</span>BICE<em>.</em></a>
+    <div class="learn-topbar__course">Power BI Mastery: Dashboards &amp; DAX</div>
+    <div class="learn-topbar__progress">
+      <small>68% complete · Lesson 18 of 26</small>
+      <div class="progress"><div class="progress__fill" style="width:68%"></div></div>
+    </div>
+    <div class="x-top-avatar">P</div>
+  </header>
+
+  <!-- ================= Shell: sidebar + player ================= -->
+  <div class="learn-shell x-learn-shell">
+
+    <!-- Sidebar -->
+    <aside class="learn-side">
+      <a class="learn-side__back x-side-back" href="14-course-landing-tablet.html">← Back to course</a>
+
+      <div class="x-side-mod">
+        <div class="x-side-mod__head">
+          <b>Module 1 · Getting started</b>
+          <small>6/6 done</small>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+
+      <div class="x-side-mod">
+        <div class="x-side-mod__head">
+          <b>Module 2 · Power Query for clean data</b>
+          <small>5/5 done</small>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+
+      <div class="x-side-mod">
+        <div class="x-side-mod__head">
+          <b>Module 3 · Data modelling &amp; DAX</b>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="transform:rotate(180deg)"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="x-les">
+          <span class="x-les-icon x-les-icon--done">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span class="x-les-name">What is DAX?</span>
+          <span class="x-les-time">08:12</span>
+        </div>
+        <div class="x-les">
+          <span class="x-les-icon x-les-icon--done">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span class="x-les-name">Calculated columns vs measures</span>
+          <span class="x-les-time">11:45</span>
+        </div>
+        <div class="x-les">
+          <span class="x-les-icon x-les-icon--done">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span class="x-les-name">Row and filter context</span>
+          <span class="x-les-time">14:20</span>
+        </div>
+        <div class="x-les">
+          <span class="x-les-icon x-les-icon--done">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span class="x-les-name">Introduction to CALCULATE</span>
+          <span class="x-les-time">10:05</span>
+        </div>
+        <div class="x-les x-les--active">
+          <span class="x-les-icon x-les-icon--play">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </span>
+          <div class="x-les-main">
+            <span class="x-les-name">DAX: CALCULATE deep dive</span>
+            <span class="x-les-chip">Now playing</span>
+          </div>
+        </div>
+        <div class="x-les x-les--locked">
+          <span class="x-les-icon x-les-icon--lock">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </span>
+          <span class="x-les-name">Time intelligence functions</span>
+          <span class="x-les-time">16:30</span>
+        </div>
+        <div class="x-les x-les--locked">
+          <span class="x-les-icon x-les-icon--lock">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </span>
+          <span class="x-les-name">CALCULATETABLE &amp; iterators</span>
+          <span class="x-les-time">13:10</span>
+        </div>
+      </div>
+
+      <div class="x-side-mod">
+        <div class="x-side-mod__head">
+          <b>Module 4 · Dashboards, publishing &amp; RLS</b>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--bice-slate-400)"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Player zone -->
+    <div class="player-zone">
+      <div class="player-stage x-stage-tablet">
+        <div class="watermark x-wm-2col">
+          <span>Priya Sharma · pri***@gmail.com</span>
+          <span>Priya Sharma · pri***@gmail.com</span>
+          <span>Priya Sharma · pri***@gmail.com</span>
+          <span>Priya Sharma · pri***@gmail.com</span>
+          <span>Priya Sharma · pri***@gmail.com</span>
+          <span>Priya Sharma · pri***@gmail.com</span>
+        </div>
+        <span class="x-stage-chip x-stage-chip--left">Lesson 18 · CALCULATE deep dive</span>
+        <span class="x-stage-chip x-stage-chip--right">HD 1080p</span>
+        <button class="play-btn" type="button" aria-label="Play lesson">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="#0F1F44"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+      </div>
+
+      <div class="player-bar x-playerbar-tablet">
+        <span class="ctrl accent" aria-label="Play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+        <span class="ctrl" aria-label="Skip back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14L9.5 12z"/><path d="M6 5h2v14H6z"/></svg>
+        </span>
+        <span class="ctrl" aria-label="Skip forward">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l9.5-7z"/><path d="M16 5h2v14h-2z"/></svg>
+        </span>
+        <span class="time">04:41 / 12:36</span>
+        <div class="progress"><div class="progress__fill"></div></div>
+        <span class="ctrl" aria-label="Volume">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+        </span>
+        <span class="x-speed">1.25x</span>
+        <span class="ctrl" aria-label="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.13 1.2.55 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span class="ctrl" aria-label="Fullscreen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        </span>
+      </div>
+
+      <!-- Lesson body -->
+      <main class="learn-body">
+        <div class="lesson-head">
+          <h1>DAX: CALCULATE deep dive</h1>
+          <div class="x-lesson-meta">
+            <div class="cc-meta"><span>Lesson 18 · 12:36 · Module 3</span></div>
+            <span class="badge badge--beginner">Enrolled</span>
+          </div>
+        </div>
+
+        <div class="learn-tabs x-tabs-fit">
+          <a class="learn-tab active" href="#">Overview</a>
+          <a class="learn-tab" href="#">My notes (4)</a>
+          <a class="learn-tab" href="#">Resources (3)</a>
+          <a class="learn-tab" href="#">Discussion (12)</a>
+        </div>
+
+        <p class="x-overview">CALCULATE is the one DAX function every Power BI report depends on. In this lesson we rebuild a Total Sales measure step by step, see exactly how CALCULATE replaces filter context, and sanity-check the result in a matrix visual against the Region slicer.</p>
+
+        <pre class="x-code"><span class="x-code__measure">Sales YTD</span> <span class="x-code__dim">=</span>
+<span class="x-code__fn">CALCULATE</span><span class="x-code__dim">(</span><span class="x-code__measure">[Total Sales]</span><span class="x-code__dim">,</span> <span class="x-code__fn">DATESYTD</span><span class="x-code__dim">(</span><span class="x-code__col">Calendar[Date]</span><span class="x-code__dim">))</span></pre>
+
+        <div class="notes-panel">
+          <div class="x-panel-title">My notes</div>
+          <div class="note-row">
+            <time>09:30</time>
+            <span>DATESYTD resets every January 1 - for a fiscal year ending in March, switch to TOTALYTD with a fiscal calendar table.</span>
+          </div>
+        </div>
+
+        <div class="x-lesson-nav">
+          <a class="bice-btn bice-btn--ghost bice-btn--sm" href="#">← Previous lesson</a>
+          <a class="bice-btn bice-btn--accent bice-btn--sm" href="#">Next lesson: Time intelligence functions →</a>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
