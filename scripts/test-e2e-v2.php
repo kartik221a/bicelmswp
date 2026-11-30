@@ -31,8 +31,8 @@ echo "fresh student: $student_id\n";
 // Paid order.
 $order = wc_create_order( array( 'customer_id' => $student_id, 'status' => 'pending' ) );
 $order->add_product( wc_get_product( 38 ), 1 );
-$order->set_payment_method( 'razorpay' );
-$order->set_payment_method_title( 'Razorpay (UPI)' );
+$order->set_payment_method( 'cashfree' );
+$order->set_payment_method_title( 'Cashfree (UPI)' );
 $order->calculate_totals();
 $order->save();
 $order_id = $order->get_id();
@@ -63,15 +63,24 @@ $n2 = (int) $wpdb->get_var(
 );
 echo "after idempotent repair runs (must be 1): $n2\n";
 
-// Access + playback.
+// Access + playback. Resolve the protected-video lesson of course 18 dynamically.
+$video_lesson = (int) $wpdb->get_var(
+    "SELECT p.ID FROM {$wpdb->posts} p
+     JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_bice_video_id'
+     JOIN {$wpdb->posts} t ON t.ID = p.post_parent AND t.post_type = 'topics'
+     WHERE t.post_parent = 18 AND p.post_status = 'publish'
+     ORDER BY t.menu_order, p.menu_order LIMIT 1"
+);
+echo "video lesson of course 18: $video_lesson\n";
+
 wp_set_current_user( $student_id );
-$can = bice_user_can_access_content( 20, $student_id );
+$can = bice_user_can_access_content( $video_lesson, $student_id );
 echo "student can access paid lesson: " . ( $can ? 'YES' : 'NO (FAIL)' ) . "\n";
 
-$url = BICE_Video_Guard::playback_url( 20, $student_id );
+$url = BICE_Video_Guard::playback_url( $video_lesson, $student_id );
 parse_str( (string) parse_url( $url, PHP_URL_QUERY ), $q );
-$v = bice_verify_token( 'stream', 20, $q['t'] ?? '' );
-echo "playback token valid for lesson 20 + user $student_id: " . ( $v['ok'] && $v['user_id'] === $student_id ? 'YES' : 'NO' ) . "\n";
+$v = bice_verify_token( 'stream', $video_lesson, $q['t'] ?? '' );
+echo "playback token valid for lesson $video_lesson + user $student_id: " . ( $v['ok'] && $v['user_id'] === $student_id ? 'YES' : 'NO' ) . "\n";
 
 // Refund -> revocation.
 $order->update_status( 'refunded' );
@@ -84,7 +93,7 @@ $still = (int) $wpdb->get_var(
 );
 echo "completed enrollments after refund (must be 0): $still\n";
 wp_set_current_user( $student_id );
-$can_after = bice_user_can_access_content( 20, $student_id );
+$can_after = bice_user_can_access_content( 87, $student_id );
 echo "student can access lesson after refund: " . ( $can_after ? 'YES (SECURITY BUG!)' : 'NO (correct)' ) . "\n";
 
 echo "\n== done ==\n";

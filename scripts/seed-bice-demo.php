@@ -145,11 +145,25 @@ $course_ef = bice_seed_course( array(
 
 /* ---------- 4. Lessons ---------- */
 function bice_seed_lessons( $course_id, $titles ) {
+	// Courses seeded with a full modular curriculum elsewhere are left alone.
+	$existing = new WP_Query( array(
+		'post_type'      => 'lesson',
+		'post_status'    => 'publish',
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+		'meta_query'     => array(
+			array( 'key' => '_tutor_course_id_for_lessons', 'value' => (int) $course_id ),
+		),
+	) );
+	if ( $existing->found_posts ) {
+		echo "  course {$course_id} already has curriculum - skipping flat lessons\n";
+		return;
+	}
 	if ( ! $course_id ) {
 		return;
 	}
 	$have = get_posts( array(
-		'post_type'      => 'tutor_lesson',
+		'post_type'      => 'lesson',
 		'posts_per_page' => 1,
 		'fields'         => 'ids',
 		'meta_key'       => '_tutor_course_id_for_lessons',
@@ -165,7 +179,7 @@ function bice_seed_lessons( $course_id, $titles ) {
 		$lesson_id = wp_insert_post( array(
 			'post_title'   => $title,
 			'post_status'  => 'publish',
-			'post_type'    => 'tutor_lesson',
+			'post_type'    => 'lesson',
 			'post_content' => 'Lesson content goes here. Watch the walkthrough, follow along with the worksheet, and post your result to the cohort discussion for feedback.',
 			'menu_order'   => $order,
 		) );

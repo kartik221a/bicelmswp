@@ -21,8 +21,30 @@ function bice_is_tutor_active() {
  * Count lessons of a course directly from Tutor lesson posts (no fragile APIs).
  */
 function bice_course_lessons_count( $course_id ) {
+	// Tutor 4: lessons/quizzes hang off topic posts under the course.
+	$topics = get_posts( array(
+		'post_type'      => 'topics',
+		'post_parent'    => (int) $course_id,
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'fields'         => 'ids',
+	) );
+
+	if ( $topics ) {
+		$q = new WP_Query( array(
+			'post_type'       => array( 'lesson', 'tutor_quiz', 'tutor_assignments' ),
+			'post_parent__in' => $topics,
+			'post_status'     => array( 'publish', 'inherit' ),
+			'posts_per_page'  => -1,
+			'fields'          => 'ids',
+			'no_found_rows'   => false,
+		) );
+		return (int) $q->found_posts;
+	}
+
+	// Legacy Tutor meta fallback.
 	$q = new WP_Query( array(
-		'post_type'      => 'tutor_lesson',
+		'post_type'      => 'lesson',
 		'post_status'    => array( 'publish', 'inherit' ),
 		'posts_per_page' => -1,
 		'fields'         => 'ids',

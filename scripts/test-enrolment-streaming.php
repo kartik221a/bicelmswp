@@ -11,17 +11,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 echo "== BICE enrolment + streaming e2e tests ==\n";
 
-$student_id = 3;
+// Fresh student each run so Tutor's in-process cache cannot leak results
+// from the "before payment" check into the "after payment" check.
+$student_id = wp_insert_user( array(
+    'user_login'   => 'stream_e2e_' . time(),
+    'user_email'   => 'stream-e2e-' . time() . '@bice-learning.local',
+    'user_pass'    => wp_generate_password( 20 ),
+    'display_name' => 'Stream E2E',
+    'role'         => 'subscriber',
+) );
 $excel_id   = 18; // paid course
-$lesson_id  = 20; // lesson with secure video v1 (course 18)
+global $wpdb;
+$lesson_id = (int) $wpdb->get_var(
+    "SELECT p.ID FROM {$wpdb->posts} p
+     JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_bice_video_id'
+     JOIN {$wpdb->posts} t ON t.ID = p.post_parent AND t.post_type = 'topics'
+     WHERE t.post_parent = {$excel_id} AND p.post_status = 'publish'
+     ORDER BY t.menu_order, p.menu_order LIMIT 1"
+);
+echo "fresh student: $student_id\n";
 
 /* ---------------------------------------------------------------
  * 1. WooCommerce order -> enrolment
  * ------------------------------------------------------------- */
 $order = wc_create_order( array( 'customer_id' => $student_id, 'status' => 'pending' ) );
 $order->add_product( wc_get_product( 38 ), 1 );
-$order->set_payment_method( 'razorpay' );
-$order->set_payment_method_title( 'Razorpay (UPI)' );
+$order->set_payment_method( 'cashfree' );
+$order->set_payment_method_title( 'Cashfree (UPI)' );
 $order->calculate_totals();
 $order->save();
 $order_id = $order->get_id();
@@ -35,8 +51,14 @@ $status_handler = 'BICE_Enrolment::on_order_paid';
 $order->update_status( 'processing' );
 $order->update_status( 'completed' );
 
-$enrolled = tutor_utils()->is_enrolled( $excel_id, $student_id );
-echo "enrolled after completed order: " . ( $enrolled && is_object( $enrolled ) ? 'YES (enrollment #' . $enrolled->ID . ')' : 'NO (FAIL)' ) . "\n";
+// Direct SQL (tutor_utils()->is_enrolled caches per-process and would return
+// the pre-payment negative result even after enrolment).
+global $wpdb;
+$enrolled_id = (int) $wpdb->get_var( $wpdb->prepare(
+    "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'tutor_enrolled' AND post_parent = %d AND post_author = %d AND post_status = 'completed'",
+    $excel_id, $student_id
+) );
+echo "enrolled after completed order: " . ( $enrolled_id ? 'YES (enrollment #' . $enrolled_id . ')' : 'NO (FAIL)' ) . "\n";
 
 // Audit log entries?
 global $wpdb;
@@ -61,20 +83,22 @@ $token = $url_parts['t'] ?? '';
 $v = bice_verify_token( 'stream', $lesson_id, $token );
 echo "token verifies (same lesson): " . ( $v['ok'] ? 'YES user=' . $v['user_id'] : 'NO ' . $v['reason'] ) . "\n";
 
-$other_lesson = 44; // Power BI course lesson (not purchased)
+$other_lesson = 93; // Power BI course lesson (not purchased)
 $v2 = bice_verify_token( 'stream', $other_lesson, $token );
 echo "token on DIFFERENT lesson: " . ( $v2['ok'] ? 'ACCEPTED (SECURITY BUG!)' : 'rejected (correct)' ) . "\n";
 
-// Admin-signed token should not work for another user.
+// A token minted for user A must NOT verify inside user B's session
+// (binding comes from the logged-in session, never from the token).
 $admin_id  = 1;
 $admin_tok = bice_sign_token( 'stream', $lesson_id, $admin_id, 600 );
 $v3        = bice_verify_token( 'stream', $lesson_id, $admin_tok );
-echo "admin token bound to admin id: " . ( $v3['ok'] && 1 === $v3['user_id'] ? 'YES' : 'NO' ) . "\n";
+echo "admin token rejected in student session: " . ( ! $v3['ok'] ? 'YES (correct)' : 'ACCEPTED (SECURITY BUG!)' ) . "\n";
 
 /* ---------------------------------------------------------------
  * 3. Expired token rejected
  * ------------------------------------------------------------- */
-$expired_token = bice_sign_token( 'stream', $lesson_id, $student_id, -10 );
+$expired_token = bice_sign_token( 'stream', $lesson_id, $student_id, 1 );
+sleep( 2 );
 $v4 = bice_verify_token( 'stream', $lesson_id, $expired_token );
 echo "expired token: " . ( ! $v4['ok'] && 'expired' === $v4['reason'] ? 'rejected (correct)' : 'ACCEPTED (BUG)' ) . "\n";
 

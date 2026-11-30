@@ -214,6 +214,10 @@ function bice_fa_route_token( WP_REST_Request $request ) {
 
 	$claims = bice_fa_verify_id_token( $token );
 	if ( is_wp_error( $claims ) ) {
+		// Normalize malformed/invalid tokens to a client-side rejection.
+		if ( ! $claims->get_error_data( 'status' ) ) {
+			$claims->add_data( array( 'status' => 403 ) );
+		}
 		return $claims;
 	}
 

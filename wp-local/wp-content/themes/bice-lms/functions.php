@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         exit;
 }
 
-define( 'BICE_THEME_VERSION', '1.0.0' );
+define( 'BICE_THEME_VERSION', '1.1.0' );
 define( 'BICE_THEME_DIR', get_template_directory() );
 define( 'BICE_THEME_URI', get_template_directory_uri() );
 

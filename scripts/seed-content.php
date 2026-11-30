@@ -52,7 +52,7 @@ echo "categories: " . implode( ', ', $cat_ids ) . "\n";
 /* ---------------------------------------------------------------
  * 2. Secure video registry (files already in secure dir)
  * ------------------------------------------------------------- */
-$video_dir = BICE_SECURE_VIDEO_DIR;
+$video_dir = bice_secure_media_dir() . '/videos';
 $videos    = get_option( 'bice_video_registry', array() );
 
 $seed_videos = array(
@@ -113,8 +113,29 @@ function bice_seed_course( array $data ): int {
 
         wp_set_object_terms( $course_id, array( (int) $data['category_id'] ), 'course-category' );
 
+        bice_seed_curriculum_topics( $course_id, $data['topics'] );
+
+        return $course_id;
+}
+
+/**
+ * Idempotent modular curriculum seeder for one course (Tutor 4 post types:
+ * topics -> lesson/tutor_quiz, parent-chain links). Safe to run repeatedly.
+ */
+function bice_seed_curriculum_topics( int $course_id, array $topics ): void {
+	$already = get_posts( array(
+		'post_type'      => 'topics',
+		'post_parent'    => $course_id,
+		'post_status'    => 'publish',
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+	) );
+	if ( $already ) {
+		echo "  course {$course_id} already has topics - skipping\n";
+		return;
+	}
         $topic_order = 0;
-        foreach ( $data['topics'] as $topic_data ) {
+        foreach ( $topics as $topic_data ) {
                 $topic_id = (int) wp_insert_post( array(
                         'post_type'    => 'topics',
                         'post_parent'  => $course_id,
@@ -167,15 +188,13 @@ function bice_seed_course( array $data ): int {
                 }
         }
 
-        return $course_id;
 }
 
 /* ---------------------------------------------------------------
  * 4. Course 1: Advanced Microsoft Excel (PAID)
  * ------------------------------------------------------------- */
 $excel = get_posts( array( 'post_type' => 'courses', 'name' => 'advanced-microsoft-excel', 'posts_per_page' => 1 ) );
-if ( empty( $excel ) ) {
-        $excel_id = bice_seed_course( array(
+$excel_data = array(
                 'title'       => 'Advanced Microsoft Excel: Zero to Analyst',
                 'slug'        => 'advanced-microsoft-excel',
                 'category_id' => $cat_ids['MS Excel'],
@@ -248,7 +267,10 @@ if ( empty( $excel ) ) {
                                 ),
                         ),
                 ),
-        ) );
+);
+
+if ( empty( $excel ) ) {
+        $excel_id = bice_seed_course( $excel_data );
 
         // WooCommerce product for the paid course.
         $product = new WC_Product_Simple();
@@ -268,12 +290,18 @@ if ( empty( $excel ) ) {
         echo "excel course exists: $excel_id\n";
 }
 
+// Curriculum runs for both fresh and existing courses (idempotent).
+bice_seed_curriculum_topics( $excel_id, $excel_data['topics'] );
+
+// Course meta (idempotent).
+update_post_meta( $excel_id, '_tutor_course_price_type', 'paid' );
+update_post_meta( $excel_id, '_tutor_course_duration', array( 'hours' => 9, 'minutes' => 30 ) );
+
 /* ---------------------------------------------------------------
  * 5. Course 2: Power BI Foundations (FREE)
  * ------------------------------------------------------------- */
 $pbi = get_posts( array( 'post_type' => 'courses', 'name' => 'power-bi-foundations', 'posts_per_page' => 1 ) );
-if ( empty( $pbi ) ) {
-        $pbi_id = bice_seed_course( array(
+$pbi_data = array(
                 'title'       => 'Power BI Foundations (Free Starter Course)',
                 'slug'        => 'power-bi-foundations',
                 'category_id' => $cat_ids['Power BI'],
@@ -322,17 +350,25 @@ if ( empty( $pbi ) ) {
                                 'quiz' => array( 'title' => 'Power BI foundations wrap-up quiz' ),
                         ),
                 ),
-        ) );
+);
 
+if ( empty( $pbi ) ) {
+        $pbi_id = bice_seed_course( $pbi_data );
         echo "power bi course: $pbi_id\n";
-
-        // Enroll the demo student in the free course (Tutor native path).
-        $enrolled = EnrollmentModel::do_enroll( $pbi_id, 0, $student_id );
-        echo "demo student enrolled in free course: " . ( $enrolled ? 'yes (#' . $enrolled . ')' : 'failed' ) . "\n";
 } else {
         $pbi_id = (int) $pbi[0]->ID;
         echo "power bi course exists: $pbi_id\n";
 }
+
+// Curriculum runs for both fresh and existing courses (idempotent).
+bice_seed_curriculum_topics( $pbi_id, $pbi_data['topics'] );
+
+update_post_meta( $pbi_id, '_tutor_course_price_type', 'free' );
+update_post_meta( $pbi_id, '_tutor_course_duration', array( 'hours' => 2, 'minutes' => 40 ) );
+
+// Enroll the demo student in the free course (Tutor native path).
+$enrolled = \Tutor\Models\EnrollmentModel::do_enroll( $pbi_id, 0, $student_id );
+echo "demo student enrolled in free course: " . ( $enrolled ? 'yes (#' . $enrolled . ')' : 'failed' ) . "\n";
 
 /* ---------------------------------------------------------------
  * 6. Marketing pages

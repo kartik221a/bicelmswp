@@ -25,6 +25,8 @@ wp-local/wp-content/themes/*
 !wp-local/wp-content/themes/bice-lms/
 wp-local/wp-content/plugins/*
 !wp-local/wp-content/plugins/bice-firebase-auth
+!wp-local/wp-content/plugins/bice-core
+!wp-local/wp-content/plugins/cashfree
 wp-local/wp-content/uploads/
 wp-local/wp-content/upgrade/
 wp-local/wp-content/elementor/

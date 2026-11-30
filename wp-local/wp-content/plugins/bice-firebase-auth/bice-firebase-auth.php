@@ -3,7 +3,7 @@
  * Plugin Name: BICE Firebase Auth
  * Plugin URI: https://github.com/kartik221a/bicelmswp
  * Description: Firebase Authentication for the BICE LMS WordPress theme. Email/password + Google sign-in via Firebase, automatic WordPress user sync, password reset. Pairs with the BICE LMS theme auth page.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: BICE Web
  * License: GPL v2 or later
  * Text Domain: bice-firebase-auth
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BICE_FA_VERSION', '1.0.0' );
+define( 'BICE_FA_VERSION', '1.0.1' );
 define( 'BICE_FA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BICE_FA_URL', plugin_dir_url( __FILE__ ) );
 
