@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BICE — Student dashboard</title>
+  <link rel="stylesheet" href="../design-system.css">
+  <style>
+    /* Screen-specific helpers (x- prefix, do not conflict with design system) */
+    .x-side-nav { display: contents; }
+    .x-side-logo { margin-bottom: 14px; }
+    .x-logout { margin-top: auto; }
+    .x-mt { margin-top: 24px; }
+  </style>
+</head>
+<body>
+
+<div class="dash-shell">
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="dash-side">
+    <a class="logo x-side-logo" href="01-homepage-desktop.html"><span class="logo__mark">B</span>BICE<em>.</em></a>
+    <div class="dash-side__user">
+      <div class="bice-testimonial__avatar">P</div>
+      <div>
+        <b>Priya Sharma</b>
+        <small>priya.s@gmail.com</small>
+      </div>
+    </div>
+    <nav class="x-side-nav" aria-label="Student navigation">
+      <div class="dash-side__sec">Learn</div>
+      <a class="dash-nav active" href="06-student-dashboard.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        My courses
+      </a>
+      <a class="dash-nav" href="02-catalog-desktop.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88z"/></svg>
+        Explore courses
+      </a>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Wishlist
+      </a>
+      <div class="dash-side__sec">Progress</div>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
+        Certificates
+      </a>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+        Notifications
+        <span class="count">3</span>
+      </a>
+      <a class="dash-nav" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </a>
+      <a class="dash-nav x-logout" href="04-login.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        Log out
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <main class="dash-main">
+
+    <!-- Topbar -->
+    <div class="dash-topbar">
+      <div>
+        <h1>Good evening, Priya</h1>
+        <p>You're 68% through Power BI Mastery - keep the streak going!</p>
+      </div>
+      <div class="dash-topbar__actions">
+        <button class="icon-btn" type="button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+          <span class="dot"></span>
+        </button>
+        <a class="bice-btn bice-btn--accent bice-btn--sm" href="02-catalog-desktop.html">Browse courses</a>
+      </div>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi__label">In progress</div>
+        <div class="kpi__value">3</div>
+        <div class="kpi__delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          +1 course this month
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Completed</div>
+        <div class="kpi__value">1</div>
+        <div class="kpi__delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          First certificate earned
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Hours this week</div>
+        <div class="kpi__value">6.5</div>
+        <div class="kpi__delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          2h more than last week
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Certificates</div>
+        <div class="kpi__value">1</div>
+        <div class="kpi__delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          Ready to download
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column zone -->
+    <div class="grid-2col">
+
+      <!-- Continue learning -->
+      <section class="panel">
+        <div class="panel__head">
+          <h3>Continue learning</h3>
+          <a href="#">View all</a>
+        </div>
+        <div class="panel__body stack">
+
+          <article class="course-progress">
+            <div class="cp-thumb cc-thumb--pbi">
+              <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><rect x="6" y="36" width="14" height="24" rx="3" fill="#fff" opacity=".55"/><rect x="28" y="22" width="14" height="38" rx="3" fill="#fff" opacity=".75"/><rect x="50" y="10" width="14" height="50" rx="3" fill="#F59E0B"/><rect x="72" y="28" width="14" height="32" rx="3" fill="#fff" opacity=".4"/></svg>
+            </div>
+            <div class="cp-body">
+              <h4>Power BI Mastery: Dashboards &amp; DAX</h4>
+              <div class="cc-meta"><span>Lesson 18 of 96 · 32h total</span></div>
+              <div class="progress-label"><span>68% complete</span></div>
+              <div class="progress"><div class="progress__fill" style="width:68%"></div></div>
+            </div>
+            <a class="bice-btn bice-btn--accent bice-btn--sm cp-cta" href="#">Resume</a>
+          </article>
+
+          <article class="course-progress">
+            <div class="cp-thumb cc-thumb--sql">
+              <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><rect x="6" y="36" width="14" height="24" rx="3" fill="#fff" opacity=".55"/><rect x="28" y="22" width="14" height="38" rx="3" fill="#fff" opacity=".75"/><rect x="50" y="10" width="14" height="50" rx="3" fill="#F59E0B"/><rect x="72" y="28" width="14" height="32" rx="3" fill="#fff" opacity=".4"/></svg>
+            </div>
+            <div class="cp-body">
+              <h4>SQL for Data Analysis</h4>
+              <div class="cc-meta"><span>Lesson 6 of 55 · 16h total</span></div>
+              <div class="progress-label"><span>24% complete</span></div>
+              <div class="progress"><div class="progress__fill" style="width:24%"></div></div>
+            </div>
+            <a class="bice-btn bice-btn--ghost bice-btn--sm cp-cta" href="#">Resume</a>
+          </article>
+
+          <article class="course-progress">
+            <div class="cp-thumb cc-thumb--pq">
+              <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><rect x="6" y="36" width="14" height="24" rx="3" fill="#fff" opacity=".55"/><rect x="28" y="22" width="14" height="38" rx="3" fill="#fff" opacity=".75"/><rect x="50" y="10" width="14" height="50" rx="3" fill="#F59E0B"/><rect x="72" y="28" width="14" height="32" rx="3" fill="#fff" opacity=".4"/></svg>
+            </div>
+            <div class="cp-body">
+              <h4>Power Query Deep Dive</h4>
+              <div class="cc-meta"><span>Lesson 2 of 48 · 14h total</span></div>
+              <div class="progress-label"><span>12% complete</span></div>
+              <div class="progress"><div class="progress__fill" style="width:12%"></div></div>
+            </div>
+            <a class="bice-btn bice-btn--ghost bice-btn--sm cp-cta" href="#">Resume</a>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:24px">
+        <div class="panel__head">
+          <h3>This week's goal</h3>
+          <a href="#">Change goal</a>
+        </div>
+        <div class="panel__body">
+          <div class="progress-label"><span>Watch time</span><span><b style="color:var(--bice-ink)">6.5h</b> / 8h</span></div>
+          <div class="progress"><div class="progress__fill" style="width:81%"></div></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <span class="badge badge--bestseller">5-day streak</span>
+            <span style="font:500 13.5px/1.5 var(--f-body);color:var(--bice-slate-600)">2 more lessons to earn the "Consistent Learner" badge</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Activity + notifications -->
+      <div class="stack">
+
+        <section class="panel">
+          <div class="panel__head">
+            <h3>Recent activity</h3>
+          </div>
+          <div class="panel__body">
+            <div class="list-row">
+              <div class="list-row__icon is-green">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1 4 4 0 0 0 4 4M17 6h3a1 1 0 0 1 1 1 4 4 0 0 1-4 4"/></svg>
+              </div>
+              <div>
+                <b>Certificate earned - Excel: Foundations to Advanced</b>
+                <p>BICE-CERT-2841 · verifiable link</p>
+              </div>
+              <time>2 days ago</time>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <div>
+                <b>New lesson in Power BI Mastery</b>
+                <p>Module 4: Publishing &amp; RLS is live</p>
+              </div>
+              <time>3 days ago</time>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon is-amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              </div>
+              <div>
+                <b>Quiz passed - Power Query Module 1</b>
+                <p>Score 92% · 18/20 correct</p>
+              </div>
+              <time>5 days ago</time>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+              </div>
+              <div>
+                <b>Receipt for SQL for Data Analysis</b>
+                <p>₹1,799 paid via UPI · Cashfree</p>
+              </div>
+              <time>1 week ago</time>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head">
+            <h3>Notifications</h3>
+          </div>
+          <div class="panel__body">
+            <div class="list-row">
+              <div class="list-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </div>
+              <div>
+                <b>Live Q&amp;A session this Saturday 6 PM IST</b>
+              </div>
+              <time>1 day ago</time>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon is-green">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              </div>
+              <div>
+                <b>Your certificate is ready to download</b>
+              </div>
+              <time>2 days ago</time>
+            </div>
+            <div class="list-row">
+              <div class="list-row__icon is-amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.58 8.58a2 2 0 0 0 2.83 0l6.83-6.83a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+              </div>
+              <div>
+                <b>Launch offer: 50% off Power BI Mastery ends soon</b>
+              </div>
+              <time>4 days ago</time>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Completed courses -->
+    <section class="panel x-mt">
+      <div class="panel__head">
+        <h3>Completed courses</h3>
+      </div>
+      <div class="panel__body stack">
+        <article class="course-progress">
+          <div class="cp-thumb cc-thumb--excel">
+            <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><rect x="6" y="36" width="14" height="24" rx="3" fill="#fff" opacity=".55"/><rect x="28" y="22" width="14" height="38" rx="3" fill="#fff" opacity=".75"/><rect x="50" y="10" width="14" height="50" rx="3" fill="#F59E0B"/><rect x="72" y="28" width="14" height="32" rx="3" fill="#fff" opacity=".4"/></svg>
+          </div>
+          <div class="cp-body">
+            <h4>Excel: Foundations to Advanced</h4>
+            <div class="cc-meta"><span>62 lessons · 18h total</span></div>
+            <div class="progress-label"><span>100% complete</span></div>
+            <div class="progress"><div class="progress__fill" style="width:100%;background:#10B981"></div></div>
+          </div>
+          <a class="bice-btn bice-btn--ghost bice-btn--sm cp-cta" href="#">View certificate</a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

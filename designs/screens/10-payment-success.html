@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BICE — Payment successful</title>
+<link rel="stylesheet" href="../design-system.css">
+<style>
+  /* Screen-local helpers (x- prefix) */
+  .x-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+  .x-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--bice-success); }
+  .x-verify { font: 500 13px/1.5 var(--f-body); color: var(--bice-slate-400); margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<header class="bice-header">
+  <div class="container bice-header__inner">
+    <a class="logo" href="#"><span class="logo__mark">B</span>BICE<em>.</em></a>
+    <nav class="bice-nav">
+      <a href="#" class="active">Courses</a>
+      <a href="#">Resources</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="bice-header__cta">
+      <a class="login-link" href="04-login.html">Log in</a>
+      <a class="bice-btn bice-btn--accent" href="05-register.html">Get started</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Payment success ================= -->
+<main class="success-wrap">
+  <div class="success-icon">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+  </div>
+  <h1>Payment successful!</h1>
+  <p>You are now enrolled in Power BI Mastery: Dashboards &amp; DAX. A receipt and your login details have been emailed to you.</p>
+
+  <div class="receipt">
+    <div class="row"><span>Order ID</span><b>CF-20872</b></div>
+    <div class="row"><span>Course</span><b>Power BI Mastery: Dashboards &amp; DAX</b></div>
+    <div class="row"><span>Amount</span><b>₹4,999</b></div>
+    <div class="row"><span>Payment method</span><b>UPI · Cashfree</b></div>
+    <div class="row"><span>Date</span><b>26 Nov 2026, 7:42 PM IST</b></div>
+    <div class="row"><span>Status</span><span class="status status--paid"><i class="x-dot"></i>Paid</span></div>
+  </div>
+
+  <div class="x-actions">
+    <a class="bice-btn bice-btn--accent bice-btn--lg" href="07-learning-interface.html">Start learning now
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="bice-btn bice-btn--ghost bice-btn--lg" href="#">Go to my dashboard</a>
+  </div>
+
+  <p class="x-verify">Enrolment is verified server-side from the Cashfree callback - no need to refresh.</p>
+</main>
+
+<!-- ================= Footer ================= -->
+<footer class="bice-footer">
+  <div class="container">
+    <div class="bice-footer__grid">
+      <div>
+        <a class="logo" href="#"><span class="logo__mark">B</span>BICE<em>.</em></a>
+        <p class="bice-footer__about">Practical, project-based training in Excel, Power Query, Power BI and SQL for Indian learners. Learn the skills employers actually want.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="02-catalog-desktop.html">All courses</a></li>
+          <li><a href="#">Free resources</a></li>
+          <li><a href="#">Certificates</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Refund policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Payments</h4>
+        <p class="bice-footer__about" style="margin-top:0;margin-bottom:12px">Secure payments via Cashfree. UPI, cards and net banking accepted.</p>
+        <div class="pay-pills">
+          <span class="pay-pill">UPI</span>
+          <span class="pay-pill">RuPay</span>
+          <span class="pay-pill">Visa</span>
+          <span class="pay-pill">Mastercard</span>
+          <span class="pay-pill">Net Banking</span>
+          <span class="pay-pill pay-pill--cashfree">Cashfree secured</span>
+        </div>
+      </div>
+    </div>
+    <div class="bice-footer__bottom">
+      <span>© 2026 BICE. All rights reserved.</span>
+      <span>Made for Indian learners</span>
+      <span><a href="#" style="margin-right:16px">Terms</a><a href="#" style="margin-right:16px">Privacy</a><a href="#">Refunds</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

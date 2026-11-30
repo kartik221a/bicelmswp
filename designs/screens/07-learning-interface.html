@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BICE — Lesson · DAX: CALCULATE deep dive</title>
+<link rel="stylesheet" href="../design-system.css">
+<style>
+  /* Screen-local layout: stack player + lesson body in the right grid column */
+  .learn-shell { grid-template-rows: auto minmax(0, 1fr); }
+  .learn-side { grid-row: 1 / 3; }
+  .player-zone { grid-column: 2; grid-row: 1; min-height: 0; }
+  .learn-body { grid-column: 2; grid-row: 2; min-height: 0; }
+
+  /* Topbar right cluster */
+  .x-top-right { display: flex; align-items: center; gap: 12px; }
+  .x-avatar {
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, #3B5BDB, #6B84E8); border: 2px solid rgba(255, 255, 255, .35);
+    color: #fff; font: 700 14px/1 var(--f-display); cursor: pointer;
+  }
+  .x-icon-btn {
+    width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22);
+    color: #fff; cursor: pointer;
+  }
+
+  /* Curriculum tree */
+  .x-tree { margin-top: 14px; display: flex; flex-direction: column; gap: 3px; }
+  .x-mod__head { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; }
+  .x-mod__head b { flex: 1; min-width: 0; font: 600 13px/1.4 var(--f-body); color: var(--bice-ink); }
+  .x-mod__head svg { flex: none; color: var(--bice-slate-400); }
+  .x-chev--right { transform: rotate(-90deg); }
+  .x-mod__count {
+    flex: none; font: 600 11px/1 var(--f-body); color: #067647; background: #D9F5EA;
+    padding: 4px 8px; border-radius: var(--r-pill); white-space: nowrap;
+  }
+  .x-mod__lock { flex: none; display: inline-flex; color: var(--bice-slate-400); }
+  .x-lesson {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 7px;
+    border-radius: 8px; border-left: 3px solid transparent;
+    font-size: 13.5px; color: var(--bice-slate-600);
+  }
+  .x-lesson__t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .x-lesson__time { flex: none; font: 500 12px/1 var(--f-body); color: var(--bice-slate-400); font-variant-numeric: tabular-nums; }
+  .x-ic { flex: none; width: 20px; height: 20px; display: grid; place-items: center; }
+  .x-ic--done { color: #067647; }
+  .x-ic--play { color: var(--bice-accent-strong); }
+  .x-ic--lock { color: var(--bice-slate-400); }
+  .x-lesson.is-locked { opacity: .55; }
+  .x-lesson.is-active {
+    background: var(--bice-primary-100); border-left-color: var(--bice-accent);
+    color: var(--bice-primary-900); font-weight: 600;
+  }
+  .x-lesson.is-active .x-lesson__t { white-space: normal; }
+  .x-chip-now {
+    flex: none; font: 700 10px/1 var(--f-body); letter-spacing: .04em; text-transform: uppercase;
+    color: var(--bice-accent-strong); background: #FDF0D5; padding: 4px 8px; border-radius: var(--r-pill);
+  }
+
+  /* Player stage chips + speed chip */
+  .x-stage-chip {
+    position: absolute; top: 18px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+    font: 600 12.5px/1 var(--f-body); color: #E2E8F0; background: rgba(11, 18, 36, .55);
+    border: 1px solid rgba(255, 255, 255, .18); padding: 8px 14px; border-radius: var(--r-pill);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .x-stage-chip--left { left: 20px; }
+  .x-stage-chip--right { right: 20px; }
+  .x-speed {
+    font: 600 12px/1 var(--f-body); color: #CBD5F0;
+    border: 1px solid rgba(255, 255, 255, .22); padding: 6px 9px; border-radius: 6px;
+  }
+
+  /* Lesson body */
+  .x-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .x-sub { font: 700 16px/1.3 var(--f-display); margin: 24px 0 14px; }
+  .x-code {
+    margin: 18px 0 4px; padding: 16px 18px; border-radius: 12px;
+    background: var(--bice-primary-900); color: #DCE4FA;
+    font: 500 13.5px/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-x: auto;
+  }
+  .x-notes-h { font: 700 16px/1.3 var(--f-display); margin-bottom: 6px; }
+  .x-note-add { display: flex; gap: 10px; margin-top: 16px; }
+  .x-note-add .input { flex: 1; padding: 11px 14px; }
+  .x-foot-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<!-- ================= Top bar ================= -->
+<header class="learn-topbar">
+  <a class="logo" href="01-homepage-desktop.html"><span class="logo__mark">B</span>BICE<em>.</em></a>
+  <span class="learn-topbar__course">Power BI Mastery: Dashboards &amp; DAX</span>
+  <div class="learn-topbar__progress">
+    <small>68% complete · Lesson 18 of 26 in Module 3</small>
+    <div class="progress"><div class="progress__fill" style="width:68%"></div></div>
+  </div>
+  <div class="x-top-right">
+    <span class="x-avatar">P</span>
+    <button class="x-icon-btn" type="button" aria-label="Expand player">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ================= Learning shell ================= -->
+<div class="learn-shell">
+
+  <!-- Curriculum sidebar -->
+  <aside class="learn-side">
+    <a class="learn-side__back" href="03-course-landing-desktop.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+      Back to course
+    </a>
+
+    <nav class="x-tree" aria-label="Course curriculum">
+
+      <!-- Module 1 · collapsed -->
+      <div class="x-mod">
+        <div class="x-mod__head">
+          <svg class="x-chev--right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          <b>Module 1 · Getting started</b>
+          <span class="x-mod__count">6/6 done</span>
+        </div>
+      </div>
+
+      <!-- Module 2 · collapsed -->
+      <div class="x-mod">
+        <div class="x-mod__head">
+          <svg class="x-chev--right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          <b>Module 2 · Power Query for clean data</b>
+          <span class="x-mod__count">5/5 done</span>
+        </div>
+      </div>
+
+      <!-- Module 3 · expanded -->
+      <div class="x-mod">
+        <div class="x-mod__head">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          <b>Module 3 · Data modelling &amp; DAX</b>
+          <span class="x-mod__count">4/7 done</span>
+        </div>
+
+        <div class="x-lesson">
+          <span class="x-ic x-ic--done"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="x-lesson__t">What is DAX?</span>
+          <span class="x-lesson__time">08:12</span>
+        </div>
+        <div class="x-lesson">
+          <span class="x-ic x-ic--done"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="x-lesson__t">Calculated columns vs measures</span>
+          <span class="x-lesson__time">11:45</span>
+        </div>
+        <div class="x-lesson">
+          <span class="x-ic x-ic--done"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="x-lesson__t">Row and filter context</span>
+          <span class="x-lesson__time">14:20</span>
+        </div>
+        <div class="x-lesson">
+          <span class="x-ic x-ic--done"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="x-lesson__t">Introduction to CALCULATE</span>
+          <span class="x-lesson__time">10:05</span>
+        </div>
+
+        <!-- Active lesson -->
+        <div class="x-lesson is-active">
+          <span class="x-ic x-ic--play"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="x-lesson__t">DAX: CALCULATE deep dive</span>
+          <span class="x-chip-now">Now playing</span>
+          <span class="x-lesson__time">12:36</span>
+        </div>
+
+        <!-- Locked lessons -->
+        <div class="x-lesson is-locked">
+          <span class="x-ic x-ic--lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <span class="x-lesson__t">Time intelligence functions</span>
+          <span class="x-lesson__time">16:30</span>
+        </div>
+        <div class="x-lesson is-locked">
+          <span class="x-ic x-ic--lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <span class="x-lesson__t">CALCULATETABLE &amp; iterators</span>
+          <span class="x-lesson__time">13:10</span>
+        </div>
+      </div>
+
+      <!-- Module 4 · collapsed, locked -->
+      <div class="x-mod">
+        <div class="x-mod__head">
+          <svg class="x-chev--right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          <b>Module 4 · Dashboards, publishing &amp; RLS</b>
+          <span class="x-mod__lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        </div>
+      </div>
+
+    </nav>
+  </aside>
+
+  <!-- Video player -->
+  <section class="player-zone">
+    <div class="player-stage">
+      <span class="x-stage-chip x-stage-chip--left">Lesson 18 · CALCULATE deep dive</span>
+      <span class="x-stage-chip x-stage-chip--right">HD 1080p</span>
+      <button class="play-btn" type="button" aria-label="Play lesson video">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#0F1F44"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+      <div class="watermark" aria-hidden="true">
+        <span>Priya Sharma · pri***@gmail.com</span>
+        <span>Priya Sharma · pri***@gmail.com</span>
+        <span>Priya Sharma · pri***@gmail.com</span>
+        <span>Priya Sharma · pri***@gmail.com</span>
+        <span>Priya Sharma · pri***@gmail.com</span>
+        <span>Priya Sharma · pri***@gmail.com</span>
+        <span>Priya Sharma · pri***@gmail.com</span>
+        <span>Priya Sharma · pri***@gmail.com</span>
+        <span>Priya Sharma · pri***@gmail.com</span>
+      </div>
+    </div>
+
+    <div class="player-bar">
+      <button class="ctrl accent" type="button" aria-label="Play">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+      <button class="ctrl" type="button" aria-label="Back 10 seconds">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.5 6 8.5l5 4z" fill="currentColor" stroke="none"/><path d="M6 8.5h6a6.5 6.5 0 1 1-6.36 8"/><text x="11" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none" font-family="Inter, sans-serif">10</text></svg>
+      </button>
+      <button class="ctrl" type="button" aria-label="Forward 10 seconds">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5l5 4-5 4z" fill="currentColor" stroke="none"/><path d="M18 8.5h-6a6.5 6.5 0 1 0 6.36 8"/><text x="13" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none" font-family="Inter, sans-serif">10</text></svg>
+      </button>
+      <span class="time">04:41 / 12:36</span>
+      <div class="progress"><div class="progress__fill"></div></div>
+      <button class="ctrl" type="button" aria-label="Volume">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      </button>
+      <span class="x-speed">1.25x</span>
+      <button class="ctrl" type="button" aria-label="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="ctrl" type="button" aria-label="Fullscreen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Lesson body -->
+  <main class="learn-body">
+    <div class="lesson-head x-head-row">
+      <div>
+        <h1>DAX: CALCULATE deep dive</h1>
+        <div class="cc-meta"><span>Lesson 18 · 12:36 · Module 3</span></div>
+      </div>
+      <span class="badge badge--beginner">Enrolled</span>
+    </div>
+
+    <nav class="learn-tabs" aria-label="Lesson sections">
+      <a class="learn-tab active" href="#">Overview</a>
+      <a class="learn-tab" href="#">My notes (4)</a>
+      <a class="learn-tab" href="#">Resources (3)</a>
+      <a class="learn-tab" href="#">Discussion (12)</a>
+    </nav>
+
+    <div class="content-card">
+      <p>CALCULATE is the most important function in DAX: it takes an expression, rewrites the filter context around it, and only then evaluates the result. Once you can predict what those filters do, most surprising numbers in a Power BI report stop being mysterious.</p>
+      <p style="margin-top:12px">In this lesson we build a year-to-date sales measure step by step, watch how DATESYTD generates the calendar filter for us, and trace the evaluation order so you can sanity-check any time-intelligence measure you write later in the course.</p>
+      <pre class="x-code"><code>Sales YTD = CALCULATE([Total Sales], DATESYTD(Calendar[Date]))</code></pre>
+
+      <h3 class="x-sub">In this lesson</h3>
+      <ul class="checklist">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          How CALCULATE rewrites filter context
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          Reading a measure from the inside out
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          How DATESYTD builds the calendar filter for you
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          Common CALCULATE mistakes and how to avoid them
+        </li>
+      </ul>
+    </div>
+
+    <section class="notes-panel" aria-label="My notes">
+      <h3 class="x-notes-h">My notes</h3>
+      <div class="note-row">
+        <time>04:12</time>
+        <p>CALCULATE swaps the filter context first - the visual's own filters still apply on top of the arguments you pass in.</p>
+      </div>
+      <div class="note-row">
+        <time>09:30</time>
+        <p>KEEPFILTERS intersects with existing slicers instead of overwriting them - tested this on the financial-year slicer and it works.</p>
+      </div>
+      <div class="x-note-add">
+        <input class="input" type="text" placeholder="Add a note at 04:41" aria-label="Add a note">
+        <button class="bice-btn bice-btn--accent bice-btn--sm" type="button">Save note</button>
+      </div>
+    </section>
+
+    <div class="x-foot-nav">
+      <a class="bice-btn bice-btn--ghost" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Previous lesson
+      </a>
+      <a class="bice-btn bice-btn--accent" href="#">
+        Next lesson: Time intelligence functions
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+</div>
+
+</body>
+</html>

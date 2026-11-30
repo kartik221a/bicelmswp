@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BICE — Power BI Mastery: Dashboards &amp; DAX</title>
+<link rel="stylesheet" href="../design-system.css">
+<style>
+  /* Course landing screen-specific styles (x- prefixed) */
+  .x-sticky-top { top: 96px; }
+  .x-buy-actions { display: flex; flex-direction: column; gap: 12px; }
+  .x-cur-note { display: flex; align-items: center; gap: 10px; margin-top: 16px; font: 500 13.5px/1.4 var(--f-body); color: var(--bice-slate-600); }
+  .x-cur-note svg { flex: none; color: var(--bice-accent-strong); }
+  .x-dots { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .x-dots li { position: relative; padding-left: 20px; font-size: 14.5px; color: var(--bice-slate-600); }
+  .x-dots li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--bice-primary-500); }
+  .x-instr { display: flex; align-items: center; gap: 16px; }
+  .x-instr .bice-testimonial__avatar { width: 56px; height: 56px; font-size: 21px; flex: none; }
+  .x-instr b { display: block; font-size: 16px; }
+  .x-instr small { color: var(--bice-slate-400); font-size: 13.5px; }
+  .x-instr-bio { margin-top: 14px; font-size: 14.5px; color: var(--bice-slate-600); }
+  .x-chiprow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .x-refund { margin-top: 16px; text-align: center; font-size: 13px; color: var(--bice-slate-400); }
+</style>
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<header class="bice-header">
+  <div class="container bice-header__inner">
+    <a class="logo" href="01-homepage-desktop.html"><span class="logo__mark">B</span>BICE<em>.</em></a>
+    <nav class="bice-nav">
+      <a href="02-catalog-desktop.html">Courses</a>
+      <a href="#">Resources</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="bice-header__cta">
+      <a class="login-link" href="04-login.html">Log in</a>
+      <a class="bice-btn bice-btn--accent" href="05-register.html">Get started</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Course hero ================= -->
+<section class="course-hero">
+  <div class="container">
+    <div class="crumbs">
+      <a href="01-homepage-desktop.html">Home</a>
+      <span>/</span>
+      <a href="02-catalog-desktop.html">Courses</a>
+      <span>/</span>
+      <em>Power BI Mastery</em>
+    </div>
+    <div class="course-hero__badges">
+      <span class="badge badge--bestseller">Bestseller</span>
+      <span class="badge badge--intermediate">Intermediate</span>
+    </div>
+    <h1>Power BI Mastery: Dashboards &amp; DAX</h1>
+    <p class="course-hero__sub">Learn to build job-ready dashboards in Power BI - clean raw data with Power Query, model it the right way, and write DAX measures that answer real business questions. Taught in Hindi + English with practice files from Indian sales, finance and MIS teams.</p>
+    <div class="course-hero__meta">
+      <span class="chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>96 lessons
+      </span>
+      <span class="chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>32h content
+      </span>
+      <span class="chip">Hindi + English</span>
+      <span class="chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1 4 4 0 0 0 4 4M17 6h3a1 1 0 0 1 1 1 4 4 0 0 1-4 4"/></svg>Certificate included
+      </span>
+      <span class="chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 18h6"/><rect x="16" y="9" width="6" height="11" rx="1.5"/></svg>Lifetime access
+      </span>
+    </div>
+    <div class="course-hero__instructor">
+      <span class="bice-testimonial__avatar">B</span>
+      <div>
+        <b>Taught by BICE Faculty</b>
+        <small>12+ years in analytics training</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Course body ================= -->
+<div class="container">
+  <div class="course-layout">
+
+    <div class="course-main">
+
+      <!-- What you'll learn -->
+      <div class="content-card">
+        <h2>What you'll learn</h2>
+        <ul class="checklist">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Build interactive sales and finance dashboards from scratch
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Write DAX measures using CALCULATE, FILTER and time intelligence
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Clean and merge raw data with Power Query
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Design star-schema data models that scale
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Add drill-through pages, bookmarks and slicer navigation
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Publish reports and configure row-level security
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Set up scheduled refresh for weekly and monthly reports
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Build a portfolio dashboard project you can show recruiters
+          </li>
+        </ul>
+      </div>
+
+      <!-- Curriculum -->
+      <div class="content-card">
+        <h2>Curriculum</h2>
+
+        <div class="module">
+          <div class="module__head">
+            <b>Module 1 · Getting started</b>
+            <span class="badge badge--beginner">Completed</span>
+            <small>16 lessons · 4h 12m</small>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--bice-primary-500);flex:none"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="module__head">
+            <b>Module 2 · Power Query for clean data</b>
+            <small>24 lessons · 8h 30m</small>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--bice-primary-500);flex:none"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="module__head">
+            <b>Module 3 · Data modelling &amp; DAX fundamentals</b>
+            <small>28 lessons · 11h 06m</small>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--bice-primary-500);flex:none;transform:rotate(180deg)"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <div class="module__rows">
+            <div class="lesson-row">
+              <span class="l-icon done">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span>Relationships and the star schema</span>
+              <time>12:36</time>
+            </div>
+            <div class="lesson-row">
+              <span class="l-icon done">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span>Introduction to DAX and measures</span>
+              <time>18:04</time>
+            </div>
+            <div class="lesson-row">
+              <span class="l-icon preview">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </span>
+              <span>Your first CALCULATE measure</span>
+              <time>14:22</time>
+            </div>
+            <div class="lesson-row is-locked">
+              <span class="l-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              </span>
+              <span>FILTER, ALL and filter context</span>
+              <time>16:48</time>
+            </div>
+            <div class="lesson-row is-locked">
+              <span class="l-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              </span>
+              <span>Time intelligence with DATESYTD</span>
+              <time>11:53</time>
+            </div>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="module__head">
+            <b>Module 4 · Dashboards, publishing &amp; RLS</b>
+            <small>28 lessons · 8h 12m</small>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--bice-primary-500);flex:none"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <p class="x-cur-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+          3 preview lessons available - look for the amber play icon.
+        </p>
+      </div>
+
+      <!-- Requirements -->
+      <div class="content-card">
+        <h2>Requirements</h2>
+        <ul class="x-dots">
+          <li>A Windows laptop - Power BI Desktop is Windows-only</li>
+          <li>Excel basics are helpful, but not required</li>
+          <li>Power BI Desktop - free download from Microsoft</li>
+          <li>No coding needed - DAX is taught step by step</li>
+        </ul>
+      </div>
+
+      <!-- Instructor -->
+      <div class="content-card">
+        <h2>Instructor</h2>
+        <div class="x-instr">
+          <span class="bice-testimonial__avatar">B</span>
+          <div>
+            <b>BICE Faculty</b>
+            <small>12+ years in analytics training</small>
+          </div>
+        </div>
+        <p class="x-instr-bio">BICE Faculty is a team of working analysts and MIS trainers who have spent 12+ years building reporting systems for Indian sales, finance and operations teams. Every lesson is recorded in clear Hindi with English terminology, reviewed for accuracy, and paired with practice files from real workplace scenarios.</p>
+        <div class="x-chiprow">
+          <span class="chip">12,000+ students</span>
+          <span class="chip">4.9 instructor rating</span>
+          <span class="chip">6 courses</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Purchase box -->
+    <aside class="purchase-box x-sticky-top">
+      <div class="purchase-box__media cc-thumb--pbi">
+        <svg class="cc-chart" viewBox="0 0 96 64" fill="none"><rect x="6" y="36" width="14" height="24" rx="3" fill="#fff" opacity=".55"/><rect x="28" y="22" width="14" height="38" rx="3" fill="#fff" opacity=".75"/><rect x="50" y="10" width="14" height="50" rx="3" fill="#F59E0B"/><rect x="72" y="28" width="14" height="32" rx="3" fill="#fff" opacity=".4"/></svg>
+      </div>
+      <div class="purchase-box__body">
+        <div class="price-line">
+          <span class="now">₹4,999</span>
+          <s>₹9,999</s>
+          <span class="off">50% OFF</span>
+        </div>
+        <div class="seats">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          Launch offer ends in 2 days
+        </div>
+        <div class="x-buy-actions">
+          <a class="bice-btn bice-btn--accent bice-btn--block" href="09-checkout-desktop.html">Enrol now - ₹4,999</a>
+          <a class="bice-btn bice-btn--ghost bice-btn--block" href="#">Add to wishlist
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <ul class="includes">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            96 lessons · 32h of video
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            40+ practice files &amp; notes
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Verifiable certificate
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Lifetime access
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Watch on mobile &amp; desktop
+          </li>
+        </ul>
+        <p class="x-refund">30-day refund policy · GST invoice included</p>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ================= Footer ================= -->
+<footer class="bice-footer">
+  <div class="container">
+    <div class="bice-footer__grid">
+      <div>
+        <a class="logo" href="01-homepage-desktop.html"><span class="logo__mark">B</span>BICE<em>.</em></a>
+        <p class="bice-footer__about">Practical, project-based training in Excel, Power Query, Power BI and SQL for Indian learners. Learn the skills employers actually want.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="02-catalog-desktop.html">All courses</a></li>
+          <li><a href="#">Free resources</a></li>
+          <li><a href="#">Certificates</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Refund policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Payments</h4>
+        <p class="bice-footer__about" style="margin-top:0;margin-bottom:12px">Secure payments via Cashfree. UPI, cards and net banking accepted.</p>
+        <div class="pay-pills">
+          <span class="pay-pill">UPI</span>
+          <span class="pay-pill">RuPay</span>
+          <span class="pay-pill">Visa</span>
+          <span class="pay-pill">Mastercard</span>
+          <span class="pay-pill">Net Banking</span>
+          <span class="pay-pill pay-pill--cashfree">Cashfree secured</span>
+        </div>
+      </div>
+    </div>
+    <div class="bice-footer__bottom">
+      <span>© 2026 BICE. All rights reserved.</span>
+      <span>Made for Indian learners</span>
+      <span><a href="#" style="margin-right:16px">Terms</a><a href="#" style="margin-right:16px">Privacy</a><a href="#">Refunds</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
