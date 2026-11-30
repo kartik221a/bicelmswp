@@ -146,7 +146,13 @@ class Ser:
             new_raw = raw.replace(OLD, NEW)
         emit = sql_escape(new_raw) if self.esc else new_raw
         d = self.delim()
-        return b's:%d:%s%s%s' % (len(new_raw), d, emit, d)
+        out = b's:%d:%s%s%s' % (len(new_raw), d, emit, d)
+        # PHP-serialized strings always carry a trailing ';' (part of the
+        # encoding, also inside arrays) - consume and re-emit it.
+        if self.b[self.p:self.p + 1] == b';':
+            self.p += 1
+            out += b';'
+        return out
 
     def rw_members(self, count):
         return b''.join(self.rw_value() for _ in range(count))
@@ -208,7 +214,7 @@ class Ser:
 
 
 VALUE_START = re.compile(
-    rb"'(?=(a:\d+:\{|O:\d+:s:|C:\d+:s:|s:\d+:|b:[01];|i:-?\d+;|d:[0-9ENAI.+-]+;|N;))")
+    rb"'(?=(a:\d+:\{|O:\d+:\"|C:\d+:\"|s:\d+:|b:[01];|i:-?\d+;|d:[0-9ENAI.+-]+;|N;))")
 
 
 def find_values(data):

@@ -63,7 +63,8 @@ wp eval-file scripts/seed-content.php   # demo courses (idempotent)
 ## Deployment
 
 See **`hostable/readme.md`** — hPanel database → import `database.sql` →
-upload `website.zip` → paste DB password + salts in wp-config.php → connect
-Cashfree + Firebase. The live domain `https://bice.annaadhya.com` is already
-baked into the dump and wp-config — no search-replace needed. ~30 minutes end
-to end.
+upload `website.zip` into `public_html` → paste the DB password in
+wp-config.php (name/user/host and the 8 authentication salts are pre-baked;
+that is the only edit left) → log in as `Gourav` → connect Cashfree +
+Firebase. The live domain `https://bice.annaadhya.com` is already baked into
+the dump and wp-config — no search-replace needed. ~30 minutes end to end.

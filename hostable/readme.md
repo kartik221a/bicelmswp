@@ -16,8 +16,8 @@ Pre-configured accounts inside the database:
 
 | Role | Login | Password |
 | --- | --- | --- |
-| Administrator | `bice_admin` | *(the password is set during Step 5)* |
-| Demo student | `demo_student` | *(reset in Step 5 too)* |
+| Administrator | `Gourav` | already set (proper bcrypt hash) — sent privately in Discord; change it after first login |
+| Demo student | `demo_student` | *(reset via Step 5 if you want to use it)* |
 
 ---
 
@@ -70,19 +70,23 @@ name (Hostinger convention) and update wp-config.php to match.
 
 ---
 
-## 4. Configure wp-config.php (two fills)
+## 4. Configure wp-config.php (one fill)
 
 1. In File Manager, right-click `wp-config.php` → **Edit**.
-2. Only two things to fill:
-   - `DB_PASSWORD` — replace `EDIT_ME_PASTE_DB_PASSWORD` with the database password from Step 1 (keep the quotes).
-   - **Keys and salts:** open <https://api.wordpress.org/secret-key/1.1/salt/>, copy the generated block, and replace the whole `AUTH_KEY … NONCE_SALT` section. (Deliberately NOT pre-baked: this repo is public, committed salts would let anyone forge logins.)
-   - Everything else is already set: DB name/user/host, `$table_prefix = 'bwp_';`, `WP_HOME`/`WP_SITEURL` = `https://bice.annaadhya.com`.
+2. Only ONE thing to fill:
+   - `DB_PASSWORD` — replace `EDIT_ME_PASTE_DB_PASSWORD` with the database password from Step 1 (keep the quotes). This is the only edit left in the whole file.
+   - Everything else is already set: DB name/user/host (`srv687.hstgr.io:3306`), the 8 authentication keys & salts (unique values generated at build time — nothing to paste), `$table_prefix = 'bwp_';`, `WP_HOME`/`WP_SITEURL` = `https://bice.annaadhya.com`.
    - `BICE_FIREBASE_PROJECT_ID` and `BICE_FIREBASE_API_KEY` — from Step 9 (can be left empty until Firebase is ready; email/password login then falls back to the standard WordPress form).
 3. Save. Do **not** change `$table_prefix = 'bwp_';`.
 
+> Optional hardening: the salts are committed in this (public) repo. Once the
+> site is live you can rotate them — generate a fresh block at
+> <https://api.wordpress.org/secret-key/1.1/salt/> and paste it over the same
+> 8 lines. This logs out all current sessions once.
+
 ---
 
-## 5. Set the account passwords
+## 5. First login (administrator)
 
 The live domain is already baked into the package — the database (all 110 URL
 references in posts, menus, media and settings) and `wp-config.php` both point
@@ -92,10 +96,15 @@ to `https://bice.annaadhya.com`, so **no search-and-replace is needed**.
 > **Better Search Replace** plugin, replace `bice.annaadhya.com` with the new
 > domain across all tables, and update `WP_HOME`/`WP_SITEURL` in wp-config.php.
 
-**Passwords (do this right after first login):**
+**Login (works right after Step 4):**
 
-1. Open `https://bice.annaadhya.com/wp-login.php` — you cannot log in yet, so set the admin password first: **hPanel → Databases → phpMyAdmin → `bwp_users`** → edit `bice_admin` → set `user_pass` to a new value with function `MD5` (temporary) → log in at `https://bice.annaadhya.com/wp-admin` → **Users → Profile** → set a real password (WordPress re-hashes it).
-2. Repeat for `demo_student` (`student@bice-learning.local`) — or simply delete the demo student once you create real students.
+1. Open `https://bice.annaadhya.com/wp-login.php` and log in as **Gourav** with the admin password sent to you in Discord — it is already baked into the database as a proper bcrypt hash, nothing to reset.
+2. After first login: **Users → Profile** → set your own password, and update the profile email (currently `gourav@annaadhya.com`, a placeholder on your domain — change it to a real inbox you read; check **Settings → General → administration email address** too).
+3. `demo_student` — reset its password in **Users** if you want to keep the demo account, or delete it once real students exist.
+
+> Locked out someday? phpMyAdmin → `bwp_users` → edit `Gourav` → set
+> `user_pass` to the MD5 of a temporary password (function `MD5`) → log in →
+> set a real password in Profile (WordPress re-hashes it).
 
 > Emails (password resets, order receipts) need SMTP: install **WP Mail SMTP** free
 > plugin and connect any provider (Hostinger's own SMTP works).
@@ -210,7 +219,7 @@ a paid CDN/Vimeo/Bunny-level service).
 | Symptom | Fix |
 | --- | --- |
 | "Error establishing a database connection" | wp-config.php `DB_PASSWORD` wrong (name/user/host are pre-filled) — re-check the DB password; host must be `srv687.hstgr.io:3306`. |
-| Blank page after import | Edit wp-config → set `WP_DEBUG true` temporarily; usually a missing salt block or wrong `$table_prefix`. |
+| Blank page after import | Edit wp-config → set `WP_DEBUG true` temporarily; usually a wrong `$table_prefix` (must be `bwp_`). |
 | Homepage works but inner pages 404 | Settings → Permalinks → Save (rewrite flush); confirm `.htaccess` exists in `public_html`. |
 | Course price shows ₹0 / Free | Course → edit → "Price type" is `paid` and linked product has the price; check `_tutor_course_product_id` meta. |
 | Videos 403 for enrolled students | WordPress → Settings → BICE LMS shows the status panel; if rewrites were lost, Settings → Permalinks → Save; confirm `wp-content/bice-secure-media/.htaccess` exists. |

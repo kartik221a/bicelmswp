@@ -399,7 +399,7 @@ INSERT INTO `bwp_options` VALUES
 (4,'blogname','BICE Learning','on'),
 (5,'blogdescription','Practical Excel, Power Query &amp; Power BI training','on'),
 (6,'users_can_register','0','on'),
-(7,'admin_email','admin@bice-learning.local','on'),
+(7,'admin_email','gourav@annaadhya.com','on'),
 (8,'start_of_week','1','on'),
 (9,'use_balanceTags','0','on'),
 (10,'use_smilies','1','on'),
@@ -518,7 +518,7 @@ INSERT INTO `bwp_options` VALUES
 (126,'elementor_font_display','swap','auto'),
 (127,'elementor_onboarding_pending','1','auto'),
 (128,'elementor_onboarding_activated_at','1795698058','auto'),
-(131,'tutor_option','a:31:{s:19:\"pagination_per_page\";s:2:\"20\";s:33:\"course_allow_upload_private_files\";s:1:\"1\";s:26:\"display_course_instructors\";s:1:\"1\";s:24:\"enable_q_and_a_on_course\";s:1:\"1\";s:19:\"courses_col_per_row\";s:1:\"3\";s:16:\"courses_per_page\";s:2:\"12\";s:21:\"course_permalink_base\";s:6:\"course\";s:21:\"lesson_permalink_base\";s:7:\"lessons\";s:22:\"quiz_when_time_expires\";s:10:\"autosubmit\";s:17:\"quiz_grade_method\";s:13:\"highest_grade\";s:21:\"enable_public_profile\";s:1:\"1\";s:17:\"email_to_students\";a:2:{s:14:\"quiz_completed\";s:1:\"1\";s:16:\"completed_course\";s:1:\"1\";}s:20:\"email_to_instructors\";a:4:{s:28:\"a_student_enrolled_in_course\";s:1:\"1\";s:26:\"a_student_completed_course\";s:1:\"1\";s:26:\"a_student_completed_lesson\";s:1:\"1\";s:25:\"a_student_placed_question\";s:1:\"1\";}s:15:\"email_from_name\";s:13:\"BICE Learning\";s:18:\"email_from_address\";s:25:\"admin@bice-learning.local\";s:17:\"email_footer_text\";s:0:\"\";s:24:\"earning_admin_commission\";s:2:\"20\";s:29:\"earning_instructor_commission\";s:2:\"80\";s:11:\"monetize_by\";s:2:\"wc\";s:13:\"currency_code\";s:3:\"USD\";s:17:\"currency_position\";s:4:\"left\";s:18:\"thousand_separator\";s:1:\",\";s:17:\"decimal_separator\";s:1:\".\";s:18:\"number_of_decimals\";s:1:\"2\";s:20:\"is_coupon_applicable\";s:2:\"on\";s:23:\"supported_video_sources\";a:6:{i:0;s:5:\"html5\";i:1;s:12:\"external_url\";i:2;s:7:\"youtube\";i:3;s:5:\"vimeo\";i:4;s:8:\"embedded\";i:5;s:9:\"shortcode\";}s:23:\"tutor_dashboard_page_id\";i:5;s:21:\"student_register_page\";i:6;s:24:\"instructor_register_page\";i:7;s:18:\"tutor_cart_page_id\";i:15;s:22:\"tutor_checkout_page_id\";i:16;}','auto'),
+(131,'tutor_option','a:31:{s:19:\"pagination_per_page\";s:2:\"20\";s:33:\"course_allow_upload_private_files\";s:1:\"1\";s:26:\"display_course_instructors\";s:1:\"1\";s:24:\"enable_q_and_a_on_course\";s:1:\"1\";s:19:\"courses_col_per_row\";s:1:\"3\";s:16:\"courses_per_page\";s:2:\"12\";s:21:\"course_permalink_base\";s:6:\"course\";s:21:\"lesson_permalink_base\";s:7:\"lessons\";s:22:\"quiz_when_time_expires\";s:10:\"autosubmit\";s:17:\"quiz_grade_method\";s:13:\"highest_grade\";s:21:\"enable_public_profile\";s:1:\"1\";s:17:\"email_to_students\";a:2:{s:14:\"quiz_completed\";s:1:\"1\";s:16:\"completed_course\";s:1:\"1\";}s:20:\"email_to_instructors\";a:4:{s:28:\"a_student_enrolled_in_course\";s:1:\"1\";s:26:\"a_student_completed_course\";s:1:\"1\";s:26:\"a_student_completed_lesson\";s:1:\"1\";s:25:\"a_student_placed_question\";s:1:\"1\";}s:15:\"email_from_name\";s:13:\"BICE Learning\";s:18:\"email_from_address\";s:20:\"gourav@annaadhya.com\";s:17:\"email_footer_text\";s:0:\"\";s:24:\"earning_admin_commission\";s:2:\"20\";s:29:\"earning_instructor_commission\";s:2:\"80\";s:11:\"monetize_by\";s:2:\"wc\";s:13:\"currency_code\";s:3:\"USD\";s:17:\"currency_position\";s:4:\"left\";s:18:\"thousand_separator\";s:1:\",\";s:17:\"decimal_separator\";s:1:\".\";s:18:\"number_of_decimals\";s:1:\"2\";s:20:\"is_coupon_applicable\";s:2:\"on\";s:23:\"supported_video_sources\";a:6:{i:0;s:5:\"html5\";i:1;s:12:\"external_url\";i:2;s:7:\"youtube\";i:3;s:5:\"vimeo\";i:4;s:8:\"embedded\";i:5;s:9:\"shortcode\";}s:23:\"tutor_dashboard_page_id\";i:5;s:21:\"student_register_page\";i:6;s:24:\"instructor_register_page\";i:7;s:18:\"tutor_cart_page_id\";i:15;s:22:\"tutor_checkout_page_id\";i:16;}','auto'),
 (132,'tutor_version','4.2.3','auto'),
 (133,'tutor_first_activation_time','1795698058','auto'),
 (134,'tutor_wizard','active','auto'),
@@ -572,7 +572,7 @@ INSERT INTO `bwp_options` VALUES
 (190,'woocommerce_notify_low_stock','yes','off'),
 (191,'woocommerce_notify_no_stock','yes','off'),
 (192,'woocommerce_notify_backorder','yes','off'),
-(193,'woocommerce_stock_email_recipient','admin@bice-learning.local','off'),
+(193,'woocommerce_stock_email_recipient','gourav@annaadhya.com','off'),
 (194,'woocommerce_notify_low_stock_amount','2','off'),
 (195,'woocommerce_notify_no_stock_amount','0','on'),
 (196,'woocommerce_hide_out_of_stock_items','no','on'),
@@ -619,7 +619,7 @@ INSERT INTO `bwp_options` VALUES
 (238,'woocommerce_trash_cancelled_orders','','off'),
 (239,'woocommerce_anonymize_refunded_orders','a:2:{s:6:\"number\";s:0:\"\";s:4:\"unit\";s:6:\"months\";}','off'),
 (240,'woocommerce_anonymize_completed_orders','a:2:{s:6:\"number\";s:0:\"\";s:4:\"unit\";s:6:\"months\";}','off'),
-(241,'woocommerce_email_from_address','admin@bice-learning.local','off'),
+(241,'woocommerce_email_from_address','gourav@annaadhya.com','off'),
 (242,'woocommerce_email_reply_to_enabled','no','off'),
 (243,'woocommerce_email_reply_to_name','','off'),
 (244,'woocommerce_email_reply_to_address','','off'),
@@ -636,7 +636,7 @@ INSERT INTO `bwp_options` VALUES
 (255,'woocommerce_email_auto_sync_with_theme','yes','off'),
 (256,'woocommerce_pos_store_address','','on'),
 (257,'woocommerce_pos_store_phone','','on'),
-(258,'woocommerce_pos_store_email','admin@bice-learning.local','on'),
+(258,'woocommerce_pos_store_email','gourav@annaadhya.com','on'),
 (259,'woocommerce_pos_refund_returns_policy','','on'),
 (260,'woocommerce_cart_page_id','10','off'),
 (261,'woocommerce_checkout_page_id','11','off'),
@@ -696,7 +696,7 @@ INSERT INTO `bwp_options` VALUES
 (317,'woocommerce_permalinks','a:5:{s:12:\"product_base\";s:7:\"product\";s:13:\"category_base\";s:16:\"product-category\";s:8:\"tag_base\";s:11:\"product-tag\";s:14:\"attribute_base\";s:0:\"\";s:22:\"use_verbose_page_rules\";b:0;}','auto'),
 (321,'product_cat_children','a:0:{}','auto'),
 (322,'default_product_cat','15','auto'),
-(325,'woocommerce_paypal_settings','a:25:{s:7:\"enabled\";s:2:\"no\";s:5:\"title\";s:6:\"PayPal\";s:11:\"description\";s:85:\"Pay via PayPal; you can pay with your credit card if you don\'t have a PayPal account.\";s:5:\"email\";s:25:\"admin@bice-learning.local\";s:8:\"advanced\";s:0:\"\";s:8:\"testmode\";s:2:\"no\";s:13:\"paymentaction\";s:4:\"sale\";s:14:\"paypal_buttons\";s:3:\"yes\";s:14:\"invoice_prefix\";s:3:\"WC-\";s:13:\"send_shipping\";s:3:\"yes\";s:16:\"address_override\";s:2:\"no\";s:5:\"debug\";s:2:\"no\";s:9:\"image_url\";s:0:\"\";s:16:\"ipn_notification\";s:3:\"yes\";s:14:\"receiver_email\";s:25:\"admin@bice-learning.local\";s:14:\"identity_token\";s:0:\"\";s:11:\"api_details\";s:0:\"\";s:12:\"api_username\";s:0:\"\";s:12:\"api_password\";s:0:\"\";s:13:\"api_signature\";s:0:\"\";s:20:\"sandbox_api_username\";s:0:\"\";s:20:\"sandbox_api_password\";s:0:\"\";s:21:\"sandbox_api_signature\";s:0:\"\";s:28:\"transact_onboarding_complete\";s:2:\"no\";s:12:\"_should_load\";s:2:\"no\";}','on'),
+(325,'woocommerce_paypal_settings','a:25:{s:7:\"enabled\";s:2:\"no\";s:5:\"title\";s:6:\"PayPal\";s:11:\"description\";s:85:\"Pay via PayPal; you can pay with your credit card if you don\'t have a PayPal account.\";s:5:\"email\";s:20:\"gourav@annaadhya.com\";s:8:\"advanced\";s:0:\"\";s:8:\"testmode\";s:2:\"no\";s:13:\"paymentaction\";s:4:\"sale\";s:14:\"paypal_buttons\";s:3:\"yes\";s:14:\"invoice_prefix\";s:3:\"WC-\";s:13:\"send_shipping\";s:3:\"yes\";s:16:\"address_override\";s:2:\"no\";s:5:\"debug\";s:2:\"no\";s:9:\"image_url\";s:0:\"\";s:16:\"ipn_notification\";s:3:\"yes\";s:14:\"receiver_email\";s:20:\"gourav@annaadhya.com\";s:14:\"identity_token\";s:0:\"\";s:11:\"api_details\";s:0:\"\";s:12:\"api_username\";s:0:\"\";s:12:\"api_password\";s:0:\"\";s:13:\"api_signature\";s:0:\"\";s:20:\"sandbox_api_username\";s:0:\"\";s:20:\"sandbox_api_password\";s:0:\"\";s:21:\"sandbox_api_signature\";s:0:\"\";s:28:\"transact_onboarding_complete\";s:2:\"no\";s:12:\"_should_load\";s:2:\"no\";}','on'),
 (326,'woocommerce_version','11.3.1','auto'),
 (327,'woocommerce_db_version','11.3.1','auto'),
 (328,'woocommerce_store_id','d2fea387-a807-4945-988b-41e0ffa60656','auto'),
@@ -2022,8 +2022,8 @@ CREATE TABLE `bwp_usermeta` (
 LOCK TABLES `bwp_usermeta` WRITE;
 /*!40000 ALTER TABLE `bwp_usermeta` DISABLE KEYS */;
 INSERT INTO `bwp_usermeta` VALUES
-(1,1,'nickname','bice_admin'),
-(2,1,'first_name',''),
+(1,1,'nickname','Gourav'),
+(2,1,'first_name','Gourav'),
 (3,1,'last_name',''),
 (4,1,'description',''),
 (5,1,'rich_editing','true'),
@@ -2101,7 +2101,7 @@ CREATE TABLE `bwp_users` (
 LOCK TABLES `bwp_users` WRITE;
 /*!40000 ALTER TABLE `bwp_users` DISABLE KEYS */;
 INSERT INTO `bwp_users` VALUES
-(1,'bice_admin','$wp$2y$12$16gdhrpe4LW8.mTxzskMke9GhFKTWSOIuvuSOl4NzyDaWLMxIs9QC','bice_admin','admin@bice-learning.local','https://bice.annaadhya.com','2026-11-26 13:00:48','',0,'bice_admin'),
+(1,'Gourav','$wp$2y$12$QBzLzQ4O.0qtbFcu.TA9N.Qm0UH3nFkrXUnJcqy1pJegPpMkkhjf.','gourav','gourav@annaadhya.com','https://bice.annaadhya.com','2026-11-26 13:00:48','',0,'Gourav'),
 (3,'demo_student','$wp$2y$12$O9/GHLvYdM/IHufofC06DuuCr/BtYsSjDxlDNiSLNztpFU9J4Xm.u','demo_student','student@bice-learning.local','','2026-11-26 13:20:16','',0,'Demo Student');
 /*!40000 ALTER TABLE `bwp_users` ENABLE KEYS */;
 UNLOCK TABLES;
