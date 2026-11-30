@@ -1,0 +1,677 @@
+# MASTER PROMPT: COMPLETE WORDPRESS LMS PLATFORM DEVELOPMENT
+
+You are the lead WordPress developer, LMS architect, UI/UX designer and full-stack engineer responsible for building a complete, production-ready online learning platform for a coaching institute.
+
+Your task is to design, develop, test and prepare the entire platform for deployment.
+
+This is NOT a basic WordPress website. I want a professional, premium-quality LMS platform where students can purchase courses, access lessons, watch protected videos, download learning materials and track their progress.
+
+You must handle the entire development process independently.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+Build a complete online learning platform for courses such as:
+
+- Advanced Microsoft Excel
+- Power Query
+- Power BI
+- Microsoft Office
+- Data Analysis
+- Other professional and technical courses that may be introduced later.
+
+The platform should support both free and paid courses.
+
+Students should be able to explore courses, examine their curriculum, preview lessons, purchase courses, and access their purchased content through their personal dashboard.
+
+The website must be scalable so that new courses, instructors, learning materials and features can be added without rebuilding the platform.
+
+# 2. MANDATORY TECHNOLOGY STACK
+
+Use the following technology stack. Do not replace these technologies with alternatives.
+
+**CMS and Website**
+- WordPress
+- Elementor for website design and page building.
+- Tutor LMS for LMS functionality.
+
+**Authentication**
+- Firebase Authentication.
+- Support email/password authentication.
+- Google Sign-In.
+- Proper synchronization between Firebase users and WordPress users.
+- Ensure WordPress roles, Tutor LMS enrolments and student permissions remain synchronized.
+
+**Database**
+- MySQL / MariaDB.
+- WordPress database architecture.
+
+**Storage**
+- Hostinger WordPress hosting storage.
+- Store website assets, course documents, notes, cheat sheets and other resources in appropriate WordPress storage directories.
+
+**Payments**
+- Use reliable WordPress payment plugins.
+- Prefer WooCommerce integration with Tutor LMS where appropriate.
+- Support Indian payment methods, including UPI, debit cards, credit cards and net banking through a suitable Indian payment gateway such as Razorpay.
+- Implement secure payment verification and automatic course enrolment after successful payment.
+- Handle failed payments, cancelled transactions, refunds and duplicate payment callbacks.
+
+Do not hardcode API keys, passwords, payment credentials or other secrets.
+
+# 3. GOOGLE STITCH DESIGN FIRST
+
+Before writing any website code, complete the entire UI/UX design using Google Stitch MCP.
+
+I will provide Google Stitch MCP access and a fresh API key.
+
+Design the complete platform, including:
+
+- Homepage.
+- About page.
+- Course catalogue.
+- Course category pages.
+- Individual course landing pages.
+- Course curriculum and syllabus sections.
+- Student registration and login.
+- Student dashboard.
+- My Courses.
+- Course learning interface.
+- Video player interface.
+- Notes and cheat sheets section.
+- Student profile and settings.
+- Purchase and checkout pages.
+- Payment success and failure pages.
+- Instructor dashboard.
+- Admin dashboard.
+- Contact and support pages.
+- FAQ and policy pages.
+
+Create responsive layouts for desktop, tablets and mobile devices.
+
+Establish a consistent premium design system with typography, colors, spacing, components, cards, navigation and interaction patterns.
+
+The design should feel like a premium professional education platform, not a generic WordPress template.
+
+IMPORTANT: Once the Stitch designs are complete, use them as the primary reference when implementing the website in Elementor and WordPress.
+
+Do not switch to Next.js or another frontend framework. The actual production website MUST use the requested WordPress architecture.
+
+Do not skip the Stitch phase or start implementing generic UI before completing the designs.
+
+# 4. PUBLIC WEBSITE
+
+Build a complete public-facing website.
+
+**Homepage**
+
+Include:
+
+- Professional hero section.
+- Compelling headline and CTA.
+- Featured courses.
+- Popular courses.
+- Course categories.
+- Why learn with us?
+- Learning benefits.
+- Student testimonials.
+- Instructor information.
+- Frequently asked questions.
+- Contact section.
+- Professional footer.
+
+**Course Catalogue**
+
+Students should be able to:
+
+- Browse all available courses.
+- Search courses.
+- Filter by category.
+- Filter by price.
+- Filter by beginner, intermediate and advanced levels.
+- Sort by popularity, newest and price.
+- View course ratings and reviews.
+
+**Individual Course Landing Pages**
+
+Every course must have a detailed landing page containing:
+
+- Course title and description.
+- Course thumbnail and promotional video.
+- Instructor information.
+- Course level.
+- Course duration.
+- Total lessons.
+- Total modules.
+- Learning outcomes.
+- Prerequisites.
+- Software requirements.
+- Complete curriculum.
+- Module-wise lesson breakdown.
+- Free lesson previews.
+- Notes and downloadable resources information.
+- Student reviews.
+- Frequently asked questions.
+- Price and purchase button.
+
+Students must be able to inspect the entire curriculum BEFORE purchasing the course.
+
+Only the actual paid lessons and restricted learning materials should remain locked.
+
+# 5. COMPLETE LMS FUNCTIONALITY
+
+Use Tutor LMS as the primary LMS engine.
+
+Implement:
+
+**Course Management**
+- Create, edit and delete courses.
+- Organize courses into categories.
+- Create modules and lessons.
+- Add video lessons.
+- Add text lessons.
+- Add downloadable resources.
+- Add quizzes and assessments.
+- Set course prerequisites.
+- Set course duration.
+- Configure course access and enrolment.
+- Support free and paid courses.
+
+**Curriculum**
+
+The curriculum must support:
+
+- Multiple modules.
+- Multiple lessons per module.
+- Lesson descriptions.
+- Lesson durations.
+- Free lesson previews.
+- Locked lessons.
+- Progress indicators.
+
+**Student Learning Experience**
+
+Students should have:
+
+- Course progress tracking.
+- Completed lesson tracking.
+- Resume learning functionality.
+- Course completion status.
+- Quiz results.
+- Learning history.
+- Course completion certificates.
+
+# 6. PROTECTED VIDEO LEARNING SYSTEM
+
+THIS IS ONE OF THE MOST IMPORTANT PARTS OF THE PROJECT.
+
+Students must only be able to watch purchased course videos through the website's learning interface.
+
+Implement the strongest practical video protection possible within the available hosting infrastructure.
+
+Requirements:
+
+1. Do not expose direct public video file URLs.
+2. Do not provide download buttons.
+3. Disable right-click on the video player where practical.
+4. Hide unnecessary native player controls.
+5. Prevent unauthorized users from accessing video resources.
+6. Verify course enrolment and access permissions before serving video content.
+7. Prevent users from accessing another student's purchased courses.
+8. Protect video files from direct public access.
+9. Use authenticated streaming endpoints or another suitable protected delivery architecture.
+10. Use short-lived signed URLs or tokens where supported.
+11. Prevent simple URL sharing from granting access to other users.
+12. Implement basic anti-hotlinking and access validation.
+13. Display a professional custom video player.
+14. Support resume playback and lesson progress tracking.
+15. Add optional student-specific watermarking to discourage screen recording and redistribution.
+
+Evaluate the best practical solution for WordPress and Hostinger.
+
+IMPORTANT TECHNICAL REQUIREMENT:
+
+Do not assume that hiding the download button or disabling right-click makes a video secure.
+
+Browser-delivered videos cannot be made completely impossible to capture. Implement realistic protection and clearly document its limitations.
+
+If Hostinger shared storage cannot safely provide the required streaming protection, identify the limitation and implement the strongest feasible alternative without silently exposing public video URLs.
+
+Do not use insecure JavaScript-only protection as the primary security mechanism.
+
+# 7. NOTES, CHEAT SHEETS AND LEARNING RESOURCES
+
+Every course should support a dedicated learning resources section.
+
+Students should be able to access:
+
+- PDF notes.
+- Excel practice files.
+- Power Query practice files.
+- Cheat sheets.
+- Shortcuts and formula guides.
+- Templates.
+- Exercises.
+- Assignments.
+- Additional learning resources.
+
+Organize resources module-wise and lesson-wise wherever possible.
+
+Implement permissions so that students can only access resources belonging to courses they have purchased.
+
+Administrators should be able to upload, replace, organize and delete learning materials easily.
+
+Where appropriate, resources may be downloadable. Video protection rules must not accidentally prevent legitimate downloads of course notes.
+
+# 8. STUDENT DASHBOARD
+
+Create a premium student dashboard.
+
+Include:
+
+- Welcome section.
+- Profile information.
+- My Courses.
+- Continue Learning.
+- Recently accessed courses.
+- Course progress.
+- Completed courses.
+- Certificates.
+- Learning resources.
+- Purchase history.
+- Payment history.
+- Wishlist.
+- Notifications.
+- Account settings.
+- Logout.
+
+The dashboard should be clean, responsive and easy to navigate.
+
+# 9. ADMIN DASHBOARD
+
+Create a comprehensive administration experience.
+
+Administrators should be able to manage:
+
+**Courses**
+- Create and edit courses.
+- Upload videos.
+- Create curriculum.
+- Upload notes and cheat sheets.
+- Configure pricing.
+- Publish and unpublish courses.
+
+**Students**
+- View registered students.
+- Manage accounts.
+- View purchased courses.
+- Track student progress.
+- Manage enrolments.
+
+**Orders and Payments**
+- View orders.
+- View payment status.
+- Process refunds where supported.
+- View transaction history.
+
+**Website**
+- Manage homepage content.
+- Manage banners.
+- Manage testimonials.
+- Manage FAQs.
+- Manage categories.
+- Manage instructors.
+- Manage website pages.
+
+**Analytics**
+- Total students.
+- Total courses.
+- Total revenue.
+- Course sales.
+- Recent orders.
+- Student enrolments.
+- Course completion statistics.
+
+Use WordPress roles and capabilities correctly. Never expose administrator functionality to ordinary students.
+
+# 10. AUTHENTICATION AND SECURITY
+
+Implement Firebase Authentication properly.
+
+Requirements:
+
+- Email/password registration.
+- Google authentication.
+- Login and logout.
+- Password reset.
+- Email verification.
+- Secure session management.
+- Student profile synchronization.
+- WordPress user creation and synchronization.
+- Role-based access.
+- Secure authentication callbacks.
+
+Do not trust client-side authentication alone.
+
+Verify Firebase tokens on the server before granting protected access.
+
+Ensure that Firebase authentication, WordPress sessions, Tutor LMS enrolments and payment records work together correctly.
+
+Also implement:
+
+- Input validation.
+- CSRF protection.
+- Secure REST API endpoints.
+- Appropriate capability checks.
+- SQL injection prevention.
+- XSS prevention.
+- Rate limiting for sensitive endpoints.
+- Secure file access.
+- Proper security headers where supported.
+
+# 11. PAYMENTS AND COURSE ENROLMENT
+
+Use WordPress payment plugins rather than building an entire payment gateway from scratch.
+
+Prefer a reliable WooCommerce + Tutor LMS integration.
+
+Configure the architecture for an Indian audience.
+
+Requirements:
+
+- Course pricing in INR.
+- UPI payments.
+- Debit and credit cards.
+- Net banking.
+- Successful payment confirmation.
+- Automatic enrolment.
+- Failed payment handling.
+- Refund handling.
+- Order history.
+- Transaction records.
+- Payment verification through server-side gateway callbacks/webhooks.
+
+A student must NEVER receive paid course access simply because a frontend payment-success page was opened.
+
+Only verified payment records should grant course access.
+
+# 12. RESPONSIVE DESIGN AND PERFORMANCE
+
+The entire platform must work properly on:
+
+- Desktop.
+- Laptop.
+- Tablets.
+- Android phones.
+- iPhones.
+
+Optimize:
+
+- Page loading.
+- Images.
+- CSS.
+- JavaScript.
+- Database queries.
+- Caching.
+- Mobile navigation.
+- Video playback.
+
+Avoid unnecessary plugins and bloated code.
+
+Use lightweight, maintainable WordPress implementations.
+
+# 13. WORDPRESS DEVELOPMENT RULES
+
+Follow professional WordPress development practices.
+
+- Use a custom theme or child theme where appropriate.
+- Create custom functionality through a dedicated plugin.
+- Keep custom code separate from third-party plugins.
+- Use Elementor for editable website layouts.
+- Use Tutor LMS for actual LMS functionality.
+- Use WordPress hooks and filters instead of modifying plugin core files.
+- Maintain compatibility with WordPress updates.
+- Keep the code modular and documented.
+- Avoid unnecessary dependencies.
+- Never modify third-party plugin source files directly.
+
+Before selecting plugins, verify their compatibility, licensing requirements, maintenance status and integration capabilities.
+
+Do not purchase premium plugins or subscriptions without my approval.
+
+# 14. LOCAL DEVELOPMENT
+
+Develop the entire website in your localhost environment first.
+
+Set up:
+
+- WordPress.
+- MySQL/MariaDB.
+- Elementor.
+- Tutor LMS.
+- Required payment plugins.
+- Firebase integration.
+- Custom theme and plugins.
+- All required pages and functionality.
+
+Build and test the entire platform locally.
+
+Do not deliver a half-finished theme or a collection of disconnected pages.
+
+I expect a complete working website.
+
+# 15. GITHUB INTEGRATION
+
+Connect to my GitHub repository:
+
+Repository:
+https://github.com/kartik221a/bicelmswp
+
+Use the fresh GitHub Personal Access Token that I will provide through a secure credential mechanism.
+
+Push the entire project to this repository.
+
+Requirements:
+
+- Initialize Git if necessary.
+- Organize the repository professionally.
+- Include all custom themes.
+- Include all custom plugins.
+- Include project documentation.
+- Include deployment files.
+- Include the hostable folder described below.
+- Use meaningful commits.
+- Push changes to the main branch unless an existing repository structure requires otherwise.
+
+Never commit:
+- API keys.
+- Firebase private credentials.
+- Payment gateway secrets.
+- Database passwords.
+- wp-config.php containing production secrets.
+- Personal access tokens.
+- Sensitive environment files.
+
+Create an appropriate .gitignore.
+
+# 16. CRITICAL: HOSTABLE FOLDER
+
+Inside the root of the GitHub repository, create a folder named:
+
+hostable/
+
+This folder MUST contain exactly THREE deliverables:
+
+**FILE 1: database.sql**
+
+Create a complete, deployment-ready MySQL database SQL file.
+
+This file must be optimized for importing through phpMyAdmin on Hostinger.
+
+Requirements:
+
+- Include all necessary WordPress database tables.
+- Include custom plugin tables if required.
+- Include the necessary database structure and initial data.
+- Use efficient SQL statements.
+- Avoid unnecessary database overhead.
+- Ensure compatibility with the MySQL/MariaDB versions supported by Hostinger.
+- Avoid excessively large single INSERT statements.
+- Handle database table prefixes correctly.
+- Make the import suitable for typical phpMyAdmin upload and execution limits.
+- Include the required website configuration and content.
+- Document any necessary URL or database-prefix adjustments.
+
+The database should be ready for importing into a newly created Hostinger database.
+
+Do not include local database credentials or production secrets.
+
+**FILE 2: website.zip**
+
+Create a complete, deployment-ready ZIP archive of the website.
+
+This is the actual website that I will upload to Hostinger.
+
+Deployment process should be:
+
+1. Open Hostinger File Manager.
+2. Open public_html.
+3. Upload website.zip.
+4. Extract the archive.
+5. Configure the database connection.
+6. Complete the remaining setup steps.
+7. Website becomes operational.
+
+The ZIP must contain the correct directory structure.
+
+Do not create an unnecessary nested folder that forces me to move everything manually after extraction.
+
+Include:
+
+- WordPress installation files.
+- Custom theme.
+- Custom plugins.
+- Required website assets.
+- Elementor layouts and configurations where applicable.
+- Required supporting files.
+
+Third-party plugins and themes should only be included where their redistribution is permitted. Otherwise, document their installation process.
+
+Exclude:
+- Local development databases.
+- Cache files.
+- Temporary files.
+- Debug logs.
+- Development-only dependencies.
+- Local environment credentials.
+
+Do not create a ZIP containing only the custom theme. It must be the complete website deployment package.
+
+**FILE 3: DEPLOYMENT.md**
+
+Create a detailed deployment guide explaining:
+
+1. How to create a MySQL database in Hostinger.
+2. How to import database.sql using phpMyAdmin.
+3. How to upload website.zip.
+4. How to extract it inside public_html.
+5. How to configure wp-config.php.
+6. How to connect Firebase.
+7. How to configure payment gateway credentials.
+8. How to configure WordPress URLs and SSL.
+9. How to install any required plugins that cannot legally be bundled.
+10. How to test the website after deployment.
+
+Include troubleshooting instructions.
+
+Make this guide simple enough for someone who understands basic hosting but does not want to debug complicated code.
+
+IMPORTANT: The database and website ZIP must actually work together. Do not generate placeholder files or empty archives.
+
+Test the SQL import and ZIP installation using a clean local environment before considering these deliverables complete.
+
+# 17. TESTING AND QUALITY ASSURANCE
+
+Before delivery, thoroughly test:
+
+- Registration.
+- Login.
+- Google Sign-In.
+- Password reset.
+- Student dashboard.
+- Course catalogue.
+- Course curriculum.
+- Course previews.
+- Course purchases.
+- Payment verification.
+- Automatic enrolment.
+- Protected video playback.
+- Unauthorized video access.
+- Notes and cheat sheet access.
+- Lesson progress.
+- Quizzes.
+- Certificates.
+- Admin course management.
+- Student management.
+- Mobile responsiveness.
+- Database import.
+- ZIP deployment.
+
+Test both authorized and unauthorized access scenarios.
+
+Fix all critical bugs before pushing the final version.
+
+Do not claim a feature is complete if it has not been tested.
+
+# 18. FINAL DELIVERY
+
+Your final deliverables must include:
+
+1. Complete WordPress LMS website.
+2. Complete GitHub repository.
+3. Custom theme and plugins.
+4. Complete Google Stitch designs.
+5. Working Firebase authentication integration.
+6. Working payment integration architecture.
+7. Protected video learning system.
+8. Student dashboard.
+9. Admin dashboard.
+10. Course management functionality.
+11. hostable/database.sql
+12. hostable/website.zip
+13. hostable/DEPLOYMENT.md
+
+After completing the work, provide:
+
+- GitHub repository link.
+- Summary of implemented features.
+- List of installed plugins.
+- List of custom plugins and their purpose.
+- Any credentials or configuration values I must add.
+- Exact Hostinger deployment instructions.
+- Any known limitations.
+
+Do not stop after designing the website.
+
+Do not stop after creating the homepage.
+
+Do not stop after creating the WordPress theme.
+
+I want the COMPLETE LMS PLATFORM, ready for deployment.
+
+Work systematically, prioritize functionality and security, and maintain professional code quality throughout the project.
+
+---
+
+# FINAL INSTRUCTIONS
+
+Take ownership of the entire project.
+
+First complete Google Stitch designs, then develop the website locally, then test everything, then create the deployment package, and finally push the complete project to GitHub.
+
+If a technical limitation arises, explain it and implement the best practical alternative instead of silently skipping the feature.
+
+Do not ask me to make routine development decisions. Make sensible professional decisions independently and ask for approval only when an external purchase, paid subscription or irreversible action is required.
+
+**The ultimate goal: A premium, secure, scalable WordPress-based LMS platform that I can deploy directly on Hostinger.**

@@ -1,0 +1,18 @@
+/**
+ * BICE Firebase Auth — page-level tweaks that complement the theme stylesheet.
+ * Most styling comes from the BICE LMS theme; this file only patches details
+ * that belong to plugin-rendered state (messages, busy buttons).
+ */
+#bice-auth-msg:empty { display: none !important; }
+
+.bice-auth__msg { display: block; }
+
+.bice-auth form button[disabled] {
+  opacity: .65;
+  cursor: wait;
+}
+
+/* Firefox: keep inputs aligned with the design */
+.bice-auth input:-moz-autofill {
+  box-shadow: 0 0 0 1000px #F5F5F5 inset;
+}

@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+*.key
+wp-local/wp-config.php
+
+# Runtime & build artifacts
+runtime/
+tmp/
+logs/
+tool-results/
+agent-ctx/
+skills/
+node_modules/
+
+# Design review package (kept out of the site repo)
+download/
+
+# Local WordPress dev site: track ONLY the theme + auth plugin
+wp-local/*
+!wp-local/wp-content/
+wp-local/wp-content/*
+!wp-local/wp-content/themes/
+!wp-local/wp-content/plugins/
+wp-local/wp-content/themes/*
+!wp-local/wp-content/themes/bice-lms/
+wp-local/wp-content/plugins/*
+!wp-local/wp-content/plugins/bice-firebase-auth
+wp-local/wp-content/uploads/
+wp-local/wp-content/upgrade/
+wp-local/wp-content/elementor/
+wp-local/wp-content/et-cache/
+wp-local/wp-content/wc-logs/
+
+# Secrets
+scripts/.stitch_key
+scripts/.stitch_session

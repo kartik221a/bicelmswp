@@ -1,0 +1,236 @@
+/**
+ * BICE LMS — Tutor LMS overrides.
+ * Recolors Tutor's frontend (course pages, dashboard, checkout, learning area)
+ * to the BICE red/white/black design system.
+ */
+
+/* ---------- 1. Brand variables (Tutor uses these across all components) ---------- */
+body.bice-theme {
+  --tutor-brand-100: #FBE7EA;
+  --tutor-brand-200: #F6CBD2;
+  --tutor-brand-300: #EE9FAA;
+  --tutor-brand-400: #E2606E;
+  --tutor-brand-450: #DB3B4C;
+  --tutor-brand-500: #C8102E;
+  --tutor-brand-600: #AD0E28;
+  --tutor-brand-700: #8C0D20;
+  --tutor-brand-800: #6E0A19;
+  --tutor-brand-900: #500712;
+  --tutor-color-primary: #C8102E;
+  --tutor-text-brand: #C8102E;
+  --tutor-color-gray: #F5F5F5;
+  --tutor-border-idle: #CFCFCF;
+  --tutor-body-color: #3D3D3D;
+  --tutor-font-family-body: 'Inter', sans-serif;
+}
+
+body.bice-theme .tutor-card,
+body.bice-theme .tutor-card2 {
+  border-radius: 16px;
+  border-color: var(--bice-gray-300, #CFCFCF);
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+
+/* ---------- 2. Buttons ---------- */
+body.bice-theme .tutor-btn {
+  font-family: var(--bice-font-body, 'Inter', sans-serif);
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background .18s ease, color .18s ease;
+}
+body.bice-theme .tutor-btn-primary,
+body.bice-theme .tutor-button-primary,
+body.bice-theme .tutor-btn.is-primary {
+  background: #C8102E !important;
+  border-color: #C8102E !important;
+  color: #fff !important;
+}
+body.bice-theme .tutor-btn-primary:hover,
+body.bice-theme .tutor-button-primary:hover {
+  background: #8C0D20 !important;
+  border-color: #8C0D20 !important;
+  color: #fff !important;
+}
+body.bice-theme .tutor-btn-outline-primary {
+  border-color: #0A0A0A !important;
+  color: #0A0A0A !important;
+  background: transparent;
+}
+body.bice-theme .tutor-btn-outline-primary:hover {
+  background: #0A0A0A !important;
+  color: #fff !important;
+}
+body.bice-theme .tutor-btn-ghost { color: #C8102E; }
+
+/* ---------- 3. Dashboard (black sidebar + white content) ---------- */
+body.bice-theme .tutor-dashboard-sidebar {
+  background: #0A0A0A;
+  border-radius: 16px;
+  padding: 20px 0 12px;
+  border: 0;
+}
+body.bice-theme .tutor-dashboard-sidebar * {
+  color: #d6d6d6 !important;
+  border-color: #262626 !important;
+}
+body.bice-theme .tutor-dashboard-sidebar-logo,
+body.bice-theme .tutor-dashboard-sidebar-logo a {
+  color: #fff !important;
+}
+body.bice-theme .tutor-dashboard-sidebar-nav ul li a,
+body.bice-theme .tutor-dashboard-menu-item a {
+  color: #d6d6d6 !important;
+  border-left: 3px solid transparent !important;
+  transition: color .15s ease, background .15s ease;
+}
+body.bice-theme .tutor-dashboard-sidebar-nav ul li a:hover,
+body.bice-theme .tutor-dashboard-menu-item a:hover {
+  color: #fff !important;
+  background: #1A1A1A;
+}
+body.bice-theme .tutor-dashboard-sidebar-nav ul li.is-active a,
+body.bice-theme .tutor-dashboard-menu-item.is-active a,
+body.bice-theme .tutor-dashboard-sidebar-nav ul li.active a,
+body.bice-theme .tutor-dashboard-menu-item.active a {
+  color: #C8102E !important;
+  border-left-color: #C8102E !important;
+  background: #161616;
+}
+body.bice-theme .tutor-dashboard-sidebar .tutor-avatar img { border-radius: 50%; }
+
+/* Dashboard content typography */
+body.bice-theme .tutor-dashboard-content h2,
+body.bice-theme .tutor-dashboard-content h3,
+body.bice-theme .tutor-dashboard-header h2 {
+  font-family: var(--bice-font-head, 'Sora', sans-serif);
+  color: #0A0A0A;
+}
+body.bice-theme .tutor-dashboard-content a:not(.tutor-btn):not(.tutor-button) { color: #C8102E; }
+body.bice-theme .tutor-dashboard-header { border-radius: 16px; }
+
+/* Tables: black header band */
+body.bice-theme .tutor-dashboard-content table thead tr th,
+body.bice-theme .tutor-table thead th {
+  background: #0A0A0A !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+body.bice-theme .tutor-table td,
+body.bice-theme .tutor-table th {
+  border-color: #EDEDED !important;
+}
+
+/* ---------- 4. Progress bars ---------- */
+body.bice-theme .tutor-progress-bar,
+body.bice-theme .tutor-progress {
+  background: #F5F5F5;
+  border-radius: 999px;
+}
+body.bice-theme .tutor-progress-bar .tutor-progress-value,
+body.bice-theme .tutor-progress .tutor-progress-value,
+body.bice-theme .tutor-progress [class*="progress-value"] {
+  background: #C8102E !important;
+  border-radius: 999px;
+}
+body.bice-theme .tutor-progress-percent { color: #0A0A0A; font-weight: 700; }
+
+/* ---------- 5. Course single page ---------- */
+body.bice-theme .tutor-course-details-title,
+body.bice-theme .tutor-course-details-page-header-title,
+body.bice-theme .tutor-course-details-page-header-title h1 {
+  font-family: var(--bice-font-head, 'Sora', sans-serif);
+  color: #0A0A0A;
+  letter-spacing: -0.015em;
+}
+body.bice-theme .tutor-course-details-tutor-info,
+body.bice-theme .tutor-course-meta,
+body.bice-theme .tutor-course-metadata {
+  color: #6B6B6B;
+}
+body.bice-theme .tutor-course-details-page-main-content {
+  border-radius: 16px;
+  border-color: #CFCFCF;
+}
+body.bice-theme .tutor-badge-label,
+body.bice-theme .tutor-badge {
+  background: #FBE7EA !important;
+  color: #C8102E !important;
+  border-radius: 999px;
+  font-weight: 600;
+}
+body.bice-theme .tutor-rating-star,
+body.bice-theme .tutor-star-rating-server-side span,
+body.bice-theme .tutor-rating-text span {
+  color: #C8102E;
+}
+body.bice-theme .tutor-accordion-item-header {
+  font-weight: 600;
+  color: #0A0A0A;
+}
+body.bice-theme .tutor-accordion-item.is-active .tutor-accordion-item-header,
+body.bice-theme .tutor-accordion-item-header:hover {
+  color: #C8102E;
+}
+
+/* Price on course page */
+body.bice-theme .tutor-course-details-page-header-right .tutor-course-price,
+body.bice-theme .tutor-course-price {
+  font-family: var(--bice-font-head, 'Sora', sans-serif);
+  font-weight: 800;
+  color: #0A0A0A;
+}
+body.bice-theme .tutor-course-price .tutor-text-bold { color: #0A0A0A; }
+
+/* ---------- 6. Checkout ---------- */
+body.bice-theme .tutor-checkout-wrapper,
+body.bice-theme .tutor-checkout-main,
+body.bice-theme .tutor-checkout-sidebar,
+body.bice-theme .tutor-checkout-order-summary,
+body.bice-theme .tutor-checkout-payment-options {
+  border-radius: 16px;
+}
+body.bice-theme .tutor-checkout-payment-item.is-active,
+body.bice-theme .tutor-checkout-payment-item.selected {
+  border-color: #C8102E !important;
+  box-shadow: 0 0 0 2px rgba(200,16,46,.14);
+}
+body.bice-theme .tutor-checkout-place-order-button,
+body.bice-theme .tutor-checkout-place-order button[type="submit"] {
+  background: #C8102E !important;
+  border-color: #C8102E !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-weight: 600;
+}
+body.bice-theme .tutor-checkout-place-order-button:hover {
+  background: #8C0D20 !important;
+}
+
+/* ---------- 7. Learning area (lesson / video page) ---------- */
+body.bice-theme .tutor-course-content-lesson,
+body.bice-theme .tutor-lesson {
+  color: #3D3D3D;
+}
+body.bice-theme .tutor-lesson-list .tutor-lesson-list-item.is-active,
+body.bice-theme .tutor-lesson-list .tutor-lesson-list-item.active {
+  background: #FBE7EA;
+}
+body.bice-theme .tutor-lesson-list .tutor-lesson-list-item.is-active a,
+body.bice-theme .tutor-lesson-list .tutor-lesson-list-item.active a {
+  color: #C8102E;
+}
+body.bice-theme .tutor-course-complete-form button,
+body.bice-theme .tutor-btn-complete {
+  background: #C8102E !important;
+  border-color: #C8102E !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+body.bice-theme .tutor-single-lesson-content a { color: #C8102E; }
+
+/* ---------- 8. Misc ---------- */
+body.bice-theme .tutor-alert { border-radius: 10px; }
+body.bice-theme .tutor-alert-success { background: #F5F5F5; border-color: #CFCFCF; color: #0A0A0A; }
+body.bice-theme .tutor-alert-danger,
+body.bice-theme .tutor-alert-warning { background: #FBE7EA; border-color: rgba(200,16,46,.25); color: #8C0D20; }
+body.bice-theme ::selection { background: #C8102E; color: #fff; }

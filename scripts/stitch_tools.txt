@@ -1,0 +1,971 @@
+HTTP 200
+============================================================
+TOOL: create_project
+desc: Creates a new Stitch project. A project is a container for UI designs and frontend code.
+
+{
+ "description": "Request message for CreateProject.",
+ "properties": {
+  "title": {
+   "description": "Optional. The title of the project.",
+   "type": "string"
+  }
+ },
+ "type": "object"
+}
+============================================================
+TOOL: get_project
+desc: Retrieves the details of a specific Stitch project using its project name.
+
+{
+ "description": "Request message for GetProject.",
+ "properties": {
+  "name": {
+   "description": "Required. Identifier. The resource name of the project to retrieve. Format: `projects/{project}` Example: `projects/4044680601076201931`",
+   "type": "string",
+   "x-google-identifier": true
+  }
+ },
+ "required": [
+  "name"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: update_project
+desc: Updates a Stitch project's metadata (such as title, background_theme, or visibility) and/or canvas screen instances (positions, dimensions, labels, or hidden state). Supports both V1 (PROJECT_DESIGN) and V2 (DESIGN_V2) projects.
+
+{
+ "$defs": {
+  "ScreenInstance": {
+   "description": "An instance of a screen on the project. Next ID: 18",
+   "properties": {
+    "groupId": {
+     "description": "Optional. Group identifier for Genie Agent output grouping. Screens with the same groupId are rendered and interact as a group.",
+     "type": "string"
+    },
+    "groupName": {
+     "description": "Optional. Human-readable name for the group (e.g., \"Warm Minimalism\", \"Ethereal Glow\").",
+     "type": "string"
+    },
+    "height": {
+     "description": "Optional. The screen height.",
+     "format": "int32",
+     "type": "integer"
+    },
+    "hidden": {
+     "description": "Optional. User driven action hiding screen from the canvas.",
+     "type": "boolean"
+    },
+    "id": {
+     "description": "Optional. The screen instance id.",
+     "type": "string"
+    },
+    "isFavourite": {
+     "description": "Optional. Whether this screen is marked as a favourite by the user.",
+     "type": "boolean"
+    },
+    "isResized": {
+     "description": "Optional. Whether this screen has been resized by the user.",
+     "type": "boolean"
+    },
+    "label": {
+     "description": "Optional. The screen label.",
+     "type": "string"
+    },
+    "needsLayout": {
+     "description": "Optional. Whether this screen instance needs frontend layout positioning. Set by the PostProcessor when auto-linking screens that the agent generated but the frontend has not yet positioned on the canvas.",
+     "type": "boolean"
+    },
+    "sourceAsset": {
+     "description": "Optional. The resource name of the source asset. Format: assets/{asset}. Only one of the following fields should be set: this field, sourceScreen, textContent.",
+     "type": "string"
+    },
+    "sourceScreen": {
+     "description": "Optional. The resource name of the source screen. Format: projects/{project}/screens/{screen}. Only one of the following fields should be set: this field, sourceAsset, textContent.",
+     "type": "string"
+    },
+    "textContent": {
+     "description": "Optional. Text content for TEXT_INSTANCE nodes. Only one of the following fields should be set: this field, sourceScreen, sourceAsset.",
+     "type": "string"
+    },
+    "type": {
+     "description": "Optional. The type of screen instance.",
+     "enum": [
+      "SCREEN_INSTANCE_TYPE_UNSPECIFIED",
+      "SCREEN_INSTANCE",
+      "DESIGN_SYSTEM_INSTANCE",
+      "GROUP_INSTANCE",
+      "TEXT_INSTANCE"
+     ],
+     "type": "string",
+     "x-google-enum-descriptions": [
+      "The unspecified value.",
+      "A screen instance.",
+      "A design system instance.",
+      "A group instance.",
+      "A text instance."
+     ]
+    },
+    "variantScreenInstance": {
+     "$ref": "#/$defs/ScreenInstance",
+     "description": "Optional. The variant Screen Instance."
+    },
+    "width": {
+     "description": "Optional. The screen width.",
+     "format": "int32",
+     "type": "integer"
+    },
+    "x": {
+     "description": "Optional. The x position of the screen.",
+     "format": "int32"
+============================================================
+TOOL: delete_project
+desc: Deletes a specific Stitch project using its project name.
+
+**Instructions for Tool Call:**
+
+*  This action cannot be undone. Please confirm with "yes" or "no" to proceed.
+
+{
+ "description": "Request message for DeleteProject.",
+ "properties": {
+  "name": {
+   "description": "Required. Identifier. The resource name of the project to delete. Format: `projects/{project}` Example: `projects/4044680601076201931`",
+   "type": "string",
+   "x-google-identifier": true
+  }
+ },
+ "required": [
+  "name"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: list_projects
+desc: Lists Stitch projects accessible to the user, most recently updated first. By default, it lists projects owned by the user.
+Results are paginated (default 50, max 100 per page). If `next_page_token` is non-empty, call `list_projects` again with `page_token` set to it to fetch more projects.
+Projects are returned in a lightweight view without screens or the design system markdown. Use `get_project` and `list_screens` for project details.
+
+{
+ "description": "Request message for ListProjects.",
+ "properties": {
+  "filter": {
+   "description": "Optional. A filter to apply to the list of projects, following a subset of AIP-160. This service supports filtering on the `view` field. Supported filters: * `view=owned`: Lists only projects owned by the user. This is the default behavior if no filter is specified. * `view=shared`: Lists only projects shared with the user. Example: `view=owned`",
+   "type": "string"
+  },
+  "pageSize": {
+   "description": "Optional. The maximum number of projects to return in one page. Defaults to 50 when unset or 0. The maximum value is 100; larger values are coerced to 100. Results are sorted by most recently updated first.",
+   "format": "int32",
+   "type": "integer"
+  },
+  "pageToken": {
+   "description": "Optional. A page token returned as `next_page_token` by a previous `list_projects` call. Pass it, with the same `filter`, to fetch the next page. Leave empty to fetch the first page.",
+   "type": "string"
+  }
+ },
+ "type": "object"
+}
+============================================================
+TOOL: list_screens
+desc: Lists all screens within a given Stitch project.
+
+{
+ "description": "Request message for ListScreens.",
+ "properties": {
+  "projectId": {
+   "description": "Required. Identifier. The project ID to list screens for, example: '4044680601076201931', without the `projects/` prefix.",
+   "type": "string",
+   "x-google-identifier": true
+  }
+ },
+ "required": [
+  "projectId"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: get_screen
+desc: Retrieves the details of a specific screen within a project.
+
+{
+ "description": "Request message for GetScreen.",
+ "properties": {
+  "name": {
+   "description": "Required. Identifier. The resource name of the screen to retrieve. Format: `projects/{project}/screens/{screen}` Example: `projects/4044680601076201931/screens/98b50e2ddc9943efb387052637738f61`",
+   "type": "string",
+   "x-google-identifier": true
+  }
+ },
+ "required": [
+  "name"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: update_screen
+desc: Updates the HTML code or screenshot of a specific screen within a Stitch project.
+
+{
+ "description": "Request message for UpdateScreen.",
+ "properties": {
+  "htmlCodeBase64": {
+   "description": "Optional. The base64-encoded HTML code of the screen.",
+   "type": "string"
+  },
+  "name": {
+   "description": "Required. Identifier. The resource name of the screen to update. Format: `projects/{project}/screens/{screen}` Example: `projects/4044680601076201931/screens/98b50e2ddc9943efb387052637738f61`",
+   "type": "string",
+   "x-google-identifier": true
+  },
+  "screenshotBase64": {
+   "description": "Optional. The base64-encoded screenshot image (PNG) of the screen.",
+   "type": "string"
+  },
+  "updateMask": {
+   "description": "Optional. The list of fields to update (e.g., \"html_code\", \"screenshot\").",
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  }
+ },
+ "required": [
+  "name"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: download_file
+desc: Downloads the content of a screen file: its HTML code or its screenshot.
+
+**Instructions for Tool Call:**
+*  Set `name` to the file's resource name from a screen's `html_code.name` or `screenshot.name` (returned by `get_screen`, `list_screens`, or the generation tools), e.g. `projects/4044680601076201931/files/ea26dc974c014bf28342b805ed0b7cfc`.
+*  Use this tool instead of fetching `download_url` directly: those URLs require credentials and return a JSON wrapper rather than the file.
+
+**Output:**
+*  `html` holds the raw HTML for HTML files.
+*  `image` holds the image bytes (base64-encoded in JSON) for images, with `image_metadata` (`mime_type`, `width`, `height`).
+
+{
+ "description": "Request message for DownloadFile.",
+ "properties": {
+  "name": {
+   "description": "Required. The resource name of the file to download, as returned in a screen's `html_code.name` or `screenshot.name`. Format: `projects/{project}/files/{file}` Example: `projects/4044680601076201931/files/ea26dc974c014bf28342b805ed0b7cfc`",
+   "type": "string"
+  }
+ },
+ "required": [
+  "name"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: generate_screen_from_text
+desc: Generates a new screen within a project from a text prompt.
+
+**Instructions for Tool Call:**
+*  This action can take a few minutes to complete. Please be patient. DO NOT RETRY.
+*  If the tool fails with a timeout, don't retry. Instead, try to get the screen with `get_screen` method every 30 seconds for up to 10 times before giving up.
+*  If the tool call fails due to connection error, the generation process may still succeed. Please try to get the screen with `get_screen` method later.
+
+**Output:**
+*  **`output_components`**: If `output_components` contains text, return it to the user. If `output_components` contains suggestions (e.g. "Yes, make them all"), present these suggestions to the user. If the user accepts one of the suggestions, call `generate_screen_from_text` again with `prompt
+{
+ "description": "Request message for GenerateScreenFromText.",
+ "properties": {
+  "designSystem": {
+   "description": "Optional. Optional design system id to use for generating the new screen. Leave empty for the first screen of a new project: Stitch automatically generates a design system that fits the prompt. Set it to reuse an existing design system of the project (from a previous `output_components` or `list_design_systems`) for design consistency. Example: `assets/15996705518239280238`.",
+   "type": "string"
+  },
+  "deviceType": {
+   "description": "The type of device that captured the screenshot, e.g., mobile or desktop.",
+   "enum": [
+    "DEVICE_TYPE_UNSPECIFIED",
+    "MOBILE",
+    "DESKTOP",
+    "TABLET",
+    "AGNOSTIC"
+   ],
+   "type": "string",
+   "x-google-enum-descriptions": [
+    "Unspecified device type.",
+    "A design for a mobile device.",
+    "A design for a desktop device.",
+    "A design for a tablet device.",
+    "A design that is not tied to a specific device."
+   ]
+  },
+  "modelId": {
+   "description": "Optional. The model to use for generation.",
+   "enum": [
+    "MODEL_ID_UNSPECIFIED",
+    "GEMINI_3_8_FLASH",
+    "GEMINI_3_5_FLASH_LITE"
+   ],
+   "type": "string",
+   "x-google-enum-descriptions": [
+    "Unspecified model.",
+    "Gemini 3.8 Flash.",
+    "Gemini 3.5 Flash-Lite."
+   ]
+  },
+  "projectId": {
+   "description": "Required. The project ID to generate the screen for, example: '4044680601076201931', without the `projects/` prefix.",
+   "type": "string"
+  },
+  "prompt": {
+   "description": "Required. The input text to generate the screen from.",
+   "type": "string"
+  }
+ },
+ "required": [
+  "projectId",
+  "prompt"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: edit_screens
+desc: Edits existing screens within a project using a text prompt.
+
+**Instructions for Tool Call:**
+*  This action can take a few minutes to complete. Please be patient. DO NOT RETRY.
+*  If the tool call fails due to connection error, the process may still succeed.
+
+{
+ "description": "Request message for EditScreens.",
+ "properties": {
+  "deviceType": {
+   "description": "Optional. The type of device that captured the screenshot, e.g., mobile or desktop.",
+   "enum": [
+    "DEVICE_TYPE_UNSPECIFIED",
+    "MOBILE",
+    "DESKTOP",
+    "TABLET",
+    "AGNOSTIC"
+   ],
+   "type": "string",
+   "x-google-enum-descriptions": [
+    "Unspecified device type.",
+    "A design for a mobile device.",
+    "A design for a desktop device.",
+    "A design for a tablet device.",
+    "A design that is not tied to a specific device."
+   ]
+  },
+  "modelId": {
+   "description": "Optional. The model to use for generation.",
+   "enum": [
+    "MODEL_ID_UNSPECIFIED",
+    "GEMINI_3_8_FLASH",
+    "GEMINI_3_5_FLASH_LITE"
+   ],
+   "type": "string",
+   "x-google-enum-descriptions": [
+    "Unspecified model.",
+    "Gemini 3.8 Flash.",
+    "Gemini 3.5 Flash-Lite."
+   ]
+  },
+  "projectId": {
+   "description": "Required. The project ID of screens to edit, example: '4044680601076201931', without the `projects/` prefix.",
+   "type": "string"
+  },
+  "prompt": {
+   "description": "Required. The input text to generate the screen from.",
+   "type": "string"
+  },
+  "selectedScreenIds": {
+   "description": "Required. The screen IDs of screens to edit, example: ['98b50e2ddc9943efb387052637738f61', '98b50e2ddc9943efb387052637738f62'], without the `screens/` prefix.",
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  }
+ },
+ "required": [
+  "projectId",
+  "selectedScreenIds",
+  "prompt"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: generate_variants
+desc: Generates variants of existing screens within a project using a text prompt.
+
+**Instructions for Tool Call:**
+*  If the tool fails with a timeout, don't retry. Instead, try to get the screen with `get_screen` method every 30 seconds for up to 10 times before giving up.
+
+{
+ "$defs": {
+  "VariantOptions": {
+   "description": "Configuration options for design variant generation. This message captures all parameters used to generate variants, allowing the configuration to be stored, replayed, or analyzed.",
+   "properties": {
+    "aspects": {
+     "description": "Optional. Specific aspects to focus on. If empty, all aspects may be varied.",
+     "items": {
+      "enum": [
+       "VARIANT_ASPECT_UNSPECIFIED",
+       "LAYOUT",
+       "COLOR_SCHEME",
+       "IMAGES",
+       "TEXT_FONT",
+       "TEXT_CONTENT"
+      ],
+      "type": "string",
+      "x-google-enum-descriptions": [
+       "Unspecified aspect.",
+       "Layout: Arrangement of elements on the screen.",
+       "Color scheme: Colors used on the screen.",
+       "Images: Images used on the screen.",
+       "Text font: Fonts used for text on the screen.",
+       "Text content: Text content on the screen."
+      ]
+     },
+     "type": "array"
+    },
+    "creativeRange": {
+     "description": "Optional. Creative range for variations. Default: EXPLORE",
+     "enum": [
+      "CREATIVE_RANGE_UNSPECIFIED",
+      "REFINE",
+      "EXPLORE",
+      "REIMAGINE"
+     ],
+     "type": "string",
+     "x-google-enum-descriptions": [
+      "Unspecified creative range.",
+      "Subtle refinements, closely adhering to original.",
+      "Balanced exploration. Default.",
+      "Radical explorations, fundamentally challenging the original."
+     ]
+    },
+    "variantCount": {
+     "description": "Optional. Number of variants to generate (1-5). Default: 3",
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  }
+ },
+ "description": "Request message for GenerateVariants.",
+ "properties": {
+  "deviceType": {
+   "description": "Optional. The type of device that captured the screenshot, e.g., mobile or desktop.",
+   "enum": [
+    "DEVICE_TYPE_UNSPECIFIED",
+    "MOBILE",
+    "DESKTOP",
+    "TABLET",
+    "AGNOSTIC"
+   ],
+   "type": "string",
+   "x-google-enum-descriptions": [
+    "Unspecified device type.",
+    "A design for a mobile device.",
+    "A design for a desktop device.",
+    "A design for a tablet device.",
+    "A design that is not tied to a specific device."
+   ]
+  },
+  "modelId": {
+   "description": "Optional. The model to use for generation.",
+   "enum": [
+    "MODEL_ID_UNSPECIFIED",
+    "GEMINI_3_8_FLASH",
+    "GEMINI_3_5_FLASH_LITE"
+   ],
+   "type": "string",
+   "x-google-enum-descriptions": [
+    "Unspecified model.",
+    "Gemini 3.8 Flash.",
+    "Gemini 3.5 Flash-Lite."
+   ]
+  },
+  "projectId": {
+   "description": "Required. The project ID of screens to generate variants for, example: '4044680601076201931', without the `projects/` prefix.",
+   "type": "string"
+  },
+  "prompt": {
+   "description": "Required. The input text used to generate the variants.",
+   "type": "string"
+  },
+  "selectedScreenIds": {
+   "description": "Required. The screen ids of screen to generate variants for, example: ['98b50e2ddc9943efb387052637738f61', '98b50e2ddc9943efb3
+============================================================
+TOOL: upload_design_md
+desc: Uploads DESIGN.md to a Stitch project. Use this tool when the user wants to create a design system from a DESIGN.md file.
+
+**Instructions for Tool Call:**
+*  Call `create_design_system_from_design_md` tool immediately after this tool to create the design system from the uploaded DESIGN.md, and display the design system in the UI.
+
+{
+ "description": "Request message for UploadDesignMd.",
+ "properties": {
+  "designMdBase64": {
+   "description": "Required. The base64-encoded DESIGN.md content. The decoded content must be valid UTF-8; uploads with invalid UTF-8 bytes will be rejected. Run `base64 -w 0 <filename>` to get the base64-encoded string.",
+   "type": "string"
+  },
+  "projectId": {
+   "description": "Required. The project ID to upload the DESIGN.md to, example: '4044680601076201931', without the `projects/` prefix.",
+   "type": "string"
+  }
+ },
+ "required": [
+  "projectId",
+  "designMdBase64"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: create_design_system
+desc: Creates a new design system for a project. Use this tool when the user wants to set or update the overall visual theme, style, or branding of the application.
+This includes configuring:
+- Color Palette: Presets, custom primary colors, and saturation levels.
+- Typography: Font families (e.g., Inter, Roboto, etc.).
+- Shape: Corner roundness for UI elements.
+- Appearance: Light and dark mode background colors.
+- Design MD: Free-form design instructions in markdown.
+This tool establishes the foundational design tokens that apply across all screens in the project.
+
+**Instructions for Tool Call:**
+*  Call `update_design_system` tool immediately after this tool to apply the design system to the project, and display the design system in the UI.
+
+{
+ "$defs": {
+  "DesignSystem": {
+   "description": "Represents a collection of guidelines, design tokens, and reusable components that define the visual and functional characteristics of a product's design. This is used to guide the generation of consistent and branded designs. LINT.IfChange",
+   "properties": {
+    "displayName": {
+     "description": "Required. Specifies the display name of the design system.",
+     "type": "string"
+    },
+    "theme": {
+     "$ref": "#/$defs/DesignTheme",
+     "description": "Required. Specifies the theme of the design system."
+    }
+   },
+   "required": [
+    "displayName",
+    "theme"
+   ],
+   "type": "object"
+  },
+  "DesignTheme": {
+   "description": "The theme of the design. Next ID: 15 LINT.IfChange",
+   "properties": {
+    "bodyFont": {
+     "description": "Required. Specifies the body font.",
+     "enum": [
+      "FONT_UNSPECIFIED",
+      "BE_VIETNAM_PRO",
+      "EPILOGUE",
+      "INTER",
+      "LEXEND",
+      "MANROPE",
+      "NEWSREADER",
+      "NOTO_SERIF",
+      "PLUS_JAKARTA_SANS",
+      "PUBLIC_SANS",
+      "SPACE_GROTESK",
+      "SPLINE_SANS",
+      "WORK_SANS",
+      "DOMINE",
+      "LIBRE_CASLON_TEXT",
+      "EB_GARAMOND",
+      "LITERATA",
+      "SOURCE_SERIF_4",
+      "SOURCE_SERIF_FOUR",
+      "MONTSERRAT",
+      "METROPHOBIC",
+      "METROPOLIS",
+      "SOURCE_SANS_3",
+      "SOURCE_SANS_THREE",
+      "NUNITO_SANS",
+      "ARIMO",
+      "HANKEN_GROTESK",
+      "RUBIK",
+      "GEIST",
+      "DM_SANS",
+      "IBM_PLEX_SANS",
+      "SORA",
+      "ANYBODY",
+      "ANTON",
+      "ARCHIVO_NARROW",
+      "ATKINSON_HYPERLEGIBLE_NEXT",
+      "BARLOW_CONDENSED",
+      "BEBAS_NEUE",
+      "BODONI_MODA",
+      "BRICOLAGE_GROTESQUE",
+      "CHIVO",
+      "CLIMATE_CRISIS",
+      "COMFORTAA",
+      "COURIER_PRIME",
+      "FIRA_SANS",
+      "GOOGLE_SANS",
+      "GOOGLE_SANS_CODE",
+      "GOOGLE_SANS_FLEX",
+      "GOOGLE_SANS_MONO",
+      "GOOGLE_SANS_TEXT",
+      "IBM_PLEX_SERIF",
+      "JETBRAINS_MONO",
+      "KARLA",
+      "LIBRE_FRANKLIN",
+      "MERRIWEATHER",
+      "NOTO_SANS",
+      "OPEN_SANS",
+      "OSWALD",
+      "OUTFIT",
+      "PLAYFAIR_DISPLAY",
+      "POIRET_ONE",
+      "QUESTRIAL",
+      "QUICKSAND",
+      "RALEWAY",
+      "ROBOTO_FLEX",
+      "SPACE_MONO",
+      "SYNE",
+      "VOLLKORN"
+     ],
+     "type": "string",
+     "x-google-enum-deprecated": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+   
+============================================================
+TOOL: create_design_system_from_design_md
+desc: Creates a design system for a project, with user uploaded DESIGN.md file, and displays the design system in the UI.
+
+**Instructions for Tool Call:**
+*  Should call `upload_design_md` tool first to upload DESIGN.md to a Stitch project.
+
+{
+ "$defs": {
+  "SelectedScreenInstance": {
+   "description": "A screen instance to be edited by the agent, selected by the user.",
+   "properties": {
+    "id": {
+     "description": "Required. The id of the screen instance, **NOT** the source screen id. This is available in the screen instances in the Project info, fetched by `get_project`.",
+     "type": "string"
+    },
+    "sourceScreen": {
+     "description": "Required. The source screen of the screen instance. The resource name of the source screen. Format: projects/{project}/screens/{screen}",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "sourceScreen"
+   ],
+   "type": "object"
+  }
+ },
+ "description": "Request message for CreateDesignSystemFromDesignMd.",
+ "properties": {
+  "deviceType": {
+   "description": "Optional. The device type of the screen.",
+   "enum": [
+    "DEVICE_TYPE_UNSPECIFIED",
+    "MOBILE",
+    "DESKTOP",
+    "TABLET",
+    "AGNOSTIC"
+   ],
+   "type": "string",
+   "x-google-enum-descriptions": [
+    "Unspecified device type.",
+    "A design for a mobile device.",
+    "A design for a desktop device.",
+    "A design for a tablet device.",
+    "A design that is not tied to a specific device."
+   ]
+  },
+  "projectId": {
+   "description": "Required. The project ID to update design system for, example: '4044680601076201931', without the `projects/` prefix.",
+   "type": "string"
+  },
+  "selectedScreenInstance": {
+   "$ref": "#/$defs/SelectedScreenInstance",
+   "description": "Required. The screen instance to create the design system from, which is created by UploadDesignMd RPC."
+  }
+ },
+ "required": [
+  "projectId",
+  "selectedScreenInstance"
+ ],
+ "type": "object"
+}
+============================================================
+TOOL: update_design_system
+desc: Updates a design system for a project. Use this tool when the user wants to change the overall visual theme, style, or branding of the application.
+This includes configuring:
+- Color Palette: Presets, custom primary colors, and saturation levels.
+- Typography: Font families (e.g., Inter, Roboto, etc.).
+- Shape: Corner roundness for UI elements.
+- Appearance: Light and dark mode background colors.
+- Design MD: Free-form design instructions in markdown.
+This tool establishes the foundational design tokens that apply across all screens in the project.
+
+{
+ "$defs": {
+  "DesignSystem": {
+   "description": "Represents a collection of guidelines, design tokens, and reusable components that define the visual and functional characteristics of a product's design. This is used to guide the generation of consistent and branded designs. LINT.IfChange",
+   "properties": {
+    "displayName": {
+     "description": "Required. Specifies the display name of the design system.",
+     "type": "string"
+    },
+    "theme": {
+     "$ref": "#/$defs/DesignTheme",
+     "description": "Required. Specifies the theme of the design system."
+    }
+   },
+   "required": [
+    "displayName",
+    "theme"
+   ],
+   "type": "object"
+  },
+  "DesignTheme": {
+   "description": "The theme of the design. Next ID: 15 LINT.IfChange",
+   "properties": {
+    "bodyFont": {
+     "description": "Required. Specifies the body font.",
+     "enum": [
+      "FONT_UNSPECIFIED",
+      "BE_VIETNAM_PRO",
+      "EPILOGUE",
+      "INTER",
+      "LEXEND",
+      "MANROPE",
+      "NEWSREADER",
+      "NOTO_SERIF",
+      "PLUS_JAKARTA_SANS",
+      "PUBLIC_SANS",
+      "SPACE_GROTESK",
+      "SPLINE_SANS",
+      "WORK_SANS",
+      "DOMINE",
+      "LIBRE_CASLON_TEXT",
+      "EB_GARAMOND",
+      "LITERATA",
+      "SOURCE_SERIF_4",
+      "SOURCE_SERIF_FOUR",
+      "MONTSERRAT",
+      "METROPHOBIC",
+      "METROPOLIS",
+      "SOURCE_SANS_3",
+      "SOURCE_SANS_THREE",
+      "NUNITO_SANS",
+      "ARIMO",
+      "HANKEN_GROTESK",
+      "RUBIK",
+      "GEIST",
+      "DM_SANS",
+      "IBM_PLEX_SANS",
+      "SORA",
+      "ANYBODY",
+      "ANTON",
+      "ARCHIVO_NARROW",
+      "ATKINSON_HYPERLEGIBLE_NEXT",
+      "BARLOW_CONDENSED",
+      "BEBAS_NEUE",
+      "BODONI_MODA",
+      "BRICOLAGE_GROTESQUE",
+      "CHIVO",
+      "CLIMATE_CRISIS",
+      "COMFORTAA",
+      "COURIER_PRIME",
+      "FIRA_SANS",
+      "GOOGLE_SANS",
+      "GOOGLE_SANS_CODE",
+      "GOOGLE_SANS_FLEX",
+      "GOOGLE_SANS_MONO",
+      "GOOGLE_SANS_TEXT",
+      "IBM_PLEX_SERIF",
+      "JETBRAINS_MONO",
+      "KARLA",
+      "LIBRE_FRANKLIN",
+      "MERRIWEATHER",
+      "NOTO_SANS",
+      "OPEN_SANS",
+      "OSWALD",
+      "OUTFIT",
+      "PLAYFAIR_DISPLAY",
+      "POIRET_ONE",
+      "QUESTRIAL",
+      "QUICKSAND",
+      "RALEWAY",
+      "ROBOTO_FLEX",
+      "SPACE_MONO",
+      "SYNE",
+      "VOLLKORN"
+     ],
+     "type": "string",
+     "x-google-enum-deprecated": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+   
+============================================================
+TOOL: list_design_systems
+desc: Lists all design systems for a given project.
+
+{
+ "description": "Request message for ListDesignSystems.",
+ "properties": {
+  "projectId": {
+   "description": "Optional. The project ID to list design systems for, example: '4044680601076201931', without the `projects/` prefix. If empty, lists all global design systems.",
+   "type": "string"
+  }
+ },
+ "type": "object"
+}
+============================================================
+TOOL: apply_design_system
+desc: Applies a design system to a list of screens. Use this tool when the user wants to update one or more screens to match the style of a design system.
+This tool applies the selected design system's foundational design tokens (colors, fonts, shapes, etc.) to the chosen screens, modifying their appearance to align with the design system.
+
+{
+ "$defs": {
+  "SelectedScreenInstance": {
+   "description": "A screen instance to be edited by the agent, selected by the user.",
+   "properties": {
+    "id": {
+     "description": "Required. The id of the screen instance, **NOT** the source screen id. This is available in the screen instances in the Project info, fetched by `get_project`.",
+     "type": "string"
+    },
+    "sourceScreen": {
+     "description": "Required. The source screen of the screen instance. The resource name of the source screen. Format: projects/{project}/screens/{screen}",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "sourceScreen"
+   ],
+   "type": "object"
+  }
+ },
+ "description": "Request message for ApplyDesignSystem.",
+ "properties": {
+  "assetId": {
+   "description": "Required. The asset id of the design system to apply, can be fetched from 'list_design_systems'. Example: '15996705518239280238', without the `assets/` prefix.",
+   "type": "string"
+  },
+  "projectId": {
+   "description": "Required. The project ID of screen instances to edit, example: '4044680601076201931', without the `projects/` prefix.",
+   "type": "string"
+  },
+  "selectedScreenInstances": {
+   "description": "Required. The screen instances to edit, which is available in the Project info, fetched by `get_project`.",
+   "items": {
+    "$ref": "#/$defs/SelectedScreenInstance"
+   },
+   "type": "array"
+  }
+ },
+ "required": [
+  "projectId",
+  "selectedScreenInstances",
+  "assetId"
+ ],
+ "type": "object"
+}
