@@ -9,14 +9,17 @@ OLD = b'YOUR-DOMAIN.com'
 NEW = b'bice.annaadhya.com'
 
 REPLACEMENTS = [
+    # round 2: pre-fill Hostinger DB credentials (password stays EDIT ME)
     # required (must appear exactly once each)
-    (b"define( 'WP_HOME', 'https://YOUR-DOMAIN.com' );",
-     b"define( 'WP_HOME', 'https://bice.annaadhya.com' );", True),
-    (b"define( 'WP_SITEURL', 'https://YOUR-DOMAIN.com' );",
-     b"define( 'WP_SITEURL', 'https://bice.annaadhya.com' );", True),
+    (b"'YOUR_DATABASE_NAME'", b"'u921418187_bice'", True),
+    (b"'YOUR_DATABASE_USER'", b"'u921418187_bice'", True),
+    (b"'YOUR_DATABASE_PASSWORD'", b"'EDIT_ME_PASTE_DB_PASSWORD'", True),
+    (b"define( 'DB_HOST', 'localhost' );",
+     b"define( 'DB_HOST', 'srv687.hstgr.io:3306' );", True),
     # optional comment refresh (em-dash tolerant)
-    (b" * EDIT ME \xe2\x80\x94 your live domain (same value in both lines).",
-     b" * Live domain - already set to https://bice.annaadhya.com (no edit needed).", False),
+    (b"// ** EDIT ME \xe2\x80\x94 MySQL settings from Hostinger hPanel -> Databases ** //",
+     b"// ** EDIT ME - paste the DB password below. Name/user/host are already set ** //", False),
+    (b" );       // e.g. u123456789_bice", b" );", False),
 ]
 
 

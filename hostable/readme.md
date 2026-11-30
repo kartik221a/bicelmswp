@@ -32,14 +32,20 @@ Total time: roughly 30–45 minutes.
 
 ---
 
-## 1. Create the MySQL database
+## 1. MySQL database (already created)
 
-1. Hostinger hPanel → **Websites → Manage → Databases → Management** (or the standalone *MySQL Databases* panel).
-2. Create a database:
-   - **Database name:** `bice_lms` (Hostinger prepends your account prefix, e.g. `u123456789_bice_lms` — note the FULL name).
-   - **Username:** `bice` (full name again with prefix, e.g. `u123456789_bice`).
-   - **Password:** generate a strong one and save it.
-3. The database host is always `localhost` on Hostinger.
+The database exists on the Hostinger account and matches the package:
+
+| Setting | Value |
+| --- | --- |
+| Host | `srv687.hstgr.io:3306` |
+| Database | `u921418187_bice` |
+| Username | `u921418187_bice` |
+| Password | *(the one you set when creating it — needed in Step 4)* |
+
+All of these are already written into `wp-config.php` except the password.
+If you ever re-create the database, keep the user name identical to the DB
+name (Hostinger convention) and update wp-config.php to match.
 
 ---
 
@@ -64,13 +70,13 @@ Total time: roughly 30–45 minutes.
 
 ---
 
-## 4. Configure wp-config.php
+## 4. Configure wp-config.php (two fills)
 
 1. In File Manager, right-click `wp-config.php` → **Edit**.
-2. Fill in, marked with `EDIT ME`:
-   - `DB_NAME`, `DB_USER`, `DB_PASSWORD` — from Step 1. `DB_HOST` stays `localhost`.
-   - **Keys and salts:** open <https://api.wordpress.org/secret-key/1.1/salt/>, copy the generated block, and replace the whole `AUTH_KEY … NONCE_SALT` section.
-   - `WP_HOME` / `WP_SITEURL` — already set to `https://bice.annaadhya.com`; leave them as they are.
+2. Only two things to fill:
+   - `DB_PASSWORD` — replace `EDIT_ME_PASTE_DB_PASSWORD` with the database password from Step 1 (keep the quotes).
+   - **Keys and salts:** open <https://api.wordpress.org/secret-key/1.1/salt/>, copy the generated block, and replace the whole `AUTH_KEY … NONCE_SALT` section. (Deliberately NOT pre-baked: this repo is public, committed salts would let anyone forge logins.)
+   - Everything else is already set: DB name/user/host, `$table_prefix = 'bwp_';`, `WP_HOME`/`WP_SITEURL` = `https://bice.annaadhya.com`.
    - `BICE_FIREBASE_PROJECT_ID` and `BICE_FIREBASE_API_KEY` — from Step 9 (can be left empty until Firebase is ready; email/password login then falls back to the standard WordPress form).
 3. Save. Do **not** change `$table_prefix = 'bwp_';`.
 
@@ -203,7 +209,7 @@ a paid CDN/Vimeo/Bunny-level service).
 
 | Symptom | Fix |
 | --- | --- |
-| "Error establishing a database connection" | wp-config.php DB_NAME/USER/PASSWORD wrong; use the FULL prefixed names from hPanel. |
+| "Error establishing a database connection" | wp-config.php `DB_PASSWORD` wrong (name/user/host are pre-filled) — re-check the DB password; host must be `srv687.hstgr.io:3306`. |
 | Blank page after import | Edit wp-config → set `WP_DEBUG true` temporarily; usually a missing salt block or wrong `$table_prefix`. |
 | Homepage works but inner pages 404 | Settings → Permalinks → Save (rewrite flush); confirm `.htaccess` exists in `public_html`. |
 | Course price shows ₹0 / Free | Course → edit → "Price type" is `paid` and linked product has the price; check `_tutor_course_product_id` meta. |
