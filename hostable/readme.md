@@ -10,7 +10,7 @@ The package has exactly three deliverables:
 | --- | --- |
 | `database.sql` | Full database dump: content, courses, lessons, pages, menus, users, plugin settings. Table prefix: `bwp_`. All URLs are set to the placeholder `https://YOUR-DOMAIN.com` — one search-replace at the end points them to your real domain. |
 | `website.zip` | The complete WordPress install (core + custom theme + all plugins + media + secure video store). Extract directly inside `public_html`. |
-| `DEPLOYMENT.md` | This guide. |
+| `readme.md` | This guide. |
 
 Pre-configured accounts inside the database:
 
@@ -81,13 +81,7 @@ Total time: roughly 30–45 minutes.
 The database was exported with the placeholder domain `https://YOUR-DOMAIN.com`
 (110 references in posts, menus, media and settings).
 
-**Option A — the included script (recommended, no plugins needed):**
-
-1. Upload `scripts/search-replace.php` (from the repository, `hostable/tools/`)
-   to `public_html`.
-2. Visit `https://YOUR-DOMAIN.com/search-replace.php?from=YOUR-DOMAIN.com&to=yourdomain.com`… no — this script is **CLI-only** for security. Use Option B if you cannot run SSH.
-
-**Option B — Better Search Replace plugin (no SSH needed):**
+**Better Search Replace plugin (no SSH needed — recommended):**
 
 1. WP Admin → Plugins → Add New → install **Better Search Replace**.
 2. Tools → Better Search Replace:
@@ -96,7 +90,7 @@ The database was exported with the placeholder domain `https://YOUR-DOMAIN.com`
    - Select **all tables** → check **"Run as dry run?"** first → then run for real.
 3. Deactivate + delete the plugin afterwards.
 
-**With SSH (Hostinger Business+):** from `public_html`:
+**With SSH (Hostinger Business+ alternative):** from `public_html`:
 ```bash
 wp search-replace 'https://YOUR-DOMAIN.com' 'https://yourdomain.com' --all-tables
 ```

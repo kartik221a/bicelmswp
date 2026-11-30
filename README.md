@@ -20,8 +20,7 @@ Purchase → Cashfree (verified server-side) → WooCommerce order
 hostable/                          ← DEPLOYMENT PACKAGE (Hostinger-ready)
 ├── database.sql                   ← full DB dump (prefix bwp_, placeholder URLs)
 ├── website.zip                    ← complete WordPress + theme + all plugins
-├── DEPLOYMENT.md                  ← step-by-step Hostinger guide
-└── tools/search-replace.php       ← domain switcher (wp-cli)
+└── readme.md                      ← step-by-step Hostinger guide
 
 wp-local/wp-content/
 ├── themes/bice-lms/               ← custom BICE theme (Stitch design system)
@@ -63,6 +62,6 @@ wp eval-file scripts/seed-content.php   # demo courses (idempotent)
 
 ## Deployment
 
-See **`hostable/DEPLOYMENT.md`** — hPanel database → import `database.sql` →
+See **`hostable/readme.md`** — hPanel database → import `database.sql` →
 upload `website.zip` → fill wp-config.php → search-replace domain → connect
 Cashfree + Firebase. ~45 minutes end to end.
