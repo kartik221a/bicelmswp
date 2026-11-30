@@ -41,9 +41,11 @@ check('no CREATE DATABASE / USE statement',
 check('no localhost/127.0.0.1/file paths',
       not re.search(r'localhost|127\.0\.0\.1|/home/z|wp-local', sql, re.I))
 
-# 8. Placeholder domain present, count it
-n_ph = len(re.findall(r'YOUR-DOMAIN\.com', sql))
-check('placeholder domain present', n_ph > 0, f'{n_ph} refs')
+# 8. Live domain baked in, placeholder fully gone
+n_old = len(re.findall(r'YOUR-DOMAIN\.com', sql))
+check('placeholder domain fully removed', n_old == 0, f'{n_old} refs left')
+n_new = len(re.findall(r'bice\.annaadhya\.com', sql))
+check('live domain baked in', n_new == 110, f'{n_new} refs')
 
 # 9. Zero-date defaults are session-guarded (SQL_MODE set at top clears NO_ZERO_DATE)
 zero_dates = len(re.findall(r"'0000-00-00", sql))

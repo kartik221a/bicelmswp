@@ -18,8 +18,8 @@ Purchase → Cashfree (verified server-side) → WooCommerce order
 
 ```
 hostable/                          ← DEPLOYMENT PACKAGE (Hostinger-ready)
-├── database.sql                   ← full DB dump (prefix bwp_, placeholder URLs)
-├── website.zip                    ← complete WordPress + theme + all plugins
+├── database.sql                   ← full DB dump (prefix bwp_, live domain bice.annaadhya.com baked in)
+├── website.zip                    ← complete WordPress + theme + all plugins (wp-config pre-set for bice.annaadhya.com)
 └── readme.md                      ← step-by-step Hostinger guide
 
 wp-local/wp-content/
@@ -63,5 +63,7 @@ wp eval-file scripts/seed-content.php   # demo courses (idempotent)
 ## Deployment
 
 See **`hostable/readme.md`** — hPanel database → import `database.sql` →
-upload `website.zip` → fill wp-config.php → search-replace domain → connect
-Cashfree + Firebase. ~45 minutes end to end.
+upload `website.zip` → fill wp-config.php DB credentials + salts → connect
+Cashfree + Firebase. The live domain `https://bice.annaadhya.com` is already
+baked into the dump and wp-config — no search-replace needed. ~30 minutes end
+to end.

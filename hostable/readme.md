@@ -8,7 +8,7 @@ The package has exactly three deliverables:
 
 | File | What it is |
 | --- | --- |
-| `database.sql` | Full database dump: content, courses, lessons, pages, menus, users, plugin settings. Table prefix: `bwp_`. All URLs are set to the placeholder `https://YOUR-DOMAIN.com` — one search-replace at the end points them to your real domain. |
+| `database.sql` | Full database dump: content, courses, lessons, pages, menus, users, plugin settings. Table prefix: `bwp_`. All 110 URLs are already set to the live domain `https://bice.annaadhya.com` — no search-replace needed. |
 | `website.zip` | The complete WordPress install (core + custom theme + all plugins + media + secure video store). Extract directly inside `public_html`. |
 | `readme.md` | This guide. |
 
@@ -24,7 +24,7 @@ Pre-configured accounts inside the database:
 ## 0. What you need before starting
 
 1. A Hostinger hosting plan (Business/Premium or better) with an empty `public_html`.
-2. A domain (e.g. `bicelearning.in`) added to the hosting plan, **SSL enabled**.
+2. A domain added to the hosting plan with **SSL enabled** — this package is pre-configured for `https://bice.annaadhya.com` (live).
 3. Your Cashfree merchant **App ID** and **Secret Key** (test first: dashboard.cashfree.com → Development/Merchant dashboard).
 4. A Firebase project (free Spark plan is enough) — see Step 9.
 
@@ -46,7 +46,7 @@ Total time: roughly 30–45 minutes.
 ## 2. Import database.sql with phpMyAdmin
 
 1. Open the database in **phpMyAdmin** (hPanel → Databases → Enter phpMyAdmin).
-2. Tab **Import** → choose `database.sql` → **Import** (256 KB — well under every upload limit).
+2. Tab **Import** → choose `database.sql` → **Import** (251 KB — well under every upload limit).
 3. Verify: the table list shows ~70 tables, all prefixed `bwp_` (posts, users, wc_orders, tutor_*, bice_*).
 
 > **If the database name/prefix differs** from `bwp_`, keep the prefix as-is:
@@ -70,35 +70,25 @@ Total time: roughly 30–45 minutes.
 2. Fill in, marked with `EDIT ME`:
    - `DB_NAME`, `DB_USER`, `DB_PASSWORD` — from Step 1. `DB_HOST` stays `localhost`.
    - **Keys and salts:** open <https://api.wordpress.org/secret-key/1.1/salt/>, copy the generated block, and replace the whole `AUTH_KEY … NONCE_SALT` section.
-   - `WP_HOME` / `WP_SITEURL` — your live domain, e.g. `https://bicelearning.com` (twice).
+   - `WP_HOME` / `WP_SITEURL` — already set to `https://bice.annaadhya.com`; leave them as they are.
    - `BICE_FIREBASE_PROJECT_ID` and `BICE_FIREBASE_API_KEY` — from Step 9 (can be left empty until Firebase is ready; email/password login then falls back to the standard WordPress form).
 3. Save. Do **not** change `$table_prefix = 'bwp_';`.
 
 ---
 
-## 5. Fix account passwords + domain references (search & replace)
+## 5. Set the account passwords
 
-The database was exported with the placeholder domain `https://YOUR-DOMAIN.com`
-(110 references in posts, menus, media and settings).
+The live domain is already baked into the package — the database (all 110 URL
+references in posts, menus, media and settings) and `wp-config.php` both point
+to `https://bice.annaadhya.com`, so **no search-and-replace is needed**.
 
-**Better Search Replace plugin (no SSH needed — recommended):**
-
-1. WP Admin → Plugins → Add New → install **Better Search Replace**.
-2. Tools → Better Search Replace:
-   - Search for: `YOUR-DOMAIN.com`
-   - Replace with: `yourdomain.com` (no `https://`, no trailing slash)
-   - Select **all tables** → check **"Run as dry run?"** first → then run for real.
-3. Deactivate + delete the plugin afterwards.
-
-**With SSH (Hostinger Business+ alternative):** from `public_html`:
-```bash
-wp search-replace 'https://YOUR-DOMAIN.com' 'https://yourdomain.com' --all-tables
-```
+> Only if you ever redeploy under a DIFFERENT domain: install the
+> **Better Search Replace** plugin, replace `bice.annaadhya.com` with the new
+> domain across all tables, and update `WP_HOME`/`WP_SITEURL` in wp-config.php.
 
 **Passwords (do this right after first login):**
 
-1. Go to `https://yourdomain.com/wp-admin` → log in? You cannot yet — first run:
-   `https://yourdomain.com/wp-login.php` → **Lost your password?** → enter `admin@bice-learning.local`… email delivery needs SMTP. Fastest path: **hPanel → Databases → phpMyAdmin → `bwp_users`** → edit `bice_admin` → set `user_pass` to a new value with function `MD5` (temporary) → log in → **Users → Profile** → set a real password (WordPress re-hashes it).
+1. Open `https://bice.annaadhya.com/wp-login.php` — you cannot log in yet, so set the admin password first: **hPanel → Databases → phpMyAdmin → `bwp_users`** → edit `bice_admin` → set `user_pass` to a new value with function `MD5` (temporary) → log in at `https://bice.annaadhya.com/wp-admin` → **Users → Profile** → set a real password (WordPress re-hashes it).
 2. Repeat for `demo_student` (`student@bice-learning.local`) — or simply delete the demo student once you create real students.
 
 > Emails (password resets, order receipts) need SMTP: install **WP Mail SMTP** free
@@ -122,7 +112,7 @@ wp search-replace 'https://YOUR-DOMAIN.com' 'https://yourdomain.com' --all-table
    - **Mode:** keep **Sandbox = yes** for the first test purchase, switch to `no` (production) after.
    - Save.
 2. In the **Cashfree merchant dashboard** → Payment pages / Webhooks → add the webhook endpoint:
-   `https://yourdomain.com/?wc-api=wc_cashfree` (the plugin registers this return/notify handler — check the exact URL shown in the plugin settings page).
+   `https://bice.annaadhya.com/?wc-api=wc_cashfree` (the plugin registers this return/notify handler — check the exact URL shown in the plugin settings page).
 3. Test a real ₹1 purchase of "Advanced Microsoft Excel" in Sandbox:
    - Buy from the course page → Cashfree checkout (UPI/card/netbanking all available) → pay → order completes.
    - WP Admin → WooCommerce → Orders: status `processing`/`completed`.
@@ -183,7 +173,7 @@ a paid CDN/Vimeo/Bunny-level service).
    - `apiKey` → `BICE_FIREBASE_API_KEY` in wp-config.php
    - `projectId` → `BICE_FIREBASE_PROJECT_ID`
    - (authDomain is derived automatically)
-4. **Authentication → Settings → Authorized domains** → add your domain (`yourdomain.com`).
+4. **Authentication → Settings → Authorized domains** → add `bice.annaadhya.com`.
 5. Done — the BICE sign-in page (`/sign-in/`) now uses Firebase for
    email/password, Google sign-in and password reset. Every Firebase login is
    verified server-side (RS256 JWT against Google's public keys) and synced to
