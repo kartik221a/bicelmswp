@@ -1,0 +1,69 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 07 — CTA BANNER  (React Bits inspired: Border Beam + Shine Effect)
+  Paste into an Elementor "HTML" widget. Rotating red beam around the banner.
+  ✏️ EDIT: headline, subtext, button labels + links.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-cta{position:relative;background:#0a0a0a;padding:96px 24px;font-family:'Inter',sans-serif;color:#fff}
+.bz-cta *,.bz-cta *::before,.bz-cta *::after{box-sizing:border-box}
+.bz-cta__inner{max-width:1240px;margin:0 auto}
+.bz-cta__banner{position:relative;overflow:hidden;border-radius:28px;padding:78px 40px;text-align:center;background:radial-gradient(1200px 480px at 50% -12%,rgba(200,16,46,.4),rgba(200,16,46,0) 62%),linear-gradient(180deg,#12090c,#0c0c11)}
+.bz-cta.bz-armed .bz-cta__banner{opacity:0;translate:0 26px}
+.bz-cta.bz-in .bz-cta__banner{opacity:1;translate:0 0;transition:opacity .8s cubic-bezier(.22,1,.36,1),translate .8s cubic-bezier(.22,1,.36,1)}
+.bz-cta__beam{position:absolute;inset:0;border-radius:28px;padding:1.5px;pointer-events:none;z-index:1;overflow:hidden}
+.bz-cta__beam::before{content:"";position:absolute;inset:-150%;background:conic-gradient(from 0deg,transparent 0 320deg,#c8102e 340deg,#ff8a3d 355deg,transparent 360deg);animation:bzbeam 6s linear infinite}
+.bz-cta__beam::after{content:"";position:absolute;inset:2px;border-radius:26px;background:#0c0c11}
+@keyframes bzbeam{to{transform:rotate(360deg)}}
+.bz-cta__banner::after{content:"";position:absolute;top:0;bottom:0;width:34%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);transform:skewX(-18deg);animation:bzcta-shine 5.5s ease-in-out infinite;animation-delay:1.2s;z-index:2;pointer-events:none}
+@keyframes bzcta-shine{0%{left:-50%}55%,100%{left:130%}}
+.bz-cta__content{position:relative;z-index:3;max-width:44rem;margin:0 auto}
+.bz-cta__content h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.1rem,3.8vw,3.1rem);letter-spacing:-.02em;line-height:1.12;color:#fff;margin:0 0 16px}
+.bz-cta__content p{font-size:1.05rem;line-height:1.7;color:#a1a1aa;margin:0 0 34px}
+.bz-cta__btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.bz-cta__btn{display:inline-flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:600;font-size:.98rem;padding:15px 30px;border-radius:14px;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s}
+.bz-cta__btn--primary{color:#fff;background:linear-gradient(135deg,#e11b3f,#c8102e 55%,#8c0d20);box-shadow:0 10px 30px rgba(200,16,46,.4)}
+.bz-cta__btn--primary:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(200,16,46,.6)}
+.bz-cta__btn--ghost{color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.bz-cta__btn--ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.bz-cta__note{margin-top:22px;font-size:.8rem;color:#6f6f78}
+@media (max-width:640px){.bz-cta{padding:78px 16px}.bz-cta__banner{padding:56px 22px}}
+@media (prefers-reduced-motion:reduce){.bz-cta__beam::before,.bz-cta__banner::after{animation:none}.bz-cta__banner{opacity:1;translate:0 0}}
+</style>
+
+<section class="bz-cta">
+  <div class="bz-cta__inner">
+    <div class="bz-cta__banner">
+      <div class="bz-cta__beam" aria-hidden="true"></div>
+      <div class="bz-cta__content">
+        <!-- ✏️ EDIT: CTA copy -->
+        <h2>Your next role starts with <span style="background:linear-gradient(92deg,#ff5a5f,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent">one decision</span></h2>
+        <p>Join 50,000+ learners building data careers with BICE. Start free today — upgrade whenever you're ready.</p>
+        <div class="bz-cta__btns">
+          <a class="bz-cta__btn bz-cta__btn--primary" href="/sign-in">Start learning free</a>
+          <a class="bz-cta__btn bz-cta__btn--ghost" href="/courses">Browse courses</a>
+        </div>
+        <div class="bz-cta__note">No credit card required for free courses · Cancel anytime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-cta').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.2 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+  });
+})();
+</script>

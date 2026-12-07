@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BICE Home — React Bits Edition (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#0a0a0a}
+  body{font-family:'Inter',sans-serif}
+</style>
+</head>
+<body>
+<!-- 01-hero-aurora.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 01 — HERO  (React Bits inspired: Aurora + BlurText + GradientText)
+  Paste into an Elementor "HTML" widget. Self-contained: CSS + JS included.
+  Fonts: uses Sora / Inter — already loaded by the bice-lms theme.
+  ✏️ EDIT: headline words, subtext, button labels + links, badge numbers.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-hero{position:relative;overflow:hidden;background:#0a0a0a;padding:110px 24px 92px;color:#fff;font-family:'Inter',sans-serif;--bz-red:#c8102e;--bz-red2:#e11b3f;--bz-amber:#ff8a3d;}
+.bz-hero *,.bz-hero *::before,.bz-hero *::after{box-sizing:border-box}
+.bz-hero__bg{position:absolute;inset:0;pointer-events:none}
+.bz-hero__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse 92% 82% at 50% 38%,#000 25%,transparent 74%);mask-image:radial-gradient(ellipse 92% 82% at 50% 38%,#000 25%,transparent 74%)}
+.bz-orb{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.bz-orb--1{width:540px;height:540px;left:-150px;top:-170px;opacity:.55;background:radial-gradient(circle at 35% 35%,rgba(200,16,46,.9),rgba(200,16,46,0) 70%);animation:bzdrift1 18s ease-in-out infinite alternate}
+.bz-orb--2{width:470px;height:470px;right:-130px;top:30px;opacity:.4;background:radial-gradient(circle at 60% 40%,rgba(255,138,61,.55),rgba(255,138,61,0) 70%);animation:bzdrift2 22s ease-in-out infinite alternate}
+.bz-orb--3{width:620px;height:620px;left:32%;bottom:-330px;opacity:.5;background:radial-gradient(circle at 50% 50%,rgba(140,13,32,.8),rgba(140,13,32,0) 72%);animation:bzdrift3 26s ease-in-out infinite alternate}
+@keyframes bzdrift1{to{transform:translate(72px,52px) scale(1.12)}}
+@keyframes bzdrift2{to{transform:translate(-64px,74px) scale(.9)}}
+@keyframes bzdrift3{to{transform:translate(-44px,-64px) scale(1.1)}}
+.bz-hero__inner{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
+.bz-chip{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:600;letter-spacing:.16em;color:#f3d2d8;background:rgba(200,16,46,.14);border:1px solid rgba(200,16,46,.4);border-radius:999px;padding:9px 16px;margin:0 0 26px}
+.bz-chip i{width:8px;height:8px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 0 0 rgba(255,90,110,.6);animation:bzpulse 2s infinite}
+@keyframes bzpulse{0%{box-shadow:0 0 0 0 rgba(255,90,110,.55)}70%{box-shadow:0 0 0 9px rgba(255,90,110,0)}100%{box-shadow:0 0 0 0 rgba(255,90,110,0)}}
+.bz-hero__title{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,5.1vw,4.15rem);line-height:1.06;letter-spacing:-.02em;color:#fff;margin:0 0 22px}
+.bz-word{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(16px) scale(.97);animation:bzword .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes bzword{to{opacity:1;filter:blur(0);transform:none}}
+.bz-grad{background:linear-gradient(92deg,#c8102e,#ff5a5f 45%,#ff8a3d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bzshine 5s ease-in-out infinite}
+@keyframes bzshine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.bz-grad.bz-word{animation:bzword .7s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*70ms) forwards,bzshine 5s ease-in-out infinite}
+.bz-hero__sub{font-size:1.07rem;line-height:1.75;color:#a1a1aa;max-width:33rem;margin:0 0 34px}
+.bz-hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 30px}
+.bz-btn{display:inline-flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:600;font-size:.97rem;padding:15px 28px;border-radius:14px;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s,border-color .25s;will-change:transform}
+.bz-btn svg{flex:none}
+.bz-btn--primary{color:#fff;background:linear-gradient(135deg,#e11b3f,#c8102e 55%,#8c0d20);box-shadow:0 10px 30px rgba(200,16,46,.35)}
+.bz-btn--primary:hover{box-shadow:0 16px 44px rgba(200,16,46,.55)}
+.bz-btn--primary svg{transition:transform .25s}
+.bz-btn--primary:hover svg{transform:translateX(4px)}
+.bz-btn--ghost{color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.bz-btn--ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.bz-hero__trust{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;color:#8b8b93;max-width:30rem}
+.bz-hero__trust svg{flex:none;margin-top:2px}
+.bz-hero__media{position:relative}
+.bz-hero__frame{position:relative;max-width:450px;margin:0 auto}
+.bz-hero__ring{position:absolute;inset:-3px;border-radius:30px;overflow:hidden;background:rgba(255,255,255,.08)}
+.bz-hero__ring::before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0 300deg,#c8102e 335deg,#ff8a3d 352deg,transparent 360deg);animation:bzspin 6.5s linear infinite}
+@keyframes bzspin{to{transform:rotate(360deg)}}
+.bz-hero__frame img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:28px}
+.bz-float{position:absolute;z-index:2;background:rgba(17,17,22,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 17px;display:flex;flex-direction:column;gap:2px;box-shadow:0 14px 34px rgba(0,0,0,.45);animation:bzbob 5.5s ease-in-out infinite alternate}
+.bz-float strong{font-family:'Sora',sans-serif;font-size:1.16rem;color:#fff;line-height:1.1}
+.bz-float span{font-size:.68rem;color:#a1a1aa;letter-spacing:.08em;text-transform:uppercase}
+.bz-float--a{top:28px;left:-34px}
+.bz-float--b{bottom:32px;right:-30px;animation-delay:1.7s}
+@keyframes bzbob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.bz-hero__scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:24px;height:38px;border:2px solid rgba(255,255,255,.22);border-radius:14px;display:flex;justify-content:center;padding-top:7px}
+.bz-hero__scroll span{width:3px;height:8px;border-radius:3px;background:#ff5a6e;animation:bzdrop 1.8s ease-in-out infinite}
+@keyframes bzdrop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.bz-hero.bz-motion-off .bz-word{animation:none;opacity:1;filter:none;transform:none}
+@media (max-width:1024px){.bz-hero{padding:90px 20px 80px}.bz-hero__inner{grid-template-columns:1fr;gap:44px}.bz-hero__media{max-width:440px;margin:0 auto;width:100%}.bz-float--a{left:-10px}.bz-float--b{right:-10px}}
+@media (max-width:480px){.bz-hero__cta .bz-btn{width:100%;justify-content:center}.bz-float{padding:10px 13px}}
+@media (prefers-reduced-motion:reduce){.bz-hero *{animation:none!important;transition:none!important}.bz-word{opacity:1;filter:none;transform:none}}
+</style>
+
+<div class="bz-hero">
+  <div class="bz-hero__bg" aria-hidden="true">
+    <div class="bz-hero__grid"></div>
+    <span class="bz-orb bz-orb--1"></span>
+    <span class="bz-orb bz-orb--2"></span>
+    <span class="bz-orb bz-orb--3"></span>
+  </div>
+
+  <div class="bz-hero__inner">
+    <div class="bz-hero__copy">
+      <!-- ✏️ EDIT: badge text -->
+      <span class="bz-chip"><i></i>NEW EXECUTIVE CURRICULUM 2026</span>
+
+      <!-- ✏️ EDIT: headline (the <span class="bz-grad"> word gets the animated gradient) -->
+      <h1 class="bz-hero__title" aria-label="Learn skills that move your career forward">Learn skills that move your <span class="bz-grad">career</span> forward</h1>
+
+      <!-- ✏️ EDIT: subtext -->
+      <p class="bz-hero__sub">Master high-impact craft in software engineering, data and AI with world-class practitioners. Cohort-based, highly curated, undeniably rigorous.</p>
+
+      <div class="bz-hero__cta">
+        <!-- ✏️ EDIT: button labels + links -->
+        <a class="bz-btn bz-btn--primary" href="/sign-in">Start learning free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="bz-btn bz-btn--ghost" href="/courses">Explore courses</a>
+      </div>
+
+      <div class="bz-hero__trust">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ff5a6e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg>
+        <span>Direct syllabus accreditation vetted by senior staff &amp; tech directors worldwide</span>
+      </div>
+    </div>
+
+    <div class="bz-hero__media">
+      <div class="bz-hero__frame">
+        <div class="bz-hero__ring" aria-hidden="true"></div>
+        <!-- ✏️ EDIT: hero image (theme artwork by default) -->
+        <img src="assets/hero-portrait.png" alt="BICE learner" loading="eager">
+        <div class="bz-float bz-float--a"><strong>4.8/5</strong><span>Avg. learner rating</span></div>
+        <div class="bz-float bz-float--b"><strong>50K+</strong><span>Careers in motion</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bz-hero__scroll" aria-hidden="true"><span></span></div>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-hero').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+    if (reduce) root.classList.add('bz-motion-off');
+
+    /* BlurText — split headline into staggered word reveals */
+    var title = root.querySelector('.bz-hero__title');
+    if (title && !reduce) {
+      var idx = 0;
+      Array.prototype.slice.call(title.childNodes).forEach(function (node) {
+        if (node.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span');
+            s.className = 'bz-word';
+            s.style.setProperty('--i', idx++);
+            s.textContent = part;
+            frag.appendChild(s);
+          });
+          title.replaceChild(frag, node);
+        } else if (node.nodeType === 1) {
+          node.classList.add('bz-word');
+          node.style.setProperty('--i', idx++);
+        }
+      });
+    }
+
+    /* Magnetic buttons — subtle cursor attraction */
+    if (!reduce) {
+      root.querySelectorAll('.bz-btn').forEach(function (btn) {
+        btn.addEventListener('pointermove', function (e) {
+          var r = btn.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          btn.style.transform = 'translate(' + (dx * 0.16).toFixed(1) + 'px,' + (dy * 0.22 - 2).toFixed(1) + 'px)';
+        });
+        btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
+      });
+    }
+  });
+})();
+</script>
+<!-- 02-countup-stats.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 02 — COUNT-UP STATS  (React Bits inspired: CountUp)
+  Paste into an Elementor "HTML" widget. Numbers animate when scrolled into view.
+  ✏️ EDIT: the data-target / data-suffix / data-decimals values and labels.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-stats{position:relative;background:#0a0a0a;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);padding:78px 24px;font-family:'Inter',sans-serif;overflow:hidden}
+.bz-stats *,.bz-stats *::before,.bz-stats *::after{box-sizing:border-box}
+.bz-stats::before{content:"";position:absolute;left:50%;top:-140px;width:520px;height:280px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(200,16,46,.22),rgba(200,16,46,0) 70%);pointer-events:none}
+.bz-stats__inner{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.bz-stat{position:relative;text-align:center;padding:6px 28px}
+.bz-stat + .bz-stat::before{content:"";position:absolute;left:0;top:12%;height:76%;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.14),transparent)}
+.bz-stat__num{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,4.4vw,3.5rem);line-height:1.08;letter-spacing:-.02em;background:linear-gradient(120deg,#ffffff 30%,#ff5a5f 70%,#ff8a3d);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.bz-stat__label{margin-top:12px;font-size:.92rem;line-height:1.55;color:#8b8b93;max-width:19rem;margin-left:auto;margin-right:auto}
+.bz-stat{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0)*120ms)}
+.bz-stats.bz-armed .bz-stat{opacity:0;transform:translateY(18px)}
+.bz-stats.bz-armed.bz-in .bz-stat{opacity:1;transform:none}
+.bz-stats.bz-in .bz-stat__num{animation:bzstatshine 3.5s ease-in-out infinite}
+@keyframes bzstatshine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (max-width:820px){.bz-stats__inner{grid-template-columns:1fr;gap:38px}.bz-stat + .bz-stat::before{display:none}}
+@media (prefers-reduced-motion:reduce){.bz-stats .bz-stat{opacity:1;transform:none;transition:none}.bz-stats .bz-stat__num{animation:none}}
+</style>
+
+<section class="bz-stats">
+  <div class="bz-stats__inner">
+    <!-- ✏️ EDIT: stat values + labels -->
+    <div class="bz-stat" style="--d:0">
+      <div class="bz-stat__num" data-target="50" data-suffix="K+">0</div>
+      <div class="bz-stat__label">Active learners &amp; careers moving weekly</div>
+    </div>
+    <div class="bz-stat" style="--d:1">
+      <div class="bz-stat__num" data-target="200" data-suffix="+">0</div>
+      <div class="bz-stat__label">Rigorous courses &amp; hands-on tracks</div>
+    </div>
+    <div class="bz-stat" style="--d:2">
+      <div class="bz-stat__num" data-target="4.8" data-decimals="1" data-suffix="/5">0</div>
+      <div class="bz-stat__label">Average rating across 12,500+ learner reviews</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-stats').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+
+    var nums = root.querySelectorAll('.bz-stat__num');
+    var armed = false;
+    function arm() {
+      if (armed) return;
+      armed = true;
+      root.classList.add('bz-armed');
+    }
+    function format(v, dec) {
+      var s = v.toFixed(dec);
+      var parts = s.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.');
+    }
+    function run(el) {
+      var target = parseFloat(el.dataset.target || '0');
+      var dec = parseInt(el.dataset.decimals || '0', 10);
+      var suffix = el.dataset.suffix || '';
+      if (reduce) { el.textContent = format(target, dec) + suffix; return; }
+      var dur = 1700, t0 = null;
+      function tick(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var eased = 1 - Math.pow(2, -10 * p); /* easeOutExpo */
+        el.textContent = format(target * eased, dec) + suffix;
+        if (p < 1) requestAnimationFrame(tick); else el.textContent = format(target, dec) + suffix;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    if (reduce) {
+      root.classList.add('bz-in');
+      nums.forEach(run);
+      return;
+    }
+    arm();
+    if (!('IntersectionObserver' in window)) {
+      nums.forEach(run);
+      root.classList.add('bz-in');
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.disconnect();
+        root.classList.add('bz-in');
+        nums.forEach(run);
+      });
+    }, { threshold: 0.35 });
+    io.observe(root);
+  });
+})();
+</script>
+<!-- 03-marquee-loop.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 03 — INFINITE MARQUEE  (React Bits inspired: LogoLoop / Marquee)
+  Paste into an Elementor "HTML" widget. Red ticker band, pauses on hover.
+  ✏️ EDIT: the skill keywords inside .bz-mq__item spans.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-mq{position:relative;background:linear-gradient(90deg,#8c0d20,#c8102e 50%,#8c0d20);padding:17px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 10px 40px rgba(200,16,46,.28),inset 0 1px 0 rgba(255,255,255,.12);font-family:'Inter',sans-serif}
+.bz-mq *,.bz-mq *::before,.bz-mq *::after{box-sizing:border-box}
+.bz-mq__viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.bz-mq__track{display:flex;width:max-content;animation:bzmq 26s linear infinite}
+.bz-mq:hover .bz-mq__track{animation-play-state:paused}
+.bz-mq__group{display:flex;align-items:center;flex:none}
+.bz-mq__item{display:inline-flex;align-items:center;gap:34px;padding-right:34px;font-family:'Sora',sans-serif;font-weight:700;font-size:.94rem;letter-spacing:.14em;color:rgba(255,255,255,.94);white-space:nowrap;text-transform:uppercase}
+.bz-mq__item svg{opacity:.75;flex:none}
+@keyframes bzmq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bz-mq__track{animation:none}}
+</style>
+
+<div class="bz-mq">
+  <div class="bz-mq__viewport">
+    <div class="bz-mq__track">
+      <!-- ✏️ EDIT: ticker keywords — keep BOTH groups identical -->
+      <div class="bz-mq__group">
+        <span class="bz-mq__item">Excel <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Power BI <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Data Analytics <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Dashboarding <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">SQL <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">AI Tools <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Capstone Projects <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Verified Certificates <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+      </div>
+      <div class="bz-mq__group" aria-hidden="true">
+        <span class="bz-mq__item">Excel <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Power BI <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Data Analytics <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Dashboarding <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">SQL <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">AI Tools <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Capstone Projects <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Verified Certificates <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 04-spotlight-courses.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 04 — COURSES  (React Bits inspired: SpotlightCard + TiltedCard)
+  Paste into an Elementor "HTML" widget. Glow follows the cursor, cards tilt.
+  ✏️ EDIT: course titles, meta, prices, enroll links, images.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-courses{position:relative;background:#0b0b10;padding:100px 24px;font-family:'Inter',sans-serif;color:#fff;overflow:hidden}
+.bz-courses *,.bz-courses *::before,.bz-courses *::after{box-sizing:border-box}
+.bz-courses::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;filter:blur(110px);background:radial-gradient(circle,rgba(200,16,46,.16),rgba(200,16,46,0) 70%);pointer-events:none}
+.bz-courses__inner{position:relative;max-width:1240px;margin:0 auto}
+.bz-courses__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px}
+.bz-eyebrow{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.2em;color:#ff5a6e;text-transform:uppercase;margin:0 0 14px}
+.bz-courses__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;line-height:1.12;color:#fff;margin:0 0 12px}
+.bz-courses__head p{color:#8b8b93;font-size:1rem;max-width:34rem;margin:0}
+.bz-courses__more{flex:none;display:inline-flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:.9rem;color:#fff;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:12px 22px;transition:background .25s,border-color .25s,transform .25s}
+.bz-courses__more:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.bz-courses__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.bz-card{position:relative;border-radius:20px;background:#101016;border:1px solid rgba(255,255,255,.08);overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out,border-color .3s,box-shadow .3s}
+.bz-courses.bz-armed .bz-card{opacity:0;transform:translateY(26px)}
+.bz-courses.bz-in .bz-card{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0)*110ms)}
+.bz-card:hover{border-color:rgba(200,16,46,.5);box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(200,16,46,.25)}
+.bz-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(200,16,46,.18),transparent 42%)}
+.bz-card:hover::before{opacity:1}
+.bz-card::after{content:"";position:absolute;inset:0;z-index:2;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,138,61,.14),transparent 45%)}
+.bz-card:hover::after{opacity:1}
+.bz-card__media{position:relative;height:185px;overflow:hidden}
+.bz-card__media img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.bz-card:hover .bz-card__media img{transform:scale(1.06)}
+.bz-card__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,16,22,0) 40%,rgba(16,16,22,.85));pointer-events:none}
+.bz-card__tag{position:absolute;z-index:3;top:14px;left:14px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid}
+.bz-card__tag--hot{color:#ffb3bd;background:rgba(200,16,46,.28);border-color:rgba(255,90,110,.5)}
+.bz-card__tag--free{color:#a7f3c9;background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.45)}
+.bz-card__tag--new{color:#ffd8a8;background:rgba(255,138,61,.2);border-color:rgba(255,138,61,.5)}
+.bz-card__body{position:relative;padding:24px 24px 26px}
+.bz-card__title{font-family:'Sora',sans-serif;font-weight:700;font-size:1.28rem;line-height:1.3;color:#fff;margin:0 0 10px}
+.bz-card__meta{display:flex;flex-wrap:wrap;gap:6px 0;font-size:.83rem;color:#8b8b93;margin:0 0 20px}
+.bz-card__meta span:not(:last-child)::after{content:"·";margin:0 8px;color:#4a4a52}
+.bz-card__foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bz-card__price{font-family:'Sora',sans-serif;font-weight:700;font-size:1.24rem;color:#fff}
+.bz-card__price small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:.72rem;color:#6f6f78;margin-top:2px}
+.bz-card__price--free{color:#4ade80}
+.bz-card__btn{display:inline-flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:.87rem;color:#fff;text-decoration:none;background:linear-gradient(135deg,#e11b3f,#c8102e);padding:11px 20px;border-radius:11px;box-shadow:0 8px 22px rgba(200,16,46,.3);transition:transform .22s,box-shadow .22s}
+.bz-card__btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(200,16,46,.45)}
+.bz-card__btn--ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.bz-card__btn--ghost:hover{background:rgba(255,255,255,.12);box-shadow:none}
+@media (max-width:1024px){.bz-courses__grid{grid-template-columns:repeat(2,1fr)}.bz-courses__head{flex-direction:column;align-items:flex-start}}
+@media (max-width:660px){.bz-courses{padding:80px 18px}.bz-courses__grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bz-card{opacity:1;transform:none!important;transition:none}.bz-card__media img{transition:none}}
+</style>
+
+<section class="bz-courses">
+  <div class="bz-courses__inner">
+    <div class="bz-courses__head">
+      <div>
+        <span class="bz-eyebrow">Featured courses</span>
+        <h2>Pick your next skill upgrade</h2>
+        <p>Curated, intensive, industry programs led by active practitioners — every course ships with a graded capstone.</p>
+      </div>
+      <a class="bz-courses__more" href="/courses">View all courses
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="bz-courses__grid">
+      <!-- ✏️ EDIT: card 1 — title, meta, price, link, image -->
+      <article class="bz-card" style="--d:0" data-tilt>
+        <div class="bz-card__media">
+          <img src="assets/course-placeholder.png" alt="Advanced Microsoft Excel course" loading="lazy">
+          <span class="bz-card__tag bz-card__tag--hot">Bestseller</span>
+        </div>
+        <div class="bz-card__body">
+          <h3 class="bz-card__title">Advanced Microsoft Excel: Zero to Analyst</h3>
+          <div class="bz-card__meta"><span>4 modules</span><span>26 lessons</span><span>Beginner → Pro</span></div>
+          <div class="bz-card__foot">
+            <div class="bz-card__price">₹1,999<small>one-time · lifetime access</small></div>
+            <a class="bz-card__btn" href="/courses">Enroll now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ✏️ EDIT: card 2 -->
+      <article class="bz-card" style="--d:1" data-tilt>
+        <div class="bz-card__media">
+          <img src="assets/course-placeholder-2.png" alt="Power BI Foundations course" loading="lazy">
+          <span class="bz-card__tag bz-card__tag--free">Free</span>
+        </div>
+        <div class="bz-card__body">
+          <h3 class="bz-card__title">Power BI Foundations</h3>
+          <div class="bz-card__meta"><span>3 modules</span><span>Dashboards from day one</span><span>Beginner</span></div>
+          <div class="bz-card__foot">
+            <div class="bz-card__price bz-card__price--free">FREE<small>no card required</small></div>
+            <a class="bz-card__btn bz-card__btn--ghost" href="/courses">Start free</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ✏️ EDIT: card 3 -->
+      <article class="bz-card" style="--d:2" data-tilt>
+        <div class="bz-card__media">
+          <img src="assets/course-placeholder.png" alt="Dynamic Arrays Crash Course" loading="lazy">
+          <span class="bz-card__tag bz-card__tag--new">New</span>
+        </div>
+        <div class="bz-card__body">
+          <h3 class="bz-card__title">Dynamic Arrays Crash Course</h3>
+          <div class="bz-card__meta"><span>5 lessons</span><span>FILTER · UNIQUE · SORT</span><span>All levels</span></div>
+          <div class="bz-card__foot">
+            <div class="bz-card__price">₹999<small>one-time · lifetime access</small></div>
+            <a class="bz-card__btn" href="/courses">Enroll now</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-courses').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+
+    /* Reveal on scroll */
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.12 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+
+    /* Spotlight + tilt on each card */
+    root.querySelectorAll('.bz-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        if (card.hasAttribute('data-tilt') && !reduce) {
+          var rx = ((y / r.height) - 0.5) * -7;
+          var ry = ((x / r.width) - 0.5) * 7;
+          card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+        }
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.transform = '';
+      });
+    });
+  });
+})();
+</script>
+<!-- 05-bento-grid.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 05 — WHY BICE  (React Bits inspired: BentoGrid)
+  Paste into an Elementor "HTML" widget. Mixed-size tiles, staggered reveal.
+  ✏️ EDIT: tile copy and icons.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-bento{position:relative;background:#0a0a0a;padding:100px 24px;font-family:'Inter',sans-serif;color:#fff;overflow:hidden}
+.bz-bento *,.bz-bento *::before,.bz-bento *::after{box-sizing:border-box}
+.bz-bento::before{content:"";position:absolute;left:-200px;bottom:-220px;width:620px;height:620px;border-radius:50%;filter:blur(120px);background:radial-gradient(circle,rgba(200,16,46,.13),rgba(200,16,46,0) 70%);pointer-events:none}
+.bz-bento__inner{position:relative;max-width:1240px;margin:0 auto}
+.bz-bento__head{text-align:center;max-width:46rem;margin:0 auto 56px}
+.bz-bento__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;line-height:1.14;color:#fff;margin:0 0 14px}
+.bz-bento__head p{color:#8b8b93;font-size:1.02rem;line-height:1.7;margin:0}
+.bz-bento__grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(148px,auto);gap:18px}
+.bz-tile{position:relative;border-radius:18px;background:#101016;border:1px solid rgba(255,255,255,.08);padding:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
+.bz-bento.bz-armed .bz-tile{opacity:0;translate:0 26px}
+.bz-bento.bz-in .bz-tile{opacity:1;translate:0 0;transition:opacity .75s cubic-bezier(.22,1,.36,1),translate .75s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s;transition-delay:calc(var(--d,0)*90ms)}
+.bz-bento.bz-in .bz-tile:hover{transition-delay:0ms}
+.bz-tile:hover{transform:translateY(-4px);border-color:rgba(200,16,46,.5);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.bz-tile--xl{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#16090d 0%,#101016 55%)}
+.bz-tile--w2{grid-column:span 2}
+.bz-tile__icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(200,16,46,.16);border:1px solid rgba(200,16,46,.4);margin:0 0 16px;flex:none}
+.bz-tile__icon svg{width:22px;height:22px}
+.bz-tile h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1.12rem;color:#fff;margin:0 0 8px}
+.bz-tile p{font-size:.9rem;line-height:1.65;color:#8b8b93;margin:0}
+.bz-tile--xl h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.25;margin:0 0 14px}
+.bz-tile--xl p{font-size:1rem;max-width:26rem}
+.bz-gradline{background:linear-gradient(92deg,#ff5a5f,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bz-tile__chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bz-tile__chips span{font-size:.75rem;font-weight:600;letter-spacing:.06em;color:#d8d8de;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:7px 14px}
+.bz-tile__stars{display:flex;align-items:center;gap:14px;margin-top:18px}
+.bz-tile__stars svg{width:17px;height:17px}
+.bz-tile__avatars{display:flex;align-items:center;margin-top:18px}
+.bz-tile__avatars i{width:34px;height:34px;border-radius:50%;border:2px solid #101016;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.72rem;font-weight:700;color:#fff;margin-left:-8px;font-family:'Sora',sans-serif}
+.bz-tile__avatars i:first-child{margin-left:0}
+.bz-tile__avatars .bz-more{background:rgba(200,16,46,.3);border-color:rgba(200,16,46,.6);font-size:.62rem}
+@media (max-width:1024px){.bz-bento__grid{grid-template-columns:repeat(2,1fr)}.bz-tile--xl,.bz-tile--w2{grid-column:span 2}}
+@media (max-width:640px){.bz-bento{padding:80px 18px}.bz-bento__grid{grid-template-columns:1fr}.bz-tile--xl,.bz-tile--w2{grid-column:span 1}.bz-tile--xl{grid-row:span 1}}
+@media (prefers-reduced-motion:reduce){.bz-tile{opacity:1;translate:0 0;transition:none}}
+</style>
+
+<section class="bz-bento">
+  <div class="bz-bento__inner">
+    <div class="bz-bento__head">
+      <span class="bz-eyebrow">Why BICE</span>
+      <h2>Engineered for tangible career trajectory</h2>
+      <p>Not another video library. Real feedback, real projects, real outcomes — the most rigorous cohort-based training on the market.</p>
+    </div>
+
+    <div class="bz-bento__grid">
+      <!-- ✏️ EDIT: big statement tile -->
+      <div class="bz-tile bz-tile--xl" style="--d:0">
+        <h3>Real feedback. <span class="bz-gradline">Real projects.</span> Real outcomes.</h3>
+        <p>Every module ships with production-grade assignments reviewed against the same rubrics hiring teams use. You graduate with a portfolio, not just a video watch-history.</p>
+        <div class="bz-tile__chips">
+          <span>Live critique sessions</span>
+          <span>Graded capstones</span>
+          <span>Portfolio-first</span>
+        </div>
+      </div>
+
+      <div class="bz-tile bz-tile--w2" style="--d:1">
+        <div class="bz-tile__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff5a6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Cohort-based learning</h3>
+        <p>Learn alongside a vetted peer group with live critique sessions from faculty — not pre-recorded monologues.</p>
+      </div>
+
+      <div class="bz-tile" style="--d:2">
+        <div class="bz-tile__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff5a6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.4l-6 6L4 20l1.3-1.3L7 20.4l1.3-1.3-1.6-1.7 4.9-4.9"/><path d="M17.5 10.5 21 7l-2-2-3.5 3.5"/><path d="M9 15l-3 3"/></svg>
+        </div>
+        <h3>Hands-on curriculum</h3>
+        <p>Build real deliverables in every module.</p>
+      </div>
+
+      <div class="bz-tile" style="--d:3">
+        <div class="bz-tile__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff5a6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg>
+        </div>
+        <h3>Verified certificates</h3>
+        <p>One-click verifiable credentials recruiters trust.</p>
+      </div>
+
+      <!-- ✏️ EDIT: rating tile -->
+      <div class="bz-tile bz-tile--w2" style="--d:4">
+        <h3>4.8/5 average rating</h3>
+        <div class="bz-tile__stars">
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <div class="bz-tile__avatars">
+          <i style="background:linear-gradient(135deg,#c8102e,#8c0d20)">PS</i>
+          <i style="background:linear-gradient(135deg,#e11b3f,#c8102e)">RM</i>
+          <i style="background:linear-gradient(135deg,#ff8a3d,#c8102e)">AK</i>
+          <i style="background:linear-gradient(135deg,#5b0a15,#8c0d20)">+5K</i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-bento').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.12 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+  });
+})();
+</script>
+<!-- 06-testimonials.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 06 — TESTIMONIALS  (glassmorphism quote cards)
+  Paste into an Elementor "HTML" widget.
+  ✏️ EDIT: quotes, names, roles, avatar initials + colors.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-quotes{position:relative;background:#0b0b10;padding:100px 24px;font-family:'Inter',sans-serif;color:#fff;overflow:hidden}
+.bz-quotes *,.bz-quotes *::before,.bz-quotes *::after{box-sizing:border-box}
+.bz-quotes::before{content:"";position:absolute;left:50%;top:-120px;width:760px;height:340px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(200,16,46,.16),rgba(200,16,46,0) 70%);pointer-events:none}
+.bz-quotes__inner{position:relative;max-width:1240px;margin:0 auto}
+.bz-quotes__head{text-align:center;max-width:42rem;margin:0 auto 56px}
+.bz-quotes__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;color:#fff;margin:0 0 14px}
+.bz-quotes__head p{color:#8b8b93;font-size:1.02rem;margin:0}
+.bz-quotes__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.bz-quote{position:relative;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:28px;display:flex;flex-direction:column;gap:18px;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s}
+.bz-quotes.bz-armed .bz-quote{opacity:0;translate:0 26px}
+.bz-quotes.bz-in .bz-quote{opacity:1;translate:0 0;transition:opacity .75s cubic-bezier(.22,1,.36,1),translate .75s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s;transition-delay:calc(var(--d,0)*110ms)}
+.bz-quotes.bz-in .bz-quote:hover{transition-delay:0ms}
+.bz-quote:hover{transform:translateY(-6px);border-color:rgba(200,16,46,.45);background:rgba(255,255,255,.07)}
+.bz-quote__mark{position:absolute;top:22px;right:26px;font-family:'Sora',sans-serif;font-size:3.4rem;line-height:1;color:rgba(200,16,46,.35);pointer-events:none}
+.bz-quote__stars{display:flex;gap:4px}
+.bz-quote__stars svg{width:16px;height:16px}
+.bz-quote__text{font-size:.98rem;line-height:1.75;color:#d8d8de;margin:0;flex:1}
+.bz-quote__who{display:flex;align-items:center;gap:13px}
+.bz-quote__who i{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.8rem;color:#fff;font-family:'Sora',sans-serif;flex:none}
+.bz-quote__name{font-family:'Sora',sans-serif;font-weight:600;font-size:.94rem;color:#fff}
+.bz-quote__role{font-size:.8rem;color:#8b8b93;margin-top:2px}
+@media (max-width:1024px){.bz-quotes__grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+@media (max-width:640px){.bz-quotes{padding:80px 18px}}
+@media (prefers-reduced-motion:reduce){.bz-quote{opacity:1;translate:0 0;transition:none}}
+</style>
+
+<section class="bz-quotes">
+  <div class="bz-quotes__inner">
+    <div class="bz-quotes__head">
+      <span class="bz-eyebrow" style="font-size:.74rem;font-weight:700;letter-spacing:.2em;color:#ff5a6e;text-transform:uppercase;display:inline-block;margin:0 0 14px">Learner stories</span>
+      <h2>Proof, not promises</h2>
+      <p>Thousands of learners moved their careers forward with BICE. A few of them, in their own words.</p>
+    </div>
+
+    <div class="bz-quotes__grid">
+      <!-- ✏️ EDIT: quote 1 -->
+      <figure class="bz-quote" style="--d:0;margin:0">
+        <span class="bz-quote__mark">”</span>
+        <div class="bz-quote__stars">
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <blockquote class="bz-quote__text">The Excel capstone got me shortlisted — the review rubric felt exactly like a real hiring task. Two months later I moved into an analyst role.</blockquote>
+        <figcaption class="bz-quote__who">
+          <i style="background:linear-gradient(135deg,#e11b3f,#8c0d20)">PS</i>
+          <div><div class="bz-quote__name">Priya Sharma</div><div class="bz-quote__role">Data Analyst · Batch of 2025</div></div>
+        </figcaption>
+      </figure>
+
+      <!-- ✏️ EDIT: quote 2 -->
+      <figure class="bz-quote" style="--d:1;margin:0">
+        <span class="bz-quote__mark">”</span>
+        <div class="bz-quote__stars">
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <blockquote class="bz-quote__text">Power BI Foundations was the perfect zero-cost on-ramp. By the third module I was publishing dashboards my manager actually uses in reviews.</blockquote>
+        <figcaption class="bz-quote__who">
+          <i style="background:linear-gradient(135deg,#ff8a3d,#c8102e)">RM</i>
+          <div><div class="bz-quote__name">Rahul Mehta</div><div class="bz-quote__role">MIS Executive · Batch of 2025</div></div>
+        </figcaption>
+      </figure>
+
+      <!-- ✏️ EDIT: quote 3 -->
+      <figure class="bz-quote" style="--d:2;margin:0">
+        <span class="bz-quote__mark">”</span>
+        <div class="bz-quote__stars">
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <blockquote class="bz-quote__text">Live critiques every week — you actually ship work instead of just watching videos. The cohort pushed me harder than any course I've paid for.</blockquote>
+        <figcaption class="bz-quote__who">
+          <i style="background:linear-gradient(135deg,#c8102e,#5b0a15)">AK</i>
+          <div><div class="bz-quote__name">Ananya Krishnan</div><div class="bz-quote__role">Operations Lead · Batch of 2026</div></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-quotes').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.12 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+  });
+})();
+</script>
+<!-- 07-cta-shine.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 07 — CTA BANNER  (React Bits inspired: Border Beam + Shine Effect)
+  Paste into an Elementor "HTML" widget. Rotating red beam around the banner.
+  ✏️ EDIT: headline, subtext, button labels + links.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-cta{position:relative;background:#0a0a0a;padding:96px 24px;font-family:'Inter',sans-serif;color:#fff}
+.bz-cta *,.bz-cta *::before,.bz-cta *::after{box-sizing:border-box}
+.bz-cta__inner{max-width:1240px;margin:0 auto}
+.bz-cta__banner{position:relative;overflow:hidden;border-radius:28px;padding:78px 40px;text-align:center;background:radial-gradient(1200px 480px at 50% -12%,rgba(200,16,46,.4),rgba(200,16,46,0) 62%),linear-gradient(180deg,#12090c,#0c0c11)}
+.bz-cta.bz-armed .bz-cta__banner{opacity:0;translate:0 26px}
+.bz-cta.bz-in .bz-cta__banner{opacity:1;translate:0 0;transition:opacity .8s cubic-bezier(.22,1,.36,1),translate .8s cubic-bezier(.22,1,.36,1)}
+.bz-cta__beam{position:absolute;inset:0;border-radius:28px;padding:1.5px;pointer-events:none;z-index:1;overflow:hidden}
+.bz-cta__beam::before{content:"";position:absolute;inset:-150%;background:conic-gradient(from 0deg,transparent 0 320deg,#c8102e 340deg,#ff8a3d 355deg,transparent 360deg);animation:bzbeam 6s linear infinite}
+.bz-cta__beam::after{content:"";position:absolute;inset:2px;border-radius:26px;background:#0c0c11}
+@keyframes bzbeam{to{transform:rotate(360deg)}}
+.bz-cta__banner::after{content:"";position:absolute;top:0;bottom:0;width:34%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);transform:skewX(-18deg);animation:bzcta-shine 5.5s ease-in-out infinite;animation-delay:1.2s;z-index:2;pointer-events:none}
+@keyframes bzcta-shine{0%{left:-50%}55%,100%{left:130%}}
+.bz-cta__content{position:relative;z-index:3;max-width:44rem;margin:0 auto}
+.bz-cta__content h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.1rem,3.8vw,3.1rem);letter-spacing:-.02em;line-height:1.12;color:#fff;margin:0 0 16px}
+.bz-cta__content p{font-size:1.05rem;line-height:1.7;color:#a1a1aa;margin:0 0 34px}
+.bz-cta__btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.bz-cta__btn{display:inline-flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:600;font-size:.98rem;padding:15px 30px;border-radius:14px;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s}
+.bz-cta__btn--primary{color:#fff;background:linear-gradient(135deg,#e11b3f,#c8102e 55%,#8c0d20);box-shadow:0 10px 30px rgba(200,16,46,.4)}
+.bz-cta__btn--primary:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(200,16,46,.6)}
+.bz-cta__btn--ghost{color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.bz-cta__btn--ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.bz-cta__note{margin-top:22px;font-size:.8rem;color:#6f6f78}
+@media (max-width:640px){.bz-cta{padding:78px 16px}.bz-cta__banner{padding:56px 22px}}
+@media (prefers-reduced-motion:reduce){.bz-cta__beam::before,.bz-cta__banner::after{animation:none}.bz-cta__banner{opacity:1;translate:0 0}}
+</style>
+
+<section class="bz-cta">
+  <div class="bz-cta__inner">
+    <div class="bz-cta__banner">
+      <div class="bz-cta__beam" aria-hidden="true"></div>
+      <div class="bz-cta__content">
+        <!-- ✏️ EDIT: CTA copy -->
+        <h2>Your next role starts with <span style="background:linear-gradient(92deg,#ff5a5f,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent">one decision</span></h2>
+        <p>Join 50,000+ learners building data careers with BICE. Start free today — upgrade whenever you're ready.</p>
+        <div class="bz-cta__btns">
+          <a class="bz-cta__btn bz-cta__btn--primary" href="/sign-in">Start learning free</a>
+          <a class="bz-cta__btn bz-cta__btn--ghost" href="/courses">Browse courses</a>
+        </div>
+        <div class="bz-cta__note">No credit card required for free courses · Cancel anytime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-cta').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.2 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+  });
+})();
+</script>
+<!-- 08-faq-accordion.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 08 — FAQ ACCORDION  (smooth grid-row animation, single-open)
+  Paste into an Elementor "HTML" widget.
+  ✏️ EDIT: questions + answers, contact email.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-faq{position:relative;background:#0a0a0a;padding:100px 24px;font-family:'Inter',sans-serif;color:#fff}
+.bz-faq *,.bz-faq *::before,.bz-faq *::after{box-sizing:border-box}
+.bz-faq__inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.bz-faq__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.2vw,2.7rem);letter-spacing:-.02em;line-height:1.14;color:#fff;margin:0 0 16px}
+.bz-faq__head p{color:#8b8b93;font-size:1rem;line-height:1.7;margin:0 0 28px;max-width:26rem}
+.bz-faq__contact{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;color:#d8d8de;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:12px 20px;transition:background .25s,border-color .25s}
+.bz-faq__contact:hover{background:rgba(200,16,46,.15);border-color:rgba(200,16,46,.5)}
+.bz-faq__contact svg{color:#ff5a6e}
+.bz-faq__list{display:flex;flex-direction:column;gap:14px;min-width:0}
+.bz-faq__item{background:#101016;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;transition:border-color .3s}
+.bz-faq.bz-armed .bz-faq__item{opacity:0;translate:0 20px}
+.bz-faq.bz-in .bz-faq__item{opacity:1;translate:0 0;transition:opacity .7s cubic-bezier(.22,1,.36,1),translate .7s cubic-bezier(.22,1,.36,1),border-color .3s;transition-delay:calc(var(--d,0)*90ms)}
+.bz-faq.bz-in .bz-faq__item:hover{transition-delay:0ms}
+.bz-faq__item.bz-open{border-color:rgba(200,16,46,.5)}
+.bz-faq__q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:none;border:0;cursor:pointer;text-align:left;font-family:'Sora',sans-serif;font-weight:600;font-size:1.02rem;color:#fff;padding:21px 24px}
+.bz-faq__q:focus-visible{outline:2px solid #c8102e;outline-offset:-2px;border-radius:16px}
+.bz-faq__icon{position:relative;width:22px;height:22px;flex:none}
+.bz-faq__icon::before,.bz-faq__icon::after{content:"";position:absolute;left:50%;top:50%;background:#ff5a6e;border-radius:2px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.bz-faq__icon::before{width:14px;height:2.4px;transform:translate(-50%,-50%)}
+.bz-faq__icon::after{width:2.4px;height:14px;transform:translate(-50%,-50%)}
+.bz-open .bz-faq__icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.bz-open .bz-faq__icon::before{transform:translate(-50%,-50%) rotate(180deg)}
+.bz-faq__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.22,1,.36,1)}
+.bz-open .bz-faq__a{grid-template-rows:1fr}
+.bz-faq__a>div{overflow:hidden}
+.bz-faq__a p{margin:0;padding:0 24px 22px;font-size:.94rem;line-height:1.75;color:#a1a1aa}
+@media (max-width:900px){.bz-faq__inner{grid-template-columns:1fr;gap:40px}}
+@media (max-width:640px){.bz-faq{padding:80px 18px}.bz-faq__q{font-size:.96rem;padding:18px 18px}.bz-faq__a p{padding:0 18px 18px}}
+@media (prefers-reduced-motion:reduce){.bz-faq__item{opacity:1;translate:0 0;transition:none}.bz-faq__a{transition:none}}
+</style>
+
+<section class="bz-faq">
+  <div class="bz-faq__inner">
+    <div class="bz-faq__head">
+      <span class="bz-eyebrow" style="font-size:.74rem;font-weight:700;letter-spacing:.2em;color:#ff5a6e;text-transform:uppercase;display:inline-block;margin:0 0 14px">FAQ</span>
+      <h2>Answers, before you even ask</h2>
+      <p>Everything about enrolling, payments, certificates and refunds — in plain language.</p>
+      <!-- ✏️ EDIT: contact email -->
+      <a class="bz-faq__contact" href="mailto:hello@bicelearning.com">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        hello@bicelearning.com
+      </a>
+    </div>
+
+    <div class="bz-faq__list">
+      <!-- ✏️ EDIT: Q&A items -->
+      <div class="bz-faq__item" style="--d:0">
+        <button class="bz-faq__q" type="button" aria-expanded="false">How do I enrol in a course?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Create your free account, open the course page and complete checkout. Payments are processed securely through Cashfree, and your enrolment unlocks instantly — no waiting, no manual approval.</p></div></div>
+      </div>
+
+      <div class="bz-faq__item" style="--d:1">
+        <button class="bz-faq__q" type="button" aria-expanded="false">Is there a free way to start?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Yes — Power BI Foundations is completely free, no card required. It's the perfect on-ramp before you commit to a paid track, and it counts toward your BICE certificate progress.</p></div></div>
+      </div>
+
+      <div class="bz-faq__item" style="--d:2">
+        <button class="bz-faq__q" type="button" aria-expanded="false">Are the certificates actually verified?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Every BICE certificate carries a unique verifiable ID. Recruiters can confirm your credential in one click — the certificate page shows your name, course, capstone score and issue date.</p></div></div>
+      </div>
+
+      <div class="bz-faq__item" style="--d:3">
+        <button class="bz-faq__q" type="button" aria-expanded="false">What if a course isn't right for me?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Paid courses come with a 7-day refund window. If the course isn't what you expected, reach out within seven days of purchase and we'll return the full amount — no questions, no friction.</p></div></div>
+      </div>
+
+      <div class="bz-faq__item" style="--d:4">
+        <button class="bz-faq__q" type="button" aria-expanded="false">Do I need prior experience?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Each course is labelled Beginner → Pro with its prerequisites listed on the landing page. If you can use a browser and a spreadsheet, you can start — the fundamentals modules bring everyone to the same level.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-faq').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.1 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+
+    /* Single-open accordion */
+    var items = root.querySelectorAll('.bz-faq__item');
+    items.forEach(function (item) {
+      var btn = item.querySelector('.bz-faq__q');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var isOpen = item.classList.contains('bz-open');
+        items.forEach(function (other) {
+          other.classList.remove('bz-open');
+          var b = other.querySelector('.bz-faq__q');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('bz-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

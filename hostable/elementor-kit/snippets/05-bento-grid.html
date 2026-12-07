@@ -1,0 +1,125 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 05 — WHY BICE  (React Bits inspired: BentoGrid)
+  Paste into an Elementor "HTML" widget. Mixed-size tiles, staggered reveal.
+  ✏️ EDIT: tile copy and icons.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-bento{position:relative;background:#0a0a0a;padding:100px 24px;font-family:'Inter',sans-serif;color:#fff;overflow:hidden}
+.bz-bento *,.bz-bento *::before,.bz-bento *::after{box-sizing:border-box}
+.bz-bento::before{content:"";position:absolute;left:-200px;bottom:-220px;width:620px;height:620px;border-radius:50%;filter:blur(120px);background:radial-gradient(circle,rgba(200,16,46,.13),rgba(200,16,46,0) 70%);pointer-events:none}
+.bz-bento__inner{position:relative;max-width:1240px;margin:0 auto}
+.bz-bento__head{text-align:center;max-width:46rem;margin:0 auto 56px}
+.bz-bento__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;line-height:1.14;color:#fff;margin:0 0 14px}
+.bz-bento__head p{color:#8b8b93;font-size:1.02rem;line-height:1.7;margin:0}
+.bz-bento__grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(148px,auto);gap:18px}
+.bz-tile{position:relative;border-radius:18px;background:#101016;border:1px solid rgba(255,255,255,.08);padding:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
+.bz-bento.bz-armed .bz-tile{opacity:0;translate:0 26px}
+.bz-bento.bz-in .bz-tile{opacity:1;translate:0 0;transition:opacity .75s cubic-bezier(.22,1,.36,1),translate .75s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s;transition-delay:calc(var(--d,0)*90ms)}
+.bz-bento.bz-in .bz-tile:hover{transition-delay:0ms}
+.bz-tile:hover{transform:translateY(-4px);border-color:rgba(200,16,46,.5);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.bz-tile--xl{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#16090d 0%,#101016 55%)}
+.bz-tile--w2{grid-column:span 2}
+.bz-tile__icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(200,16,46,.16);border:1px solid rgba(200,16,46,.4);margin:0 0 16px;flex:none}
+.bz-tile__icon svg{width:22px;height:22px}
+.bz-tile h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1.12rem;color:#fff;margin:0 0 8px}
+.bz-tile p{font-size:.9rem;line-height:1.65;color:#8b8b93;margin:0}
+.bz-tile--xl h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.25;margin:0 0 14px}
+.bz-tile--xl p{font-size:1rem;max-width:26rem}
+.bz-gradline{background:linear-gradient(92deg,#ff5a5f,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bz-tile__chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bz-tile__chips span{font-size:.75rem;font-weight:600;letter-spacing:.06em;color:#d8d8de;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:7px 14px}
+.bz-tile__stars{display:flex;align-items:center;gap:14px;margin-top:18px}
+.bz-tile__stars svg{width:17px;height:17px}
+.bz-tile__avatars{display:flex;align-items:center;margin-top:18px}
+.bz-tile__avatars i{width:34px;height:34px;border-radius:50%;border:2px solid #101016;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.72rem;font-weight:700;color:#fff;margin-left:-8px;font-family:'Sora',sans-serif}
+.bz-tile__avatars i:first-child{margin-left:0}
+.bz-tile__avatars .bz-more{background:rgba(200,16,46,.3);border-color:rgba(200,16,46,.6);font-size:.62rem}
+@media (max-width:1024px){.bz-bento__grid{grid-template-columns:repeat(2,1fr)}.bz-tile--xl,.bz-tile--w2{grid-column:span 2}}
+@media (max-width:640px){.bz-bento{padding:80px 18px}.bz-bento__grid{grid-template-columns:1fr}.bz-tile--xl,.bz-tile--w2{grid-column:span 1}.bz-tile--xl{grid-row:span 1}}
+@media (prefers-reduced-motion:reduce){.bz-tile{opacity:1;translate:0 0;transition:none}}
+</style>
+
+<section class="bz-bento">
+  <div class="bz-bento__inner">
+    <div class="bz-bento__head">
+      <span class="bz-eyebrow">Why BICE</span>
+      <h2>Engineered for tangible career trajectory</h2>
+      <p>Not another video library. Real feedback, real projects, real outcomes — the most rigorous cohort-based training on the market.</p>
+    </div>
+
+    <div class="bz-bento__grid">
+      <!-- ✏️ EDIT: big statement tile -->
+      <div class="bz-tile bz-tile--xl" style="--d:0">
+        <h3>Real feedback. <span class="bz-gradline">Real projects.</span> Real outcomes.</h3>
+        <p>Every module ships with production-grade assignments reviewed against the same rubrics hiring teams use. You graduate with a portfolio, not just a video watch-history.</p>
+        <div class="bz-tile__chips">
+          <span>Live critique sessions</span>
+          <span>Graded capstones</span>
+          <span>Portfolio-first</span>
+        </div>
+      </div>
+
+      <div class="bz-tile bz-tile--w2" style="--d:1">
+        <div class="bz-tile__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff5a6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Cohort-based learning</h3>
+        <p>Learn alongside a vetted peer group with live critique sessions from faculty — not pre-recorded monologues.</p>
+      </div>
+
+      <div class="bz-tile" style="--d:2">
+        <div class="bz-tile__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff5a6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.4l-6 6L4 20l1.3-1.3L7 20.4l1.3-1.3-1.6-1.7 4.9-4.9"/><path d="M17.5 10.5 21 7l-2-2-3.5 3.5"/><path d="M9 15l-3 3"/></svg>
+        </div>
+        <h3>Hands-on curriculum</h3>
+        <p>Build real deliverables in every module.</p>
+      </div>
+
+      <div class="bz-tile" style="--d:3">
+        <div class="bz-tile__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff5a6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg>
+        </div>
+        <h3>Verified certificates</h3>
+        <p>One-click verifiable credentials recruiters trust.</p>
+      </div>
+
+      <!-- ✏️ EDIT: rating tile -->
+      <div class="bz-tile bz-tile--w2" style="--d:4">
+        <h3>4.8/5 average rating</h3>
+        <div class="bz-tile__stars">
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <div class="bz-tile__avatars">
+          <i style="background:linear-gradient(135deg,#c8102e,#8c0d20)">PS</i>
+          <i style="background:linear-gradient(135deg,#e11b3f,#c8102e)">RM</i>
+          <i style="background:linear-gradient(135deg,#ff8a3d,#c8102e)">AK</i>
+          <i style="background:linear-gradient(135deg,#5b0a15,#8c0d20)">+5K</i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-bento').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.12 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+  });
+})();
+</script>

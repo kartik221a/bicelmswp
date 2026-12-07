@@ -1,0 +1,154 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 04 — COURSES  (React Bits inspired: SpotlightCard + TiltedCard)
+  Paste into an Elementor "HTML" widget. Glow follows the cursor, cards tilt.
+  ✏️ EDIT: course titles, meta, prices, enroll links, images.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-courses{position:relative;background:#0b0b10;padding:100px 24px;font-family:'Inter',sans-serif;color:#fff;overflow:hidden}
+.bz-courses *,.bz-courses *::before,.bz-courses *::after{box-sizing:border-box}
+.bz-courses::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;filter:blur(110px);background:radial-gradient(circle,rgba(200,16,46,.16),rgba(200,16,46,0) 70%);pointer-events:none}
+.bz-courses__inner{position:relative;max-width:1240px;margin:0 auto}
+.bz-courses__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px}
+.bz-eyebrow{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.2em;color:#ff5a6e;text-transform:uppercase;margin:0 0 14px}
+.bz-courses__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;line-height:1.12;color:#fff;margin:0 0 12px}
+.bz-courses__head p{color:#8b8b93;font-size:1rem;max-width:34rem;margin:0}
+.bz-courses__more{flex:none;display:inline-flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:.9rem;color:#fff;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:12px 22px;transition:background .25s,border-color .25s,transform .25s}
+.bz-courses__more:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.bz-courses__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.bz-card{position:relative;border-radius:20px;background:#101016;border:1px solid rgba(255,255,255,.08);overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out,border-color .3s,box-shadow .3s}
+.bz-courses.bz-armed .bz-card{opacity:0;transform:translateY(26px)}
+.bz-courses.bz-in .bz-card{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0)*110ms)}
+.bz-card:hover{border-color:rgba(200,16,46,.5);box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(200,16,46,.25)}
+.bz-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(200,16,46,.18),transparent 42%)}
+.bz-card:hover::before{opacity:1}
+.bz-card::after{content:"";position:absolute;inset:0;z-index:2;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,138,61,.14),transparent 45%)}
+.bz-card:hover::after{opacity:1}
+.bz-card__media{position:relative;height:185px;overflow:hidden}
+.bz-card__media img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.bz-card:hover .bz-card__media img{transform:scale(1.06)}
+.bz-card__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,16,22,0) 40%,rgba(16,16,22,.85));pointer-events:none}
+.bz-card__tag{position:absolute;z-index:3;top:14px;left:14px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid}
+.bz-card__tag--hot{color:#ffb3bd;background:rgba(200,16,46,.28);border-color:rgba(255,90,110,.5)}
+.bz-card__tag--free{color:#a7f3c9;background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.45)}
+.bz-card__tag--new{color:#ffd8a8;background:rgba(255,138,61,.2);border-color:rgba(255,138,61,.5)}
+.bz-card__body{position:relative;padding:24px 24px 26px}
+.bz-card__title{font-family:'Sora',sans-serif;font-weight:700;font-size:1.28rem;line-height:1.3;color:#fff;margin:0 0 10px}
+.bz-card__meta{display:flex;flex-wrap:wrap;gap:6px 0;font-size:.83rem;color:#8b8b93;margin:0 0 20px}
+.bz-card__meta span:not(:last-child)::after{content:"·";margin:0 8px;color:#4a4a52}
+.bz-card__foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bz-card__price{font-family:'Sora',sans-serif;font-weight:700;font-size:1.24rem;color:#fff}
+.bz-card__price small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:.72rem;color:#6f6f78;margin-top:2px}
+.bz-card__price--free{color:#4ade80}
+.bz-card__btn{display:inline-flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:.87rem;color:#fff;text-decoration:none;background:linear-gradient(135deg,#e11b3f,#c8102e);padding:11px 20px;border-radius:11px;box-shadow:0 8px 22px rgba(200,16,46,.3);transition:transform .22s,box-shadow .22s}
+.bz-card__btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(200,16,46,.45)}
+.bz-card__btn--ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.bz-card__btn--ghost:hover{background:rgba(255,255,255,.12);box-shadow:none}
+@media (max-width:1024px){.bz-courses__grid{grid-template-columns:repeat(2,1fr)}.bz-courses__head{flex-direction:column;align-items:flex-start}}
+@media (max-width:660px){.bz-courses{padding:80px 18px}.bz-courses__grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bz-card{opacity:1;transform:none!important;transition:none}.bz-card__media img{transition:none}}
+</style>
+
+<section class="bz-courses">
+  <div class="bz-courses__inner">
+    <div class="bz-courses__head">
+      <div>
+        <span class="bz-eyebrow">Featured courses</span>
+        <h2>Pick your next skill upgrade</h2>
+        <p>Curated, intensive, industry programs led by active practitioners — every course ships with a graded capstone.</p>
+      </div>
+      <a class="bz-courses__more" href="/courses">View all courses
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="bz-courses__grid">
+      <!-- ✏️ EDIT: card 1 — title, meta, price, link, image -->
+      <article class="bz-card" style="--d:0" data-tilt>
+        <div class="bz-card__media">
+          <img src="/wp-content/themes/bice-lms/assets/img/course-placeholder.png" alt="Advanced Microsoft Excel course" loading="lazy">
+          <span class="bz-card__tag bz-card__tag--hot">Bestseller</span>
+        </div>
+        <div class="bz-card__body">
+          <h3 class="bz-card__title">Advanced Microsoft Excel: Zero to Analyst</h3>
+          <div class="bz-card__meta"><span>4 modules</span><span>26 lessons</span><span>Beginner → Pro</span></div>
+          <div class="bz-card__foot">
+            <div class="bz-card__price">₹1,999<small>one-time · lifetime access</small></div>
+            <a class="bz-card__btn" href="/courses">Enroll now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ✏️ EDIT: card 2 -->
+      <article class="bz-card" style="--d:1" data-tilt>
+        <div class="bz-card__media">
+          <img src="/wp-content/themes/bice-lms/assets/img/course-placeholder-2.png" alt="Power BI Foundations course" loading="lazy">
+          <span class="bz-card__tag bz-card__tag--free">Free</span>
+        </div>
+        <div class="bz-card__body">
+          <h3 class="bz-card__title">Power BI Foundations</h3>
+          <div class="bz-card__meta"><span>3 modules</span><span>Dashboards from day one</span><span>Beginner</span></div>
+          <div class="bz-card__foot">
+            <div class="bz-card__price bz-card__price--free">FREE<small>no card required</small></div>
+            <a class="bz-card__btn bz-card__btn--ghost" href="/courses">Start free</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ✏️ EDIT: card 3 -->
+      <article class="bz-card" style="--d:2" data-tilt>
+        <div class="bz-card__media">
+          <img src="/wp-content/themes/bice-lms/assets/img/course-placeholder.png" alt="Dynamic Arrays Crash Course" loading="lazy">
+          <span class="bz-card__tag bz-card__tag--new">New</span>
+        </div>
+        <div class="bz-card__body">
+          <h3 class="bz-card__title">Dynamic Arrays Crash Course</h3>
+          <div class="bz-card__meta"><span>5 lessons</span><span>FILTER · UNIQUE · SORT</span><span>All levels</span></div>
+          <div class="bz-card__foot">
+            <div class="bz-card__price">₹999<small>one-time · lifetime access</small></div>
+            <a class="bz-card__btn" href="/courses">Enroll now</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-courses').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+
+    /* Reveal on scroll */
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.12 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+
+    /* Spotlight + tilt on each card */
+    root.querySelectorAll('.bz-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        if (card.hasAttribute('data-tilt') && !reduce) {
+          var rx = ((y / r.height) - 0.5) * -7;
+          var ry = ((x / r.width) - 0.5) * 7;
+          card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+        }
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.transform = '';
+      });
+    });
+  });
+})();
+</script>

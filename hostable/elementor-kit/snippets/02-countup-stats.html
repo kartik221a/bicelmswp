@@ -1,0 +1,100 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 02 — COUNT-UP STATS  (React Bits inspired: CountUp)
+  Paste into an Elementor "HTML" widget. Numbers animate when scrolled into view.
+  ✏️ EDIT: the data-target / data-suffix / data-decimals values and labels.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-stats{position:relative;background:#0a0a0a;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);padding:78px 24px;font-family:'Inter',sans-serif;overflow:hidden}
+.bz-stats *,.bz-stats *::before,.bz-stats *::after{box-sizing:border-box}
+.bz-stats::before{content:"";position:absolute;left:50%;top:-140px;width:520px;height:280px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(200,16,46,.22),rgba(200,16,46,0) 70%);pointer-events:none}
+.bz-stats__inner{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.bz-stat{position:relative;text-align:center;padding:6px 28px}
+.bz-stat + .bz-stat::before{content:"";position:absolute;left:0;top:12%;height:76%;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.14),transparent)}
+.bz-stat__num{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,4.4vw,3.5rem);line-height:1.08;letter-spacing:-.02em;background:linear-gradient(120deg,#ffffff 30%,#ff5a5f 70%,#ff8a3d);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.bz-stat__label{margin-top:12px;font-size:.92rem;line-height:1.55;color:#8b8b93;max-width:19rem;margin-left:auto;margin-right:auto}
+.bz-stat{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0)*120ms)}
+.bz-stats.bz-armed .bz-stat{opacity:0;transform:translateY(18px)}
+.bz-stats.bz-armed.bz-in .bz-stat{opacity:1;transform:none}
+.bz-stats.bz-in .bz-stat__num{animation:bzstatshine 3.5s ease-in-out infinite}
+@keyframes bzstatshine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (max-width:820px){.bz-stats__inner{grid-template-columns:1fr;gap:38px}.bz-stat + .bz-stat::before{display:none}}
+@media (prefers-reduced-motion:reduce){.bz-stats .bz-stat{opacity:1;transform:none;transition:none}.bz-stats .bz-stat__num{animation:none}}
+</style>
+
+<section class="bz-stats">
+  <div class="bz-stats__inner">
+    <!-- ✏️ EDIT: stat values + labels -->
+    <div class="bz-stat" style="--d:0">
+      <div class="bz-stat__num" data-target="50" data-suffix="K+">0</div>
+      <div class="bz-stat__label">Active learners &amp; careers moving weekly</div>
+    </div>
+    <div class="bz-stat" style="--d:1">
+      <div class="bz-stat__num" data-target="200" data-suffix="+">0</div>
+      <div class="bz-stat__label">Rigorous courses &amp; hands-on tracks</div>
+    </div>
+    <div class="bz-stat" style="--d:2">
+      <div class="bz-stat__num" data-target="4.8" data-decimals="1" data-suffix="/5">0</div>
+      <div class="bz-stat__label">Average rating across 12,500+ learner reviews</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-stats').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+
+    var nums = root.querySelectorAll('.bz-stat__num');
+    var armed = false;
+    function arm() {
+      if (armed) return;
+      armed = true;
+      root.classList.add('bz-armed');
+    }
+    function format(v, dec) {
+      var s = v.toFixed(dec);
+      var parts = s.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.');
+    }
+    function run(el) {
+      var target = parseFloat(el.dataset.target || '0');
+      var dec = parseInt(el.dataset.decimals || '0', 10);
+      var suffix = el.dataset.suffix || '';
+      if (reduce) { el.textContent = format(target, dec) + suffix; return; }
+      var dur = 1700, t0 = null;
+      function tick(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var eased = 1 - Math.pow(2, -10 * p); /* easeOutExpo */
+        el.textContent = format(target * eased, dec) + suffix;
+        if (p < 1) requestAnimationFrame(tick); else el.textContent = format(target, dec) + suffix;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    if (reduce) {
+      root.classList.add('bz-in');
+      nums.forEach(run);
+      return;
+    }
+    arm();
+    if (!('IntersectionObserver' in window)) {
+      nums.forEach(run);
+      root.classList.add('bz-in');
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.disconnect();
+        root.classList.add('bz-in');
+        nums.forEach(run);
+      });
+    }, { threshold: 0.35 });
+    io.observe(root);
+  });
+})();
+</script>

@@ -1,0 +1,45 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 03 — INFINITE MARQUEE  (React Bits inspired: LogoLoop / Marquee)
+  Paste into an Elementor "HTML" widget. Red ticker band, pauses on hover.
+  ✏️ EDIT: the skill keywords inside .bz-mq__item spans.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-mq{position:relative;background:linear-gradient(90deg,#8c0d20,#c8102e 50%,#8c0d20);padding:17px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 10px 40px rgba(200,16,46,.28),inset 0 1px 0 rgba(255,255,255,.12);font-family:'Inter',sans-serif}
+.bz-mq *,.bz-mq *::before,.bz-mq *::after{box-sizing:border-box}
+.bz-mq__viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.bz-mq__track{display:flex;width:max-content;animation:bzmq 26s linear infinite}
+.bz-mq:hover .bz-mq__track{animation-play-state:paused}
+.bz-mq__group{display:flex;align-items:center;flex:none}
+.bz-mq__item{display:inline-flex;align-items:center;gap:34px;padding-right:34px;font-family:'Sora',sans-serif;font-weight:700;font-size:.94rem;letter-spacing:.14em;color:rgba(255,255,255,.94);white-space:nowrap;text-transform:uppercase}
+.bz-mq__item svg{opacity:.75;flex:none}
+@keyframes bzmq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bz-mq__track{animation:none}}
+</style>
+
+<div class="bz-mq">
+  <div class="bz-mq__viewport">
+    <div class="bz-mq__track">
+      <!-- ✏️ EDIT: ticker keywords — keep BOTH groups identical -->
+      <div class="bz-mq__group">
+        <span class="bz-mq__item">Excel <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Power BI <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Data Analytics <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Dashboarding <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">SQL <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">AI Tools <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Capstone Projects <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Verified Certificates <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+      </div>
+      <div class="bz-mq__group" aria-hidden="true">
+        <span class="bz-mq__item">Excel <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Power BI <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Data Analytics <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Dashboarding <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">SQL <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">AI Tools <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Capstone Projects <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+        <span class="bz-mq__item">Verified Certificates <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+      </div>
+    </div>
+  </div>
+</div>

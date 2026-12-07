@@ -1,0 +1,119 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 08 — FAQ ACCORDION  (smooth grid-row animation, single-open)
+  Paste into an Elementor "HTML" widget.
+  ✏️ EDIT: questions + answers, contact email.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-faq{position:relative;background:#0a0a0a;padding:100px 24px;font-family:'Inter',sans-serif;color:#fff}
+.bz-faq *,.bz-faq *::before,.bz-faq *::after{box-sizing:border-box}
+.bz-faq__inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.bz-faq__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.2vw,2.7rem);letter-spacing:-.02em;line-height:1.14;color:#fff;margin:0 0 16px}
+.bz-faq__head p{color:#8b8b93;font-size:1rem;line-height:1.7;margin:0 0 28px;max-width:26rem}
+.bz-faq__contact{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;color:#d8d8de;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:12px 20px;transition:background .25s,border-color .25s}
+.bz-faq__contact:hover{background:rgba(200,16,46,.15);border-color:rgba(200,16,46,.5)}
+.bz-faq__contact svg{color:#ff5a6e}
+.bz-faq__list{display:flex;flex-direction:column;gap:14px;min-width:0}
+.bz-faq__item{background:#101016;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;transition:border-color .3s}
+.bz-faq.bz-armed .bz-faq__item{opacity:0;translate:0 20px}
+.bz-faq.bz-in .bz-faq__item{opacity:1;translate:0 0;transition:opacity .7s cubic-bezier(.22,1,.36,1),translate .7s cubic-bezier(.22,1,.36,1),border-color .3s;transition-delay:calc(var(--d,0)*90ms)}
+.bz-faq.bz-in .bz-faq__item:hover{transition-delay:0ms}
+.bz-faq__item.bz-open{border-color:rgba(200,16,46,.5)}
+.bz-faq__q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:none;border:0;cursor:pointer;text-align:left;font-family:'Sora',sans-serif;font-weight:600;font-size:1.02rem;color:#fff;padding:21px 24px}
+.bz-faq__q:focus-visible{outline:2px solid #c8102e;outline-offset:-2px;border-radius:16px}
+.bz-faq__icon{position:relative;width:22px;height:22px;flex:none}
+.bz-faq__icon::before,.bz-faq__icon::after{content:"";position:absolute;left:50%;top:50%;background:#ff5a6e;border-radius:2px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.bz-faq__icon::before{width:14px;height:2.4px;transform:translate(-50%,-50%)}
+.bz-faq__icon::after{width:2.4px;height:14px;transform:translate(-50%,-50%)}
+.bz-open .bz-faq__icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.bz-open .bz-faq__icon::before{transform:translate(-50%,-50%) rotate(180deg)}
+.bz-faq__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.22,1,.36,1)}
+.bz-open .bz-faq__a{grid-template-rows:1fr}
+.bz-faq__a>div{overflow:hidden}
+.bz-faq__a p{margin:0;padding:0 24px 22px;font-size:.94rem;line-height:1.75;color:#a1a1aa}
+@media (max-width:900px){.bz-faq__inner{grid-template-columns:1fr;gap:40px}}
+@media (max-width:640px){.bz-faq{padding:80px 18px}.bz-faq__q{font-size:.96rem;padding:18px 18px}.bz-faq__a p{padding:0 18px 18px}}
+@media (prefers-reduced-motion:reduce){.bz-faq__item{opacity:1;translate:0 0;transition:none}.bz-faq__a{transition:none}}
+</style>
+
+<section class="bz-faq">
+  <div class="bz-faq__inner">
+    <div class="bz-faq__head">
+      <span class="bz-eyebrow" style="font-size:.74rem;font-weight:700;letter-spacing:.2em;color:#ff5a6e;text-transform:uppercase;display:inline-block;margin:0 0 14px">FAQ</span>
+      <h2>Answers, before you even ask</h2>
+      <p>Everything about enrolling, payments, certificates and refunds — in plain language.</p>
+      <!-- ✏️ EDIT: contact email -->
+      <a class="bz-faq__contact" href="mailto:hello@bicelearning.com">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        hello@bicelearning.com
+      </a>
+    </div>
+
+    <div class="bz-faq__list">
+      <!-- ✏️ EDIT: Q&A items -->
+      <div class="bz-faq__item" style="--d:0">
+        <button class="bz-faq__q" type="button" aria-expanded="false">How do I enrol in a course?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Create your free account, open the course page and complete checkout. Payments are processed securely through Cashfree, and your enrolment unlocks instantly — no waiting, no manual approval.</p></div></div>
+      </div>
+
+      <div class="bz-faq__item" style="--d:1">
+        <button class="bz-faq__q" type="button" aria-expanded="false">Is there a free way to start?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Yes — Power BI Foundations is completely free, no card required. It's the perfect on-ramp before you commit to a paid track, and it counts toward your BICE certificate progress.</p></div></div>
+      </div>
+
+      <div class="bz-faq__item" style="--d:2">
+        <button class="bz-faq__q" type="button" aria-expanded="false">Are the certificates actually verified?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Every BICE certificate carries a unique verifiable ID. Recruiters can confirm your credential in one click — the certificate page shows your name, course, capstone score and issue date.</p></div></div>
+      </div>
+
+      <div class="bz-faq__item" style="--d:3">
+        <button class="bz-faq__q" type="button" aria-expanded="false">What if a course isn't right for me?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Paid courses come with a 7-day refund window. If the course isn't what you expected, reach out within seven days of purchase and we'll return the full amount — no questions, no friction.</p></div></div>
+      </div>
+
+      <div class="bz-faq__item" style="--d:4">
+        <button class="bz-faq__q" type="button" aria-expanded="false">Do I need prior experience?<span class="bz-faq__icon" aria-hidden="true"></span></button>
+        <div class="bz-faq__a"><div><p>Each course is labelled Beginner → Pro with its prerequisites listed on the landing page. If you can use a browser and a spreadsheet, you can start — the fundamentals modules bring everyone to the same level.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-faq').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.1 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+
+    /* Single-open accordion */
+    var items = root.querySelectorAll('.bz-faq__item');
+    items.forEach(function (item) {
+      var btn = item.querySelector('.bz-faq__q');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var isOpen = item.classList.contains('bz-open');
+        items.forEach(function (other) {
+          other.classList.remove('bz-open');
+          var b = other.querySelector('.bz-faq__q');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('bz-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+})();
+</script>

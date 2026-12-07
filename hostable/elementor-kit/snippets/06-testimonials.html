@@ -1,0 +1,102 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 06 — TESTIMONIALS  (glassmorphism quote cards)
+  Paste into an Elementor "HTML" widget.
+  ✏️ EDIT: quotes, names, roles, avatar initials + colors.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-quotes{position:relative;background:#0b0b10;padding:100px 24px;font-family:'Inter',sans-serif;color:#fff;overflow:hidden}
+.bz-quotes *,.bz-quotes *::before,.bz-quotes *::after{box-sizing:border-box}
+.bz-quotes::before{content:"";position:absolute;left:50%;top:-120px;width:760px;height:340px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(200,16,46,.16),rgba(200,16,46,0) 70%);pointer-events:none}
+.bz-quotes__inner{position:relative;max-width:1240px;margin:0 auto}
+.bz-quotes__head{text-align:center;max-width:42rem;margin:0 auto 56px}
+.bz-quotes__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;color:#fff;margin:0 0 14px}
+.bz-quotes__head p{color:#8b8b93;font-size:1.02rem;margin:0}
+.bz-quotes__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.bz-quote{position:relative;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:28px;display:flex;flex-direction:column;gap:18px;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s}
+.bz-quotes.bz-armed .bz-quote{opacity:0;translate:0 26px}
+.bz-quotes.bz-in .bz-quote{opacity:1;translate:0 0;transition:opacity .75s cubic-bezier(.22,1,.36,1),translate .75s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s;transition-delay:calc(var(--d,0)*110ms)}
+.bz-quotes.bz-in .bz-quote:hover{transition-delay:0ms}
+.bz-quote:hover{transform:translateY(-6px);border-color:rgba(200,16,46,.45);background:rgba(255,255,255,.07)}
+.bz-quote__mark{position:absolute;top:22px;right:26px;font-family:'Sora',sans-serif;font-size:3.4rem;line-height:1;color:rgba(200,16,46,.35);pointer-events:none}
+.bz-quote__stars{display:flex;gap:4px}
+.bz-quote__stars svg{width:16px;height:16px}
+.bz-quote__text{font-size:.98rem;line-height:1.75;color:#d8d8de;margin:0;flex:1}
+.bz-quote__who{display:flex;align-items:center;gap:13px}
+.bz-quote__who i{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.8rem;color:#fff;font-family:'Sora',sans-serif;flex:none}
+.bz-quote__name{font-family:'Sora',sans-serif;font-weight:600;font-size:.94rem;color:#fff}
+.bz-quote__role{font-size:.8rem;color:#8b8b93;margin-top:2px}
+@media (max-width:1024px){.bz-quotes__grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+@media (max-width:640px){.bz-quotes{padding:80px 18px}}
+@media (prefers-reduced-motion:reduce){.bz-quote{opacity:1;translate:0 0;transition:none}}
+</style>
+
+<section class="bz-quotes">
+  <div class="bz-quotes__inner">
+    <div class="bz-quotes__head">
+      <span class="bz-eyebrow" style="font-size:.74rem;font-weight:700;letter-spacing:.2em;color:#ff5a6e;text-transform:uppercase;display:inline-block;margin:0 0 14px">Learner stories</span>
+      <h2>Proof, not promises</h2>
+      <p>Thousands of learners moved their careers forward with BICE. A few of them, in their own words.</p>
+    </div>
+
+    <div class="bz-quotes__grid">
+      <!-- ✏️ EDIT: quote 1 -->
+      <figure class="bz-quote" style="--d:0;margin:0">
+        <span class="bz-quote__mark">”</span>
+        <div class="bz-quote__stars">
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <blockquote class="bz-quote__text">The Excel capstone got me shortlisted — the review rubric felt exactly like a real hiring task. Two months later I moved into an analyst role.</blockquote>
+        <figcaption class="bz-quote__who">
+          <i style="background:linear-gradient(135deg,#e11b3f,#8c0d20)">PS</i>
+          <div><div class="bz-quote__name">Priya Sharma</div><div class="bz-quote__role">Data Analyst · Batch of 2025</div></div>
+        </figcaption>
+      </figure>
+
+      <!-- ✏️ EDIT: quote 2 -->
+      <figure class="bz-quote" style="--d:1;margin:0">
+        <span class="bz-quote__mark">”</span>
+        <div class="bz-quote__stars">
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <blockquote class="bz-quote__text">Power BI Foundations was the perfect zero-cost on-ramp. By the third module I was publishing dashboards my manager actually uses in reviews.</blockquote>
+        <figcaption class="bz-quote__who">
+          <i style="background:linear-gradient(135deg,#ff8a3d,#c8102e)">RM</i>
+          <div><div class="bz-quote__name">Rahul Mehta</div><div class="bz-quote__role">MIS Executive · Batch of 2025</div></div>
+        </figcaption>
+      </figure>
+
+      <!-- ✏️ EDIT: quote 3 -->
+      <figure class="bz-quote" style="--d:2;margin:0">
+        <span class="bz-quote__mark">”</span>
+        <div class="bz-quote__stars">
+          <svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="#ffb020"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <blockquote class="bz-quote__text">Live critiques every week — you actually ship work instead of just watching videos. The cohort pushed me harder than any course I've paid for.</blockquote>
+        <figcaption class="bz-quote__who">
+          <i style="background:linear-gradient(135deg,#c8102e,#5b0a15)">AK</i>
+          <div><div class="bz-quote__name">Ananya Krishnan</div><div class="bz-quote__role">Operations Lead · Batch of 2026</div></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-quotes').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+    if (reduce) { root.classList.add('bz-in'); return; }
+    root.classList.add('bz-armed');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.12 });
+      io.observe(root);
+    } else { root.classList.add('bz-in'); }
+  });
+})();
+</script>

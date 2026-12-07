@@ -1,0 +1,155 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 01 — HERO  (React Bits inspired: Aurora + BlurText + GradientText)
+  Paste into an Elementor "HTML" widget. Self-contained: CSS + JS included.
+  Fonts: uses Sora / Inter — already loaded by the bice-lms theme.
+  ✏️ EDIT: headline words, subtext, button labels + links, badge numbers.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-hero{position:relative;overflow:hidden;background:#0a0a0a;padding:110px 24px 92px;color:#fff;font-family:'Inter',sans-serif;--bz-red:#c8102e;--bz-red2:#e11b3f;--bz-amber:#ff8a3d;}
+.bz-hero *,.bz-hero *::before,.bz-hero *::after{box-sizing:border-box}
+.bz-hero__bg{position:absolute;inset:0;pointer-events:none}
+.bz-hero__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse 92% 82% at 50% 38%,#000 25%,transparent 74%);mask-image:radial-gradient(ellipse 92% 82% at 50% 38%,#000 25%,transparent 74%)}
+.bz-orb{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.bz-orb--1{width:540px;height:540px;left:-150px;top:-170px;opacity:.55;background:radial-gradient(circle at 35% 35%,rgba(200,16,46,.9),rgba(200,16,46,0) 70%);animation:bzdrift1 18s ease-in-out infinite alternate}
+.bz-orb--2{width:470px;height:470px;right:-130px;top:30px;opacity:.4;background:radial-gradient(circle at 60% 40%,rgba(255,138,61,.55),rgba(255,138,61,0) 70%);animation:bzdrift2 22s ease-in-out infinite alternate}
+.bz-orb--3{width:620px;height:620px;left:32%;bottom:-330px;opacity:.5;background:radial-gradient(circle at 50% 50%,rgba(140,13,32,.8),rgba(140,13,32,0) 72%);animation:bzdrift3 26s ease-in-out infinite alternate}
+@keyframes bzdrift1{to{transform:translate(72px,52px) scale(1.12)}}
+@keyframes bzdrift2{to{transform:translate(-64px,74px) scale(.9)}}
+@keyframes bzdrift3{to{transform:translate(-44px,-64px) scale(1.1)}}
+.bz-hero__inner{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
+.bz-chip{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:600;letter-spacing:.16em;color:#f3d2d8;background:rgba(200,16,46,.14);border:1px solid rgba(200,16,46,.4);border-radius:999px;padding:9px 16px;margin:0 0 26px}
+.bz-chip i{width:8px;height:8px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 0 0 rgba(255,90,110,.6);animation:bzpulse 2s infinite}
+@keyframes bzpulse{0%{box-shadow:0 0 0 0 rgba(255,90,110,.55)}70%{box-shadow:0 0 0 9px rgba(255,90,110,0)}100%{box-shadow:0 0 0 0 rgba(255,90,110,0)}}
+.bz-hero__title{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,5.1vw,4.15rem);line-height:1.06;letter-spacing:-.02em;color:#fff;margin:0 0 22px}
+.bz-word{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(16px) scale(.97);animation:bzword .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes bzword{to{opacity:1;filter:blur(0);transform:none}}
+.bz-grad{background:linear-gradient(92deg,#c8102e,#ff5a5f 45%,#ff8a3d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bzshine 5s ease-in-out infinite}
+@keyframes bzshine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.bz-grad.bz-word{animation:bzword .7s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*70ms) forwards,bzshine 5s ease-in-out infinite}
+.bz-hero__sub{font-size:1.07rem;line-height:1.75;color:#a1a1aa;max-width:33rem;margin:0 0 34px}
+.bz-hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 30px}
+.bz-btn{display:inline-flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:600;font-size:.97rem;padding:15px 28px;border-radius:14px;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s,border-color .25s;will-change:transform}
+.bz-btn svg{flex:none}
+.bz-btn--primary{color:#fff;background:linear-gradient(135deg,#e11b3f,#c8102e 55%,#8c0d20);box-shadow:0 10px 30px rgba(200,16,46,.35)}
+.bz-btn--primary:hover{box-shadow:0 16px 44px rgba(200,16,46,.55)}
+.bz-btn--primary svg{transition:transform .25s}
+.bz-btn--primary:hover svg{transform:translateX(4px)}
+.bz-btn--ghost{color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.bz-btn--ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.bz-hero__trust{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;color:#8b8b93;max-width:30rem}
+.bz-hero__trust svg{flex:none;margin-top:2px}
+.bz-hero__media{position:relative}
+.bz-hero__frame{position:relative;max-width:450px;margin:0 auto}
+.bz-hero__ring{position:absolute;inset:-3px;border-radius:30px;overflow:hidden;background:rgba(255,255,255,.08)}
+.bz-hero__ring::before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0 300deg,#c8102e 335deg,#ff8a3d 352deg,transparent 360deg);animation:bzspin 6.5s linear infinite}
+@keyframes bzspin{to{transform:rotate(360deg)}}
+.bz-hero__frame img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:28px}
+.bz-float{position:absolute;z-index:2;background:rgba(17,17,22,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 17px;display:flex;flex-direction:column;gap:2px;box-shadow:0 14px 34px rgba(0,0,0,.45);animation:bzbob 5.5s ease-in-out infinite alternate}
+.bz-float strong{font-family:'Sora',sans-serif;font-size:1.16rem;color:#fff;line-height:1.1}
+.bz-float span{font-size:.68rem;color:#a1a1aa;letter-spacing:.08em;text-transform:uppercase}
+.bz-float--a{top:28px;left:-34px}
+.bz-float--b{bottom:32px;right:-30px;animation-delay:1.7s}
+@keyframes bzbob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.bz-hero__scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:24px;height:38px;border:2px solid rgba(255,255,255,.22);border-radius:14px;display:flex;justify-content:center;padding-top:7px}
+.bz-hero__scroll span{width:3px;height:8px;border-radius:3px;background:#ff5a6e;animation:bzdrop 1.8s ease-in-out infinite}
+@keyframes bzdrop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.bz-hero.bz-motion-off .bz-word{animation:none;opacity:1;filter:none;transform:none}
+@media (max-width:1024px){.bz-hero{padding:90px 20px 80px}.bz-hero__inner{grid-template-columns:1fr;gap:44px}.bz-hero__media{max-width:440px;margin:0 auto;width:100%}.bz-float--a{left:-10px}.bz-float--b{right:-10px}}
+@media (max-width:480px){.bz-hero__cta .bz-btn{width:100%;justify-content:center}.bz-float{padding:10px 13px}}
+@media (prefers-reduced-motion:reduce){.bz-hero *{animation:none!important;transition:none!important}.bz-word{opacity:1;filter:none;transform:none}}
+</style>
+
+<div class="bz-hero">
+  <div class="bz-hero__bg" aria-hidden="true">
+    <div class="bz-hero__grid"></div>
+    <span class="bz-orb bz-orb--1"></span>
+    <span class="bz-orb bz-orb--2"></span>
+    <span class="bz-orb bz-orb--3"></span>
+  </div>
+
+  <div class="bz-hero__inner">
+    <div class="bz-hero__copy">
+      <!-- ✏️ EDIT: badge text -->
+      <span class="bz-chip"><i></i>NEW EXECUTIVE CURRICULUM 2026</span>
+
+      <!-- ✏️ EDIT: headline (the <span class="bz-grad"> word gets the animated gradient) -->
+      <h1 class="bz-hero__title" aria-label="Learn skills that move your career forward">Learn skills that move your <span class="bz-grad">career</span> forward</h1>
+
+      <!-- ✏️ EDIT: subtext -->
+      <p class="bz-hero__sub">Master high-impact craft in software engineering, data and AI with world-class practitioners. Cohort-based, highly curated, undeniably rigorous.</p>
+
+      <div class="bz-hero__cta">
+        <!-- ✏️ EDIT: button labels + links -->
+        <a class="bz-btn bz-btn--primary" href="/sign-in">Start learning free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="bz-btn bz-btn--ghost" href="/courses">Explore courses</a>
+      </div>
+
+      <div class="bz-hero__trust">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ff5a6e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg>
+        <span>Direct syllabus accreditation vetted by senior staff &amp; tech directors worldwide</span>
+      </div>
+    </div>
+
+    <div class="bz-hero__media">
+      <div class="bz-hero__frame">
+        <div class="bz-hero__ring" aria-hidden="true"></div>
+        <!-- ✏️ EDIT: hero image (theme artwork by default) -->
+        <img src="/wp-content/themes/bice-lms/assets/img/hero-portrait.png" alt="BICE learner" loading="eager">
+        <div class="bz-float bz-float--a"><strong>4.8/5</strong><span>Avg. learner rating</span></div>
+        <div class="bz-float bz-float--b"><strong>50K+</strong><span>Careers in motion</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bz-hero__scroll" aria-hidden="true"><span></span></div>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-hero').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+    if (reduce) root.classList.add('bz-motion-off');
+
+    /* BlurText — split headline into staggered word reveals */
+    var title = root.querySelector('.bz-hero__title');
+    if (title && !reduce) {
+      var idx = 0;
+      Array.prototype.slice.call(title.childNodes).forEach(function (node) {
+        if (node.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span');
+            s.className = 'bz-word';
+            s.style.setProperty('--i', idx++);
+            s.textContent = part;
+            frag.appendChild(s);
+          });
+          title.replaceChild(frag, node);
+        } else if (node.nodeType === 1) {
+          node.classList.add('bz-word');
+          node.style.setProperty('--i', idx++);
+        }
+      });
+    }
+
+    /* Magnetic buttons — subtle cursor attraction */
+    if (!reduce) {
+      root.querySelectorAll('.bz-btn').forEach(function (btn) {
+        btn.addEventListener('pointermove', function (e) {
+          var r = btn.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          btn.style.transform = 'translate(' + (dx * 0.16).toFixed(1) + 'px,' + (dy * 0.22 - 2).toFixed(1) + 'px)';
+        });
+        btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
+      });
+    }
+  });
+})();
+</script>
