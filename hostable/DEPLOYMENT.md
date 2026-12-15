@@ -123,7 +123,7 @@ select all tables, dry-run first, then delete the plugin afterwards.
 
 ---
 
-## 7. The 3D homepage — automatic, zero steps
+## 7. The 3D design system — automatic on every page, zero steps
 
 The theme (v1.1.0) ships the animated React-Bits-style 3D homepage built in
 via `front-page.php` + `template-parts/home/`: brand preloader, gradient
@@ -261,7 +261,7 @@ a paid CDN/Vimeo/Bunny-level service).
 ## What is inside website.zip
 
 - WordPress 6.x core (vanilla, no jailbreak edits)
-- `wp-content/themes/bice-lms` v1.1.0 — the custom BICE theme (red/white/black Stitch design system: Sora + Inter, #C8102E / #0A0A0A / #FFFFFF) **with the 3D homepage built in: `front-page.php` + `template-parts/home/` + vendored Three.js (Step 7)**
+- `wp-content/themes/bice-lms` v1.2.0 — the custom BICE theme (red/white/black Stitch design system: Sora + Inter, #C8102E / #0A0A0A / #FFFFFF) **with the full 3D design system built in: 3D homepage (`front-page.php` + `template-parts/home/`) AND the same design on courses catalog, sign-in, 404, blog and all content pages (`bz-pages.css` + `bz-shared.js` + `inc/bz-components.php`) (Step 7)**
 - `wp-content/plugins/bice-core` — custom engine: verified-payment enrolment, protected streaming, resource guard, certificates, audit trail, hardening
 - `wp-content/plugins/bice-firebase-auth` — custom Firebase authentication (JWT server verification, Google sign-in, user sync)
 - `wp-content/plugins/tutor` — Tutor LMS free 4.2.3 (GPL, bundled)

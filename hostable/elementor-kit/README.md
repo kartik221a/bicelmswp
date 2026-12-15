@@ -7,7 +7,7 @@ No React, no Next.js, no Elementor Pro. Brand palette preserved: red
 `#C8102E` / black `#0A0A0A` / white, extended with pink `#FF3D6E` and violet
 `#8B5CF6` gradients. Sora + Inter (loaded by the `bice-lms` theme).
 
-> **Note:** the `bice-lms` theme v1.1.0 now renders this exact homepage
+> **Note:** the `bice-lms` theme v1.2.0 now renders this exact homepage
 > natively via `front-page.php` — deploying website.zip is enough, no
 > Elementor needed. This kit is only for editing the sections visually
 > inside the Elementor builder.
