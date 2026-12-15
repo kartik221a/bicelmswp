@@ -63,6 +63,13 @@ Total time: roughly 30–45 minutes.
 5. Confirm the two bundled helper folders landed in `public_html`: `elementor-kit/` (Step 7) and `tools/` (Step 5). Both carry `index.php` guards against directory listing; `tools/search-replace.php` is CLI-only and refuses to run over HTTP.
 6. Delete `website.zip` after extraction.
 
+> **Re-deploying over an existing install?** Hostinger's extractor SKIPS
+> files that already exist, so an over-extract would keep the OLD theme. To
+> update: first delete `wp-content/themes/bice-lms` (the only folder that
+> changes), then extract — your uploads, database and wp-config.php stay
+> untouched. Afterwards purge LiteSpeed Cache in wp-admin if pages look
+> stale.
+
 ---
 
 ## 4. Configure wp-config.php
@@ -116,22 +123,26 @@ select all tables, dry-run first, then delete the plugin afterwards.
 
 ---
 
-## 7. Turn on the 3D homepage (elementor-kit)
+## 7. The 3D homepage — automatic, zero steps
 
-The zip ships the animated React-Bits-style homepage in
-`public_html/elementor-kit/` (Three.js 3D hero, aurora, tilt cards, marquee,
-bento grid, starfields). The base site works without this step — it upgrades
-the front page only.
+The theme (v1.1.0) ships the animated React-Bits-style 3D homepage built in
+via `front-page.php` + `template-parts/home/`: brand preloader, gradient
+scroll progress, Three.js 3D hero (vendored locally, no CDN), count-up
+stats, marquee ticker, spotlight course cards, bento grid, wave divider,
+testimonials, starfield band, CTA, FAQ accordion and cursor glow. It renders
+the moment the site is up — **no Elementor, no template import, nothing
+manual**.
 
-1. **Install Elementor (free)** — Plugins → Add New → "Elementor Website Builder" → Install → Activate.
-2. **Get the template file** — download `elementor-kit/bice-home-v3.json` from the GitHub repo, or straight from `https://bice.annaadhya.com/elementor-kit/bice-home-v3.json`.
-3. **Import** — Templates → Saved Templates → Import Templates → upload the JSON → shows up as **"BICE Home — React Bits 3D Edition"**.
-4. **Create the page** — Pages → Add New "Home" → Edit with Elementor → folder icon → My Templates → insert it (apply page settings: **Yes**).
-5. **Set as homepage** — Settings → Reading → *A static page* → Homepage: `Home` → Save.
+Editing the sections: open
+`wp-content/themes/bice-lms/template-parts/home/*.php` in File Manager —
+every editable spot is marked `✏️ EDIT` (headline, stats, prices, course
+links, FAQ, testimonials).
 
-Live design preview (no import needed):
-`https://bice.annaadhya.com/elementor-kit/preview.html`. Full component and
-content-editing guide: `elementor-kit/README.md`.
+Optional Elementor route: `elementor-kit/bice-home-v3.json` reproduces the
+same 13 sections as an importable Elementor template (visual editing in the
+page builder). Only use it if you want the Elementor workflow; the live
+design preview is at `https://bice.annaadhya.com/elementor-kit/preview.html`
+and the component guide at `elementor-kit/README.md`.
 
 ---
 
@@ -217,7 +228,7 @@ a paid CDN/Vimeo/Bunny-level service).
 ## 11. Post-deployment checklist
 
 - [ ] Homepage, catalog, course page render in the red/white/black theme
-- [ ] 3D homepage imported from `elementor-kit/bice-home-v3.json` and set as the static front page (Step 7)
+- [ ] 3D homepage (Three.js hero, marquee, bento, waves) renders automatically on `/` (theme v1.1.0)
 - [ ] `/sign-in/` shows the BICE auth screen; register a test user (Firebase)
 - [ ] Buy the paid course with Cashfree **Sandbox** → order completed → enrolment logged
 - [ ] Student dashboard shows the course; video plays with the watermark; `Lesson downloads` shows the PDF
@@ -250,7 +261,7 @@ a paid CDN/Vimeo/Bunny-level service).
 ## What is inside website.zip
 
 - WordPress 6.x core (vanilla, no jailbreak edits)
-- `wp-content/themes/bice-lms` — the custom BICE theme (red/white/black Stitch design system: Sora + Inter, #C8102E / #0A0A0A / #FFFFFF)
+- `wp-content/themes/bice-lms` v1.1.0 — the custom BICE theme (red/white/black Stitch design system: Sora + Inter, #C8102E / #0A0A0A / #FFFFFF) **with the 3D homepage built in: `front-page.php` + `template-parts/home/` + vendored Three.js (Step 7)**
 - `wp-content/plugins/bice-core` — custom engine: verified-payment enrolment, protected streaming, resource guard, certificates, audit trail, hardening
 - `wp-content/plugins/bice-firebase-auth` — custom Firebase authentication (JWT server verification, Google sign-in, user sync)
 - `wp-content/plugins/tutor` — Tutor LMS free 4.2.3 (GPL, bundled)
@@ -258,7 +269,7 @@ a paid CDN/Vimeo/Bunny-level service).
 - `wp-content/plugins/cashfree` — Cashfree Payments 4.8.1 (GPLv3, bundled)
 - `wp-content/bice-secure-media/` — protected video + resource store (deny-all)
 - `wp-content/uploads/` — demo media
-- `elementor-kit/` — the 3D animated homepage: `bice-home-v3.json` Elementor template, 13 component snippets, live preview, assets (Step 7)
+- `elementor-kit/` — optional Elementor template (`bice-home-v3.json`) + 13 component snippets + live preview for visually editing the same homepage sections
 - `tools/` — CLI-only `search-replace.php` for future domain changes (Step 5)
 
 License note: all bundled third-party plugins are GPL-licensed and legal to
