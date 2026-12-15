@@ -1,0 +1,30 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 11 — WAVE DIVIDER  (React Bits inspired: GradientWaves)
+  Paste into an Elementor "HTML" widget between two sections.
+  Three layers of red/violet waves slide horizontally at different speeds.
+  ✏️ EDIT: nothing required. Height is set via --bz-h.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-waves{position:relative;overflow:hidden;background:#0a0a0a;--bz-h:120px;height:var(--bz-h);font-size:0}
+.bz-waves *,.bz-waves *::before,.bz-waves *::after{box-sizing:border-box}
+.bz-waves__layer{position:absolute;left:0;bottom:0;width:200%;height:100%;will-change:transform}
+.bz-waves__layer svg{width:100%;height:100%;display:block}
+.bz-waves__l1{animation:bzwave 14s linear infinite;opacity:.55}
+.bz-waves__l2{animation:bzwaveR 19s linear infinite;opacity:.4}
+.bz-waves__l3{animation:bzwave 26s linear infinite;opacity:.85}
+@keyframes bzwave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bzwaveR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.bz-waves__layer{animation:none}}
+</style>
+
+<div class="bz-waves" aria-hidden="true">
+  <div class="bz-waves__layer bz-waves__l1">
+    <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#8b5cf6" d="M0,62 C120,26 240,26 360,62 C480,98 600,98 720,62 C840,26 960,26 1080,62 C1200,98 1320,98 1440,62 C1560,26 1680,26 1800,62 C1920,98 2040,98 2160,62 C2280,26 2400,26 2520,62 C2640,98 2760,98 2880,62 L2880,120 L0,120 Z" opacity="0.22"/></svg>
+  </div>
+  <div class="bz-waves__layer bz-waves__l2">
+    <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#ff3d6e" d="M0,80 C160,44 320,44 480,80 C640,116 800,116 960,80 C1120,44 1280,44 1440,80 C1600,116 1760,116 1920,80 C2080,44 2240,44 2400,80 C2560,116 2720,116 2880,80 L2880,120 L0,120 Z" opacity="0.28"/></svg>
+  </div>
+  <div class="bz-waves__layer bz-waves__l3">
+    <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#c8102e" d="M0,92 C96,60 192,60 288,92 C384,124 480,124 576,92 C672,60 768,60 864,92 C960,124 1056,124 1152,92 C1248,60 1344,60 1440,92 C1536,124 1632,124 1728,92 C1824,60 1920,60 2016,92 C2112,124 2208,124 2304,92 C2400,60 2496,60 2592,92 C2688,124 2784,124 2880,92 L2880,120 L0,120 Z"/></svg>
+  </div>
+</div>

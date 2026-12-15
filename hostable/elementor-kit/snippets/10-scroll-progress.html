@@ -1,0 +1,30 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 10 — SCROLL PROGRESS BAR
+  Paste into an Elementor "HTML" widget ONCE per page (anywhere).
+  A 3px red gradient bar tracks reading progress at the very top.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8c0d20,#c8102e 45%,#ff3d6e 75%,#ff8a3d);z-index:9995;box-shadow:0 0 14px rgba(200,16,46,.75);will-change:width}
+</style>
+<div class="bz-progress" aria-hidden="true"></div>
+<script>
+(function () {
+  document.querySelectorAll('.bz-progress').forEach(function (bar) {
+    if (bar.dataset.bzInit) return;
+    bar.dataset.bzInit = '1';
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var p = max > 0 ? (window.scrollY || doc.scrollTop) / max : 0;
+      bar.style.width = (Math.min(Math.max(p, 0), 1) * 100).toFixed(2) + '%';
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
+</script>

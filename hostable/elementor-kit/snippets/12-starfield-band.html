@@ -1,0 +1,84 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 12 — STARFIELD STATEMENT BAND
+  Paste into an Elementor "HTML" widget between sections.
+  A drifting, twinkling starfield canvas behind a bold centered statement.
+  ✏️ EDIT: the statement text + subtext.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-space{position:relative;background:#0a0a0a;overflow:hidden;padding:110px 24px;font-family:'Inter',sans-serif;color:#fff;text-align:center}
+.bz-space *,.bz-space *::before,.bz-space *::after{box-sizing:border-box}
+.bz-space__canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bz-space::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 340px at 50% 55%,rgba(139,92,246,.14),rgba(200,16,46,.08) 45%,transparent 70%)}
+.bz-space__inner{position:relative;z-index:1;max-width:52rem;margin:0 auto;opacity:0;transform:translateY(26px) rotateX(-18deg);transform-origin:50% 100%;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);perspective:800px}
+.bz-space.bz-in .bz-space__inner{opacity:1;transform:none}
+.bz-space__line{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.18;letter-spacing:-.02em;color:#fff;margin:0 0 18px}
+.bz-space__line em{font-style:normal;background:linear-gradient(92deg,#ff3d6e,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bz-space__sub{font-size:1rem;line-height:1.7;color:#8b8b93;margin:0}
+@media (max-width:640px){.bz-space{padding:84px 18px}}
+@media (prefers-reduced-motion:reduce){.bz-space__inner{opacity:1;transform:none;transition:none}}
+</style>
+
+<section class="bz-space">
+  <canvas class="bz-space__canvas" aria-hidden="true"></canvas>
+  <div class="bz-space__inner">
+    <!-- ✏️ EDIT: statement + subtext -->
+    <h2 class="bz-space__line">Built for people who <em>ship real work</em></h2>
+    <p class="bz-space__sub">Every BICE cohort ends with a graded capstone you can put in front of any hiring manager — not just a certificate PDF.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-space').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+
+    if (reduce) { root.classList.add('bz-in'); }
+    else {
+      root.classList.add('bz-armed');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+          });
+        }, { threshold: 0.25 });
+        io.observe(root);
+      } else { root.classList.add('bz-in'); }
+    }
+
+    /* starfield */
+    var canvas = root.querySelector('.bz-space__canvas');
+    if (canvas && !reduce) {
+      var ctx = canvas.getContext('2d');
+      var stars = [], W2 = 0, H2 = 0, tint = ['rgba(255,255,255,', 'rgba(255,90,110,', 'rgba(196,165,255,'];
+      function size() {
+        W2 = canvas.width = canvas.offsetWidth;
+        H2 = canvas.height = canvas.offsetHeight;
+        stars = [];
+        var n = Math.min(220, Math.floor(W2 / 6));
+        for (var i = 0; i < n; i++) {
+          stars.push({ x: Math.random() * W2, y: Math.random() * H2, r: Math.random() * 1.6 + 0.4, a: Math.random(), va: (Math.random() * 0.02 + 0.006) * (Math.random() < 0.5 ? -1 : 1), vy: Math.random() * 0.16 + 0.04, vx: (Math.random() - 0.5) * 0.1, c: tint[Math.floor(Math.random() * tint.length)] });
+        }
+      }
+      size();
+      window.addEventListener('resize', size);
+      (function tick() {
+        requestAnimationFrame(tick);
+        ctx.clearRect(0, 0, W2, H2);
+        stars.forEach(function (s) {
+          s.a += s.va;
+          if (s.a > 1 || s.a < 0.15) s.va *= -1;
+          s.y -= s.vy; s.x += s.vx;
+          if (s.y < -4) { s.y = H2 + 4; s.x = Math.random() * W2; }
+          if (s.x < -4) s.x = W2 + 4; else if (s.x > W2 + 4) s.x = -4;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.c + (s.a * 0.85).toFixed(3) + ')';
+          ctx.fill();
+        });
+      })();
+    }
+  });
+})();
+</script>

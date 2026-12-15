@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BICE Home — React Bits Edition (preview)</title>
+<title>BICE Home — React Bits 3D Edition (preview)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,41 +13,129 @@
 </style>
 </head>
 <body>
+<!-- 13-preloader.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 13 — BRAND PRELOADER
+  Paste into an Elementor "HTML" widget ONCE per page — ideally the FIRST widget.
+  Red ring + wordmark splash that fades out on page load (max 2.4s).
+  Skipped entirely for reduced-motion users.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-load{position:fixed;inset:0;z-index:99999;background:radial-gradient(700px 420px at 50% 42%,rgba(200,16,46,.14),rgba(10,10,10,0) 70%),#0a0a0a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;transition:opacity .55s ease,visibility .55s ease}
+.bz-load.bz-done{opacity:0;visibility:hidden;pointer-events:none}
+.bz-load__ring{width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:#c8102e;border-right-color:#ff8a3d;animation:bzload 0.9s linear infinite}
+@keyframes bzload{to{transform:rotate(360deg)}}
+.bz-load__word{font-family:'Sora',sans-serif;font-weight:800;font-size:1.45rem;color:#fff;letter-spacing:.34em;text-indent:.34em}
+.bz-load__word span{display:inline-block;opacity:0;transform:translateY(12px);animation:bzpop .45s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes bzpop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bz-load{display:none}}
+</style>
+
+<div class="bz-load" aria-hidden="true">
+  <div class="bz-load__ring"></div>
+  <div class="bz-load__word"><span style="--i:0">B</span><span style="--i:1">I</span><span style="--i:2">C</span><span style="--i:3">E</span></div>
+</div>
+
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.bz-load').forEach(function (el) { el.remove(); });
+    return;
+  }
+  document.querySelectorAll('.bz-load').forEach(function (el) {
+    if (el.dataset.bzInit) return;
+    el.dataset.bzInit = '1';
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      el.classList.add('bz-done');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700);
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(finish, 350);
+    } else {
+      window.addEventListener('load', function () { setTimeout(finish, 250); });
+    }
+    setTimeout(finish, 2400); /* hard safety cap */
+  });
+})();
+</script>
+<!-- 10-scroll-progress.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 10 — SCROLL PROGRESS BAR
+  Paste into an Elementor "HTML" widget ONCE per page (anywhere).
+  A 3px red gradient bar tracks reading progress at the very top.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8c0d20,#c8102e 45%,#ff3d6e 75%,#ff8a3d);z-index:9995;box-shadow:0 0 14px rgba(200,16,46,.75);will-change:width}
+</style>
+<div class="bz-progress" aria-hidden="true"></div>
+<script>
+(function () {
+  document.querySelectorAll('.bz-progress').forEach(function (bar) {
+    if (bar.dataset.bzInit) return;
+    bar.dataset.bzInit = '1';
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var p = max > 0 ? (window.scrollY || doc.scrollTop) / max : 0;
+      bar.style.width = (Math.min(Math.max(p, 0), 1) * 100).toFixed(2) + '%';
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
+</script>
 <!-- 01-hero-aurora.html -->
 <!-- ══════════════════════════════════════════════════════════════════
-  BICE COMPONENT 01 — HERO  (React Bits inspired: Aurora + BlurText + GradientText)
+  BICE COMPONENT 01 — HERO 3D EDITION
+  (React Bits inspired: Aurora + BlurText + GradientText + DecryptedText)
   Paste into an Elementor "HTML" widget. Self-contained: CSS + JS included.
+  3D layer: Three.js particle-wave floor + floating wireframe solids + mouse
+  parallax (loaded from jsDelivr CDN; if the CDN is unreachable the CSS aurora
+  background remains as an automatic fallback).
   Fonts: uses Sora / Inter — already loaded by the bice-lms theme.
   ✏️ EDIT: headline words, subtext, button labels + links, badge numbers.
 ═══════════════════════════════════════════════════════════════════ -->
 <style>
-.bz-hero{position:relative;overflow:hidden;background:#0a0a0a;padding:110px 24px 92px;color:#fff;font-family:'Inter',sans-serif;--bz-red:#c8102e;--bz-red2:#e11b3f;--bz-amber:#ff8a3d;}
+.bz-hero{position:relative;overflow:hidden;background:#0a0a0a;padding:110px 24px 96px;color:#fff;font-family:'Inter',sans-serif;--bz-red:#c8102e;--bz-red2:#e11b3f;--bz-amber:#ff8a3d;--bz-pink:#ff3d6e;--bz-violet:#8b5cf6}
 .bz-hero *,.bz-hero *::before,.bz-hero *::after{box-sizing:border-box}
 .bz-hero__bg{position:absolute;inset:0;pointer-events:none}
+.bz-hero__gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.bz-hero__vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 115%,rgba(10,10,10,.92) 18%,rgba(10,10,10,0) 55%)}
 .bz-hero__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse 92% 82% at 50% 38%,#000 25%,transparent 74%);mask-image:radial-gradient(ellipse 92% 82% at 50% 38%,#000 25%,transparent 74%)}
 .bz-orb{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
-.bz-orb--1{width:540px;height:540px;left:-150px;top:-170px;opacity:.55;background:radial-gradient(circle at 35% 35%,rgba(200,16,46,.9),rgba(200,16,46,0) 70%);animation:bzdrift1 18s ease-in-out infinite alternate}
-.bz-orb--2{width:470px;height:470px;right:-130px;top:30px;opacity:.4;background:radial-gradient(circle at 60% 40%,rgba(255,138,61,.55),rgba(255,138,61,0) 70%);animation:bzdrift2 22s ease-in-out infinite alternate}
-.bz-orb--3{width:620px;height:620px;left:32%;bottom:-330px;opacity:.5;background:radial-gradient(circle at 50% 50%,rgba(140,13,32,.8),rgba(140,13,32,0) 72%);animation:bzdrift3 26s ease-in-out infinite alternate}
+.bz-orb--1{width:540px;height:540px;left:-150px;top:-170px;opacity:.5;background:radial-gradient(circle at 35% 35%,rgba(200,16,46,.9),rgba(200,16,46,0) 70%);animation:bzdrift1 18s ease-in-out infinite alternate}
+.bz-orb--2{width:470px;height:470px;right:-130px;top:30px;opacity:.38;background:radial-gradient(circle at 60% 40%,rgba(255,61,110,.5),rgba(255,61,110,0) 70%);animation:bzdrift2 22s ease-in-out infinite alternate}
+.bz-orb--3{width:620px;height:620px;left:32%;bottom:-330px;opacity:.45;background:radial-gradient(circle at 50% 50%,rgba(140,13,32,.8),rgba(140,13,32,0) 72%);animation:bzdrift3 26s ease-in-out infinite alternate}
+.bz-orb--4{width:520px;height:520px;left:12%;top:8%;opacity:.3;background:radial-gradient(circle at 50% 50%,rgba(139,92,246,.55),rgba(139,92,246,0) 70%);animation:bzdrift2 30s ease-in-out infinite alternate-reverse}
 @keyframes bzdrift1{to{transform:translate(72px,52px) scale(1.12)}}
 @keyframes bzdrift2{to{transform:translate(-64px,74px) scale(.9)}}
 @keyframes bzdrift3{to{transform:translate(-44px,-64px) scale(1.1)}}
-.bz-hero__inner{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
+.bz-hero__inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
 .bz-chip{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:600;letter-spacing:.16em;color:#f3d2d8;background:rgba(200,16,46,.14);border:1px solid rgba(200,16,46,.4);border-radius:999px;padding:9px 16px;margin:0 0 26px}
 .bz-chip i{width:8px;height:8px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 0 0 rgba(255,90,110,.6);animation:bzpulse 2s infinite}
 @keyframes bzpulse{0%{box-shadow:0 0 0 0 rgba(255,90,110,.55)}70%{box-shadow:0 0 0 9px rgba(255,90,110,0)}100%{box-shadow:0 0 0 0 rgba(255,90,110,0)}}
-.bz-hero__title{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,5.1vw,4.15rem);line-height:1.06;letter-spacing:-.02em;color:#fff;margin:0 0 22px}
-.bz-word{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(16px) scale(.97);animation:bzword .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*70ms)}
+.bz-hero__title{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,5.1vw,4.15rem);line-height:1.06;letter-spacing:-.02em;color:#fff;margin:0 0 22px;perspective:900px}
+.bz-word{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(26px) rotateX(-55deg) scale(.95);transform-origin:50% 100%;animation:bzword .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*80ms)}
 @keyframes bzword{to{opacity:1;filter:blur(0);transform:none}}
-.bz-grad{background:linear-gradient(92deg,#c8102e,#ff5a5f 45%,#ff8a3d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bzshine 5s ease-in-out infinite}
+.bz-grad{background:linear-gradient(92deg,#c8102e,#ff3d6e 40%,#ff8a3d 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bzshine 5s ease-in-out infinite}
 @keyframes bzshine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.bz-grad.bz-word{animation:bzword .7s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*70ms) forwards,bzshine 5s ease-in-out infinite}
+.bz-grad.bz-word{animation:bzword .8s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*80ms) forwards,bzshine 5s ease-in-out infinite}
 .bz-hero__sub{font-size:1.07rem;line-height:1.75;color:#a1a1aa;max-width:33rem;margin:0 0 34px}
 .bz-hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 30px}
-.bz-btn{display:inline-flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:600;font-size:.97rem;padding:15px 28px;border-radius:14px;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s,border-color .25s;will-change:transform}
+.bz-btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:600;font-size:.97rem;padding:15px 28px;border-radius:14px;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s,border-color .25s;will-change:transform;overflow:hidden}
 .bz-btn svg{flex:none}
-.bz-btn--primary{color:#fff;background:linear-gradient(135deg,#e11b3f,#c8102e 55%,#8c0d20);box-shadow:0 10px 30px rgba(200,16,46,.35)}
+.bz-btn--primary{color:#fff;background:linear-gradient(135deg,#e11b3f,#c8102e 55%,#8c0d20);box-shadow:0 10px 30px rgba(200,16,46,.35),0 0 0 1px rgba(255,90,110,.25) inset}
 .bz-btn--primary:hover{box-shadow:0 16px 44px rgba(200,16,46,.55)}
+.bz-btn--primary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.32) 50%,transparent 75%);transform:translateX(-130%);transition:transform .7s ease}
+.bz-btn--primary:hover::after{transform:translateX(130%)}
 .bz-btn--primary svg{transition:transform .25s}
 .bz-btn--primary:hover svg{transform:translateX(4px)}
 .bz-btn--ghost{color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
@@ -66,13 +154,17 @@
 .bz-float--a{top:28px;left:-34px}
 .bz-float--b{bottom:32px;right:-30px;animation-delay:1.7s}
 @keyframes bzbob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
-.bz-hero__scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:24px;height:38px;border:2px solid rgba(255,255,255,.22);border-radius:14px;display:flex;justify-content:center;padding-top:7px}
+.bz-orbit{position:absolute;z-index:3;top:-30px;right:-30px;width:104px;height:104px;border-radius:50%;background:rgba(14,14,18,.82);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
+.bz-orbit svg{position:absolute;inset:0;width:100%;height:100%;animation:bzspin 16s linear infinite}
+.bz-orbit text{font-family:'Sora',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;fill:#ff5a6e}
+.bz-orbit__core{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#e11b3f,#8c0d20);box-shadow:0 0 22px rgba(200,16,46,.75)}
+.bz-hero__scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:24px;height:38px;border:2px solid rgba(255,255,255,.22);border-radius:14px;display:flex;justify-content:center;padding-top:7px;z-index:2}
 .bz-hero__scroll span{width:3px;height:8px;border-radius:3px;background:#ff5a6e;animation:bzdrop 1.8s ease-in-out infinite}
 @keyframes bzdrop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
 .bz-hero.bz-motion-off .bz-word{animation:none;opacity:1;filter:none;transform:none}
-@media (max-width:1024px){.bz-hero{padding:90px 20px 80px}.bz-hero__inner{grid-template-columns:1fr;gap:44px}.bz-hero__media{max-width:440px;margin:0 auto;width:100%}.bz-float--a{left:-10px}.bz-float--b{right:-10px}}
-@media (max-width:480px){.bz-hero__cta .bz-btn{width:100%;justify-content:center}.bz-float{padding:10px 13px}}
-@media (prefers-reduced-motion:reduce){.bz-hero *{animation:none!important;transition:none!important}.bz-word{opacity:1;filter:none;transform:none}}
+@media (max-width:1024px){.bz-hero{padding:90px 20px 80px}.bz-hero__inner{grid-template-columns:1fr;gap:44px}.bz-hero__media{max-width:440px;margin:0 auto;width:100%}.bz-float--a{left:-10px}.bz-float--b{right:-10px}.bz-orbit{top:-18px;right:-8px;width:92px;height:92px}}
+@media (max-width:480px){.bz-hero__cta .bz-btn{width:100%;justify-content:center}.bz-float{padding:10px 13px}.bz-orbit{display:none}}
+@media (prefers-reduced-motion:reduce){.bz-hero *{animation:none!important;transition:none!important}.bz-word{opacity:1;filter:none;transform:none}.bz-hero__gl{display:none}}
 </style>
 
 <div class="bz-hero">
@@ -81,12 +173,15 @@
     <span class="bz-orb bz-orb--1"></span>
     <span class="bz-orb bz-orb--2"></span>
     <span class="bz-orb bz-orb--3"></span>
+    <span class="bz-orb bz-orb--4"></span>
   </div>
+  <canvas class="bz-hero__gl" aria-hidden="true"></canvas>
+  <div class="bz-hero__vignette" aria-hidden="true"></div>
 
   <div class="bz-hero__inner">
     <div class="bz-hero__copy">
       <!-- ✏️ EDIT: badge text -->
-      <span class="bz-chip"><i></i>NEW EXECUTIVE CURRICULUM 2026</span>
+      <span class="bz-chip"><i></i><span class="bz-chip__txt">NEW EXECUTIVE CURRICULUM 2026</span></span>
 
       <!-- ✏️ EDIT: headline (the <span class="bz-grad"> word gets the animated gradient) -->
       <h1 class="bz-hero__title" aria-label="Learn skills that move your career forward">Learn skills that move your <span class="bz-grad">career</span> forward</h1>
@@ -115,6 +210,10 @@
         <img src="assets/hero-portrait.png" alt="BICE learner" loading="eager">
         <div class="bz-float bz-float--a"><strong>4.8/5</strong><span>Avg. learner rating</span></div>
         <div class="bz-float bz-float--b"><strong>50K+</strong><span>Careers in motion</span></div>
+        <div class="bz-orbit" aria-hidden="true">
+          <svg viewBox="0 0 104 104"><defs><path id="bzcirc" d="M52,52 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#bzcirc">BICE LEARNING ★ EST 2026 ★ </textPath></text></svg>
+          <span class="bz-orbit__core"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -122,6 +221,15 @@
   <div class="bz-hero__scroll" aria-hidden="true"><span></span></div>
 </div>
 
+<!-- Three.js 3D layer (CDN with graceful fallback to the CSS aurora) -->
+<script>
+(function () {
+  var s = document.createElement('script');
+  s.src = 'assets/vendor/three.min.js';
+  s.async = true;
+  document.head.appendChild(s);
+})();
+</script>
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,7 +238,7 @@
     root.dataset.bzInit = '1';
     if (reduce) root.classList.add('bz-motion-off');
 
-    /* BlurText — split headline into staggered word reveals */
+    /* BlurText — split headline into staggered 3D word reveals */
     var title = root.querySelector('.bz-hero__title');
     if (title && !reduce) {
       var idx = 0;
@@ -154,6 +262,26 @@
       });
     }
 
+    /* DecryptedText — scramble the eyebrow chip */
+    var chip = root.querySelector('.bz-chip__txt');
+    if (chip && !reduce) {
+      var orig = chip.textContent;
+      var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@$%&*+=';
+      var frame = 0, total = Math.max(26, orig.length * 1.6);
+      setTimeout(function () {
+        var iv = setInterval(function () {
+          frame++;
+          var done = Math.floor((frame / total) * orig.length);
+          var out = '';
+          for (var i = 0; i < orig.length; i++) {
+            out += i < done ? orig[i] : (orig[i] === ' ' ? ' ' : chars[Math.floor(Math.random() * chars.length)]);
+          }
+          chip.textContent = out;
+          if (done >= orig.length) { clearInterval(iv); chip.textContent = orig; }
+        }, 26);
+      }, 500);
+    }
+
     /* Magnetic buttons — subtle cursor attraction */
     if (!reduce) {
       root.querySelectorAll('.bz-btn').forEach(function (btn) {
@@ -165,6 +293,109 @@
         });
         btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
       });
+    }
+
+    /* ===== Three.js scene: particle wave floor + wireframe solids ===== */
+    function initGL() {
+      if (reduce || !window.THREE) return;
+      var canvas = root.querySelector('.bz-hero__gl');
+      if (!canvas || canvas.dataset.bzGL) return;
+      canvas.dataset.bzGL = '1';
+      var renderer;
+      try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true }); }
+      catch (e) { return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+
+      var scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x0a0a0a, 0.052);
+      var camera = new THREE.PerspectiveCamera(58, 1, 0.1, 120);
+      camera.position.set(0, 4.4, 12.5);
+      camera.lookAt(0, 0.4, -2);
+
+      /* particle wave floor */
+      var COLS = 110, ROWS = 70, SEP = 0.42, count = COLS * ROWS;
+      var pos = new Float32Array(count * 3), col = new Float32Array(count * 3);
+      var cA = new THREE.Color('#c8102e'), cB = new THREE.Color('#ff3d6e'), cC = new THREE.Color('#8b5cf6');
+      var i = 0;
+      for (var x = 0; x < COLS; x++) {
+        for (var z = 0; z < ROWS; z++) {
+          var px = (x - COLS / 2) * SEP, pz = (z - ROWS / 2) * SEP;
+          pos[i * 3] = px; pos[i * 3 + 1] = 0; pos[i * 3 + 2] = pz;
+          var t = (x / COLS + z / ROWS) / 2;
+          var c = cA.clone().lerp(cB, Math.abs(Math.sin(t * Math.PI)) * 0.55).lerp(cC, Math.max(0, t - 0.62) * 0.9);
+          col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+          i++;
+        }
+      }
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      var mat = new THREE.PointsMaterial({ size: 0.055, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+      var points = new THREE.Points(geo, mat);
+      points.position.y = -1.3;
+      scene.add(points);
+
+      /* floating wireframe solids */
+      var solids = [
+        { g: new THREE.IcosahedronGeometry(1.5, 0), m: new THREE.MeshBasicMaterial({ color: 0xc8102e, wireframe: true, transparent: true, opacity: 0.5 }), p: [-4.6, 2.8, -2] },
+        { g: new THREE.OctahedronGeometry(1.15, 0), m: new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.45 }), p: [4.9, 3.6, -4] },
+        { g: new THREE.TorusGeometry(1.25, 0.42, 8, 26), m: new THREE.MeshBasicMaterial({ color: 0xff3d6e, wireframe: true, transparent: true, opacity: 0.4 }), p: [2.7, 5.4, -8] }
+      ];
+      var meshes = solids.map(function (def, mi) {
+        var mesh = new THREE.Mesh(def.g, def.m);
+        mesh.position.set(def.p[0], def.p[1], def.p[2]);
+        mesh.userData = { sx: 0.004 + mi * 0.0016, sy: 0.006 + mi * 0.0012, fl: Math.PI * 2 * mi / 3 };
+        scene.add(mesh);
+        return mesh;
+      });
+
+      /* resize + mouse parallax */
+      function resize() {
+        var w = canvas.clientWidth || root.clientWidth, h = canvas.clientHeight || root.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      var mouse = { x: 0, y: 0 };
+      window.addEventListener('pointermove', function (e) {
+        mouse.x = (e.clientX / window.innerWidth - 0.5);
+        mouse.y = (e.clientY / window.innerHeight - 0.5);
+      });
+
+      var arr = geo.attributes.position.array, k, t0 = performance.now();
+      (function loop(now) {
+        requestAnimationFrame(loop);
+        var t = (now - t0) / 1000;
+        k = 0;
+        for (var ix = 0; ix < COLS; ix++) {
+          for (var iz = 0; iz < ROWS; iz++) {
+            arr[k * 3 + 1] = Math.sin(ix * 0.32 + t * 1.15) * 0.28 + Math.cos(iz * 0.28 + t * 0.9) * 0.24 + Math.sin((ix + iz) * 0.12 + t * 0.6) * 0.18;
+            k++;
+          }
+        }
+        geo.attributes.position.needsUpdate = true;
+        meshes.forEach(function (mesh) {
+          mesh.rotation.x += mesh.userData.sx;
+          mesh.rotation.y += mesh.userData.sy;
+          mesh.position.y += Math.sin(t * 0.9 + mesh.userData.fl) * 0.0035;
+        });
+        camera.position.x += (mouse.x * 2.6 - camera.position.x) * 0.03;
+        camera.position.y += (4.4 - mouse.y * 1.7 - camera.position.y) * 0.03;
+        camera.lookAt(0, 0.4, -2);
+        renderer.render(scene, camera);
+      })(t0);
+    }
+
+    /* wait for the CDN script (max ~8s), then init */
+    if (!reduce) {
+      var tries = 0;
+      var iv = setInterval(function () {
+        if (window.THREE) { clearInterval(iv); initGL(); }
+        else if (++tries > 80) { clearInterval(iv); }
+      }, 100);
     }
   });
 })();
@@ -327,22 +558,25 @@
 .bz-courses *,.bz-courses *::before,.bz-courses *::after{box-sizing:border-box}
 .bz-courses::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;filter:blur(110px);background:radial-gradient(circle,rgba(200,16,46,.16),rgba(200,16,46,0) 70%);pointer-events:none}
 .bz-courses__inner{position:relative;max-width:1240px;margin:0 auto}
-.bz-courses__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px}
+.bz-courses__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.bz-courses.bz-armed .bz-courses__head{opacity:0;transform:translateY(24px)}
+.bz-courses.bz-in .bz-courses__head{opacity:1;transform:none}
 .bz-eyebrow{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.2em;color:#ff5a6e;text-transform:uppercase;margin:0 0 14px}
 .bz-courses__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;line-height:1.12;color:#fff;margin:0 0 12px}
 .bz-courses__head p{color:#8b8b93;font-size:1rem;max-width:34rem;margin:0}
 .bz-courses__more{flex:none;display:inline-flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:.9rem;color:#fff;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:12px 22px;transition:background .25s,border-color .25s,transform .25s}
 .bz-courses__more:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
 .bz-courses__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.bz-card{position:relative;border-radius:20px;background:#101016;border:1px solid rgba(255,255,255,.08);overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out,border-color .3s,box-shadow .3s}
+.bz-card{position:relative;border-radius:20px;background:linear-gradient(180deg,#12121a,#101016);border:1px solid rgba(255,255,255,.08);overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out,border-color .3s,box-shadow .3s}
 .bz-courses.bz-armed .bz-card{opacity:0;transform:translateY(26px)}
+.bz-card::after{content:"";position:absolute;inset:0;z-index:2;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,61,110,.16),transparent 45%)}
 .bz-courses.bz-in .bz-card{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0)*110ms)}
 .bz-card:hover{border-color:rgba(200,16,46,.5);box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(200,16,46,.25)}
 .bz-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(200,16,46,.18),transparent 42%)}
 .bz-card:hover::before{opacity:1}
-.bz-card::after{content:"";position:absolute;inset:0;z-index:2;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,138,61,.14),transparent 45%)}
-.bz-card:hover::after{opacity:1}
 .bz-card__media{position:relative;height:185px;overflow:hidden}
+.bz-card__media::before{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.22) 50%,transparent 75%);transform:translateX(-135%);transition:transform .85s ease;pointer-events:none}
+.bz-card:hover .bz-card__media::before{transform:translateX(135%)}
 .bz-card__media img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01);transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .bz-card:hover .bz-card__media img{transform:scale(1.06)}
 .bz-card__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,16,22,0) 40%,rgba(16,16,22,.85));pointer-events:none}
@@ -482,16 +716,21 @@
 .bz-bento *,.bz-bento *::before,.bz-bento *::after{box-sizing:border-box}
 .bz-bento::before{content:"";position:absolute;left:-200px;bottom:-220px;width:620px;height:620px;border-radius:50%;filter:blur(120px);background:radial-gradient(circle,rgba(200,16,46,.13),rgba(200,16,46,0) 70%);pointer-events:none}
 .bz-bento__inner{position:relative;max-width:1240px;margin:0 auto}
-.bz-bento__head{text-align:center;max-width:46rem;margin:0 auto 56px}
+.bz-bento__head{text-align:center;max-width:46rem;margin:0 auto 56px;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.bz-bento.bz-armed .bz-bento__head{opacity:0;transform:translateY(24px)}
+.bz-bento.bz-in .bz-bento__head{opacity:1;transform:none}
 .bz-bento__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;line-height:1.14;color:#fff;margin:0 0 14px}
 .bz-bento__head p{color:#8b8b93;font-size:1.02rem;line-height:1.7;margin:0}
 .bz-bento__grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(148px,auto);gap:18px}
-.bz-tile{position:relative;border-radius:18px;background:#101016;border:1px solid rgba(255,255,255,.08);padding:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
+.bz-tile{position:relative;border-radius:18px;background:#101016;border:1px solid rgba(255,255,255,.08);padding:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;transition:transform .18s ease-out,border-color .3s,box-shadow .3s;transform-style:preserve-3d}
 .bz-bento.bz-armed .bz-tile{opacity:0;translate:0 26px}
+.bz-tile::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(200,16,46,.15),transparent 45%)}
+.bz-tile:hover::before{opacity:1}
 .bz-bento.bz-in .bz-tile{opacity:1;translate:0 0;transition:opacity .75s cubic-bezier(.22,1,.36,1),translate .75s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s;transition-delay:calc(var(--d,0)*90ms)}
 .bz-bento.bz-in .bz-tile:hover{transition-delay:0ms}
 .bz-tile:hover{transform:translateY(-4px);border-color:rgba(200,16,46,.5);box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.bz-tile--xl{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#16090d 0%,#101016 55%)}
+.bz-tile--xl{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#1c0a10 0%,#101016 55%);background-size:160% 160%;animation:bzxl 14s ease-in-out infinite alternate}
+@keyframes bzxl{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 .bz-tile--w2{grid-column:span 2}
 .bz-tile__icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(200,16,46,.16);border:1px solid rgba(200,16,46,.4);margin:0 0 16px;flex:none}
 .bz-tile__icon svg{width:22px;height:22px}
@@ -510,7 +749,7 @@
 .bz-tile__avatars .bz-more{background:rgba(200,16,46,.3);border-color:rgba(200,16,46,.6);font-size:.62rem}
 @media (max-width:1024px){.bz-bento__grid{grid-template-columns:repeat(2,1fr)}.bz-tile--xl,.bz-tile--w2{grid-column:span 2}}
 @media (max-width:640px){.bz-bento{padding:80px 18px}.bz-bento__grid{grid-template-columns:1fr}.bz-tile--xl,.bz-tile--w2{grid-column:span 1}.bz-tile--xl{grid-row:span 1}}
-@media (prefers-reduced-motion:reduce){.bz-tile{opacity:1;translate:0 0;transition:none}}
+@media (prefers-reduced-motion:reduce){.bz-tile{opacity:1;translate:0 0;transition:none}.bz-tile--xl{animation:none}}
 </style>
 
 <section class="bz-bento">
@@ -594,9 +833,56 @@
       }, { threshold: 0.12 });
       io.observe(root);
     } else { root.classList.add('bz-in'); }
+
+    /* 3D hover tilt + cursor glow on tiles */
+    if (!reduce) {
+      root.querySelectorAll('.bz-tile').forEach(function (tile) {
+        tile.addEventListener('pointermove', function (e) {
+          var r = tile.getBoundingClientRect();
+          var x = e.clientX - r.left, y = e.clientY - r.top;
+          tile.style.setProperty('--mx', x + 'px');
+          tile.style.setProperty('--my', y + 'px');
+          var rx = ((y / r.height) - 0.5) * -5;
+          var ry = ((x / r.width) - 0.5) * 5;
+          tile.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+        });
+        tile.addEventListener('pointerleave', function () { tile.style.transform = ''; });
+      });
+    }
   });
 })();
 </script>
+<!-- 11-wave-divider.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 11 — WAVE DIVIDER  (React Bits inspired: GradientWaves)
+  Paste into an Elementor "HTML" widget between two sections.
+  Three layers of red/violet waves slide horizontally at different speeds.
+  ✏️ EDIT: nothing required. Height is set via --bz-h.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-waves{position:relative;overflow:hidden;background:#0a0a0a;--bz-h:120px;height:var(--bz-h);font-size:0}
+.bz-waves *,.bz-waves *::before,.bz-waves *::after{box-sizing:border-box}
+.bz-waves__layer{position:absolute;left:0;bottom:0;width:200%;height:100%;will-change:transform}
+.bz-waves__layer svg{width:100%;height:100%;display:block}
+.bz-waves__l1{animation:bzwave 14s linear infinite;opacity:.55}
+.bz-waves__l2{animation:bzwaveR 19s linear infinite;opacity:.4}
+.bz-waves__l3{animation:bzwave 26s linear infinite;opacity:.85}
+@keyframes bzwave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bzwaveR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.bz-waves__layer{animation:none}}
+</style>
+
+<div class="bz-waves" aria-hidden="true">
+  <div class="bz-waves__layer bz-waves__l1">
+    <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#8b5cf6" d="M0,62 C120,26 240,26 360,62 C480,98 600,98 720,62 C840,26 960,26 1080,62 C1200,98 1320,98 1440,62 C1560,26 1680,26 1800,62 C1920,98 2040,98 2160,62 C2280,26 2400,26 2520,62 C2640,98 2760,98 2880,62 L2880,120 L0,120 Z" opacity="0.22"/></svg>
+  </div>
+  <div class="bz-waves__layer bz-waves__l2">
+    <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#ff3d6e" d="M0,80 C160,44 320,44 480,80 C640,116 800,116 960,80 C1120,44 1280,44 1440,80 C1600,116 1760,116 1920,80 C2080,44 2240,44 2400,80 C2560,116 2720,116 2880,80 L2880,120 L0,120 Z" opacity="0.28"/></svg>
+  </div>
+  <div class="bz-waves__layer bz-waves__l3">
+    <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#c8102e" d="M0,92 C96,60 192,60 288,92 C384,124 480,124 576,92 C672,60 768,60 864,92 C960,124 1056,124 1152,92 C1248,60 1344,60 1440,92 C1536,124 1632,124 1728,92 C1824,60 1920,60 2016,92 C2112,124 2208,124 2304,92 C2400,60 2496,60 2592,92 C2688,124 2784,124 2880,92 L2880,120 L0,120 Z"/></svg>
+  </div>
+</div>
 <!-- 06-testimonials.html -->
 <!-- ══════════════════════════════════════════════════════════════════
   BICE COMPONENT 06 — TESTIMONIALS  (glassmorphism quote cards)
@@ -608,15 +894,19 @@
 .bz-quotes *,.bz-quotes *::before,.bz-quotes *::after{box-sizing:border-box}
 .bz-quotes::before{content:"";position:absolute;left:50%;top:-120px;width:760px;height:340px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(200,16,46,.16),rgba(200,16,46,0) 70%);pointer-events:none}
 .bz-quotes__inner{position:relative;max-width:1240px;margin:0 auto}
-.bz-quotes__head{text-align:center;max-width:42rem;margin:0 auto 56px}
+.bz-quotes__head{text-align:center;max-width:42rem;margin:0 auto 56px;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.bz-quotes.bz-armed .bz-quotes__head{opacity:0;transform:translateY(24px)}
+.bz-quotes.bz-in .bz-quotes__head{opacity:1;transform:none}
 .bz-quotes__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;color:#fff;margin:0 0 14px}
 .bz-quotes__head p{color:#8b8b93;font-size:1.02rem;margin:0}
 .bz-quotes__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.bz-quote{position:relative;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:28px;display:flex;flex-direction:column;gap:18px;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s}
+.bz-quote{position:relative;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:28px;display:flex;flex-direction:column;gap:18px;transition:transform .18s ease-out,border-color .3s,background .3s;transform-style:preserve-3d}
 .bz-quotes.bz-armed .bz-quote{opacity:0;translate:0 26px}
 .bz-quotes.bz-in .bz-quote{opacity:1;translate:0 0;transition:opacity .75s cubic-bezier(.22,1,.36,1),translate .75s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s;transition-delay:calc(var(--d,0)*110ms)}
 .bz-quotes.bz-in .bz-quote:hover{transition-delay:0ms}
-.bz-quote:hover{transform:translateY(-6px);border-color:rgba(200,16,46,.45);background:rgba(255,255,255,.07)}
+.bz-quote:hover{border-color:rgba(200,16,46,.45);background:rgba(255,255,255,.07)}
+.bz-quote::before{content:"";position:absolute;inset:0;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(200,16,46,.16),transparent 45%)}
+.bz-quote:hover::before{opacity:1}
 .bz-quote__mark{position:absolute;top:22px;right:26px;font-family:'Sora',sans-serif;font-size:3.4rem;line-height:1;color:rgba(200,16,46,.35);pointer-events:none}
 .bz-quote__stars{display:flex;gap:4px}
 .bz-quote__stars svg{width:16px;height:16px}
@@ -697,6 +987,107 @@
       }, { threshold: 0.12 });
       io.observe(root);
     } else { root.classList.add('bz-in'); }
+
+    /* 3D tilt + cursor glow on quotes */
+    if (!reduce) {
+      root.querySelectorAll('.bz-quote').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          var x = e.clientX - r.left, y = e.clientY - r.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          var rx = ((y / r.height) - 0.5) * -4;
+          var ry = ((x / r.width) - 0.5) * 4;
+          card.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-6px)';
+        });
+        card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+      });
+    }
+  });
+})();
+</script>
+<!-- 12-starfield-band.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 12 — STARFIELD STATEMENT BAND
+  Paste into an Elementor "HTML" widget between sections.
+  A drifting, twinkling starfield canvas behind a bold centered statement.
+  ✏️ EDIT: the statement text + subtext.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-space{position:relative;background:#0a0a0a;overflow:hidden;padding:110px 24px;font-family:'Inter',sans-serif;color:#fff;text-align:center}
+.bz-space *,.bz-space *::before,.bz-space *::after{box-sizing:border-box}
+.bz-space__canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bz-space::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 340px at 50% 55%,rgba(139,92,246,.14),rgba(200,16,46,.08) 45%,transparent 70%)}
+.bz-space__inner{position:relative;z-index:1;max-width:52rem;margin:0 auto;opacity:0;transform:translateY(26px) rotateX(-18deg);transform-origin:50% 100%;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);perspective:800px}
+.bz-space.bz-in .bz-space__inner{opacity:1;transform:none}
+.bz-space__line{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.18;letter-spacing:-.02em;color:#fff;margin:0 0 18px}
+.bz-space__line em{font-style:normal;background:linear-gradient(92deg,#ff3d6e,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bz-space__sub{font-size:1rem;line-height:1.7;color:#8b8b93;margin:0}
+@media (max-width:640px){.bz-space{padding:84px 18px}}
+@media (prefers-reduced-motion:reduce){.bz-space__inner{opacity:1;transform:none;transition:none}}
+</style>
+
+<section class="bz-space">
+  <canvas class="bz-space__canvas" aria-hidden="true"></canvas>
+  <div class="bz-space__inner">
+    <!-- ✏️ EDIT: statement + subtext -->
+    <h2 class="bz-space__line">Built for people who <em>ship real work</em></h2>
+    <p class="bz-space__sub">Every BICE cohort ends with a graded capstone you can put in front of any hiring manager — not just a certificate PDF.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bz-space').forEach(function (root) {
+    if (root.dataset.bzInit) return;
+    root.dataset.bzInit = '1';
+
+    if (reduce) { root.classList.add('bz-in'); }
+    else {
+      root.classList.add('bz-armed');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { root.classList.add('bz-in'); io.disconnect(); }
+          });
+        }, { threshold: 0.25 });
+        io.observe(root);
+      } else { root.classList.add('bz-in'); }
+    }
+
+    /* starfield */
+    var canvas = root.querySelector('.bz-space__canvas');
+    if (canvas && !reduce) {
+      var ctx = canvas.getContext('2d');
+      var stars = [], W2 = 0, H2 = 0, tint = ['rgba(255,255,255,', 'rgba(255,90,110,', 'rgba(196,165,255,'];
+      function size() {
+        W2 = canvas.width = canvas.offsetWidth;
+        H2 = canvas.height = canvas.offsetHeight;
+        stars = [];
+        var n = Math.min(220, Math.floor(W2 / 6));
+        for (var i = 0; i < n; i++) {
+          stars.push({ x: Math.random() * W2, y: Math.random() * H2, r: Math.random() * 1.6 + 0.4, a: Math.random(), va: (Math.random() * 0.02 + 0.006) * (Math.random() < 0.5 ? -1 : 1), vy: Math.random() * 0.16 + 0.04, vx: (Math.random() - 0.5) * 0.1, c: tint[Math.floor(Math.random() * tint.length)] });
+        }
+      }
+      size();
+      window.addEventListener('resize', size);
+      (function tick() {
+        requestAnimationFrame(tick);
+        ctx.clearRect(0, 0, W2, H2);
+        stars.forEach(function (s) {
+          s.a += s.va;
+          if (s.a > 1 || s.a < 0.15) s.va *= -1;
+          s.y -= s.vy; s.x += s.vx;
+          if (s.y < -4) { s.y = H2 + 4; s.x = Math.random() * W2; }
+          if (s.x < -4) s.x = W2 + 4; else if (s.x > W2 + 4) s.x = -4;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.c + (s.a * 0.85).toFixed(3) + ')';
+          ctx.fill();
+        });
+      })();
+    }
   });
 })();
 </script>
@@ -709,7 +1100,8 @@
 <style>
 .bz-cta{position:relative;background:#0a0a0a;padding:96px 24px;font-family:'Inter',sans-serif;color:#fff}
 .bz-cta *,.bz-cta *::before,.bz-cta *::after{box-sizing:border-box}
-.bz-cta__inner{max-width:1240px;margin:0 auto}
+.bz-cta__inner{max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.bz-cta__stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .bz-cta__banner{position:relative;overflow:hidden;border-radius:28px;padding:78px 40px;text-align:center;background:radial-gradient(1200px 480px at 50% -12%,rgba(200,16,46,.4),rgba(200,16,46,0) 62%),linear-gradient(180deg,#12090c,#0c0c11)}
 .bz-cta.bz-armed .bz-cta__banner{opacity:0;translate:0 26px}
 .bz-cta.bz-in .bz-cta__banner{opacity:1;translate:0 0;transition:opacity .8s cubic-bezier(.22,1,.36,1),translate .8s cubic-bezier(.22,1,.36,1)}
@@ -734,6 +1126,7 @@
 </style>
 
 <section class="bz-cta">
+  <canvas class="bz-cta__stars" aria-hidden="true"></canvas>
   <div class="bz-cta__inner">
     <div class="bz-cta__banner">
       <div class="bz-cta__beam" aria-hidden="true"></div>
@@ -767,6 +1160,38 @@
       }, { threshold: 0.2 });
       io.observe(root);
     } else { root.classList.add('bz-in'); }
+
+    /* Starfield background */
+    var canvas = root.querySelector('.bz-cta__stars');
+    if (canvas && !reduce) {
+      var ctx = canvas.getContext('2d');
+      var stars = [], W2 = 0, H2 = 0, tint = ['rgba(255,255,255,', 'rgba(255,90,110,', 'rgba(196,165,255,'];
+      function size() {
+        W2 = canvas.width = canvas.offsetWidth;
+        H2 = canvas.height = canvas.offsetHeight;
+        stars = [];
+        var n = Math.min(190, Math.floor(W2 / 7));
+        for (var i = 0; i < n; i++) {
+          stars.push({ x: Math.random() * W2, y: Math.random() * H2, r: Math.random() * 1.5 + 0.4, a: Math.random(), va: (Math.random() * 0.018 + 0.006) * (Math.random() < 0.5 ? -1 : 1), vy: Math.random() * 0.14 + 0.03, c: tint[Math.floor(Math.random() * tint.length)] });
+        }
+      }
+      size();
+      window.addEventListener('resize', size);
+      (function tick() {
+        requestAnimationFrame(tick);
+        ctx.clearRect(0, 0, W2, H2);
+        stars.forEach(function (s) {
+          s.a += s.va;
+          if (s.a > 1 || s.a < 0.15) s.va *= -1;
+          s.y -= s.vy;
+          if (s.y < -4) { s.y = H2 + 4; s.x = Math.random() * W2; }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.c + (s.a * 0.85).toFixed(3) + ')';
+          ctx.fill();
+        });
+      })();
+    }
   });
 })();
 </script>
@@ -887,6 +1312,40 @@
         }
       });
     });
+  });
+})();
+</script>
+<!-- 09-cursor-glow.html -->
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 09 — CURSOR GLOW  (React Bits inspired: Blob Cursor / Splash Cursor)
+  Paste into an Elementor "HTML" widget ONCE per page (anywhere).
+  A soft red-violet light blob follows the cursor across the whole page.
+  Auto-disabled on touch devices and for reduced-motion users.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:9990;background:radial-gradient(circle,rgba(200,16,46,.22),rgba(139,92,246,.12) 42%,transparent 66%);mix-blend-mode:screen;opacity:0;transition:opacity .8s;will-change:transform}
+.bz-glow.bz-on{opacity:1}
+@media (hover:none),(pointer:coarse){.bz-glow{display:none}}
+@media (prefers-reduced-motion:reduce){.bz-glow{display:none}}
+</style>
+<div class="bz-glow" aria-hidden="true"></div>
+<script>
+(function () {
+  if (window.matchMedia && (window.matchMedia('(hover: none)').matches || window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  document.querySelectorAll('.bz-glow').forEach(function (blob) {
+    if (blob.dataset.bzInit) return;
+    blob.dataset.bzInit = '1';
+    var tx = window.innerWidth / 2, ty = window.innerHeight * 0.4, cx = tx, cy = ty, seen = false;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!seen) { seen = true; cx = tx; cy = ty; blob.classList.add('bz-on'); }
+    }, { passive: true });
+    (function loop() {
+      requestAnimationFrame(loop);
+      cx += (tx - cx) * 0.11;
+      cy += (ty - cy) * 0.11;
+      blob.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+    })();
   });
 })();
 </script>

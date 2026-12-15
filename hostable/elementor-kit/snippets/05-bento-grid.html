@@ -8,16 +8,21 @@
 .bz-bento *,.bz-bento *::before,.bz-bento *::after{box-sizing:border-box}
 .bz-bento::before{content:"";position:absolute;left:-200px;bottom:-220px;width:620px;height:620px;border-radius:50%;filter:blur(120px);background:radial-gradient(circle,rgba(200,16,46,.13),rgba(200,16,46,0) 70%);pointer-events:none}
 .bz-bento__inner{position:relative;max-width:1240px;margin:0 auto}
-.bz-bento__head{text-align:center;max-width:46rem;margin:0 auto 56px}
+.bz-bento__head{text-align:center;max-width:46rem;margin:0 auto 56px;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.bz-bento.bz-armed .bz-bento__head{opacity:0;transform:translateY(24px)}
+.bz-bento.bz-in .bz-bento__head{opacity:1;transform:none}
 .bz-bento__head h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.85rem);letter-spacing:-.02em;line-height:1.14;color:#fff;margin:0 0 14px}
 .bz-bento__head p{color:#8b8b93;font-size:1.02rem;line-height:1.7;margin:0}
 .bz-bento__grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(148px,auto);gap:18px}
-.bz-tile{position:relative;border-radius:18px;background:#101016;border:1px solid rgba(255,255,255,.08);padding:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
+.bz-tile{position:relative;border-radius:18px;background:#101016;border:1px solid rgba(255,255,255,.08);padding:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;transition:transform .18s ease-out,border-color .3s,box-shadow .3s;transform-style:preserve-3d}
 .bz-bento.bz-armed .bz-tile{opacity:0;translate:0 26px}
+.bz-tile::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(200,16,46,.15),transparent 45%)}
+.bz-tile:hover::before{opacity:1}
 .bz-bento.bz-in .bz-tile{opacity:1;translate:0 0;transition:opacity .75s cubic-bezier(.22,1,.36,1),translate .75s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s;transition-delay:calc(var(--d,0)*90ms)}
 .bz-bento.bz-in .bz-tile:hover{transition-delay:0ms}
 .bz-tile:hover{transform:translateY(-4px);border-color:rgba(200,16,46,.5);box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.bz-tile--xl{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#16090d 0%,#101016 55%)}
+.bz-tile--xl{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#1c0a10 0%,#101016 55%);background-size:160% 160%;animation:bzxl 14s ease-in-out infinite alternate}
+@keyframes bzxl{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 .bz-tile--w2{grid-column:span 2}
 .bz-tile__icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(200,16,46,.16);border:1px solid rgba(200,16,46,.4);margin:0 0 16px;flex:none}
 .bz-tile__icon svg{width:22px;height:22px}
@@ -36,7 +41,7 @@
 .bz-tile__avatars .bz-more{background:rgba(200,16,46,.3);border-color:rgba(200,16,46,.6);font-size:.62rem}
 @media (max-width:1024px){.bz-bento__grid{grid-template-columns:repeat(2,1fr)}.bz-tile--xl,.bz-tile--w2{grid-column:span 2}}
 @media (max-width:640px){.bz-bento{padding:80px 18px}.bz-bento__grid{grid-template-columns:1fr}.bz-tile--xl,.bz-tile--w2{grid-column:span 1}.bz-tile--xl{grid-row:span 1}}
-@media (prefers-reduced-motion:reduce){.bz-tile{opacity:1;translate:0 0;transition:none}}
+@media (prefers-reduced-motion:reduce){.bz-tile{opacity:1;translate:0 0;transition:none}.bz-tile--xl{animation:none}}
 </style>
 
 <section class="bz-bento">
@@ -120,6 +125,22 @@
       }, { threshold: 0.12 });
       io.observe(root);
     } else { root.classList.add('bz-in'); }
+
+    /* 3D hover tilt + cursor glow on tiles */
+    if (!reduce) {
+      root.querySelectorAll('.bz-tile').forEach(function (tile) {
+        tile.addEventListener('pointermove', function (e) {
+          var r = tile.getBoundingClientRect();
+          var x = e.clientX - r.left, y = e.clientY - r.top;
+          tile.style.setProperty('--mx', x + 'px');
+          tile.style.setProperty('--my', y + 'px');
+          var rx = ((y / r.height) - 0.5) * -5;
+          var ry = ((x / r.width) - 0.5) * 5;
+          tile.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+        });
+        tile.addEventListener('pointerleave', function () { tile.style.transform = ''; });
+      });
+    }
   });
 })();
 </script>

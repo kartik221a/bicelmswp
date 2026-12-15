@@ -1,0 +1,33 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 09 — CURSOR GLOW  (React Bits inspired: Blob Cursor / Splash Cursor)
+  Paste into an Elementor "HTML" widget ONCE per page (anywhere).
+  A soft red-violet light blob follows the cursor across the whole page.
+  Auto-disabled on touch devices and for reduced-motion users.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:9990;background:radial-gradient(circle,rgba(200,16,46,.22),rgba(139,92,246,.12) 42%,transparent 66%);mix-blend-mode:screen;opacity:0;transition:opacity .8s;will-change:transform}
+.bz-glow.bz-on{opacity:1}
+@media (hover:none),(pointer:coarse){.bz-glow{display:none}}
+@media (prefers-reduced-motion:reduce){.bz-glow{display:none}}
+</style>
+<div class="bz-glow" aria-hidden="true"></div>
+<script>
+(function () {
+  if (window.matchMedia && (window.matchMedia('(hover: none)').matches || window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  document.querySelectorAll('.bz-glow').forEach(function (blob) {
+    if (blob.dataset.bzInit) return;
+    blob.dataset.bzInit = '1';
+    var tx = window.innerWidth / 2, ty = window.innerHeight * 0.4, cx = tx, cy = ty, seen = false;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!seen) { seen = true; cx = tx; cy = ty; blob.classList.add('bz-on'); }
+    }, { passive: true });
+    (function loop() {
+      requestAnimationFrame(loop);
+      cx += (tx - cx) * 0.11;
+      cy += (ty - cy) * 0.11;
+      blob.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+    })();
+  });
+})();
+</script>

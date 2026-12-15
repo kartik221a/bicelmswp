@@ -1,0 +1,47 @@
+<!-- ══════════════════════════════════════════════════════════════════
+  BICE COMPONENT 13 — BRAND PRELOADER
+  Paste into an Elementor "HTML" widget ONCE per page — ideally the FIRST widget.
+  Red ring + wordmark splash that fades out on page load (max 2.4s).
+  Skipped entirely for reduced-motion users.
+═══════════════════════════════════════════════════════════════════ -->
+<style>
+.bz-load{position:fixed;inset:0;z-index:99999;background:radial-gradient(700px 420px at 50% 42%,rgba(200,16,46,.14),rgba(10,10,10,0) 70%),#0a0a0a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;transition:opacity .55s ease,visibility .55s ease}
+.bz-load.bz-done{opacity:0;visibility:hidden;pointer-events:none}
+.bz-load__ring{width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:#c8102e;border-right-color:#ff8a3d;animation:bzload 0.9s linear infinite}
+@keyframes bzload{to{transform:rotate(360deg)}}
+.bz-load__word{font-family:'Sora',sans-serif;font-weight:800;font-size:1.45rem;color:#fff;letter-spacing:.34em;text-indent:.34em}
+.bz-load__word span{display:inline-block;opacity:0;transform:translateY(12px);animation:bzpop .45s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes bzpop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bz-load{display:none}}
+</style>
+
+<div class="bz-load" aria-hidden="true">
+  <div class="bz-load__ring"></div>
+  <div class="bz-load__word"><span style="--i:0">B</span><span style="--i:1">I</span><span style="--i:2">C</span><span style="--i:3">E</span></div>
+</div>
+
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.bz-load').forEach(function (el) { el.remove(); });
+    return;
+  }
+  document.querySelectorAll('.bz-load').forEach(function (el) {
+    if (el.dataset.bzInit) return;
+    el.dataset.bzInit = '1';
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      el.classList.add('bz-done');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700);
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(finish, 350);
+    } else {
+      window.addEventListener('load', function () { setTimeout(finish, 250); });
+    }
+    setTimeout(finish, 2400); /* hard safety cap */
+  });
+})();
+</script>

@@ -1,111 +1,89 @@
-# BICE Elementor Kit — React Bits Edition
+# BICE Elementor Kit v2 — React Bits 3D Edition
 
 A drop-in visual upgrade for the BICE Learning homepage. All the animated,
-React-Bits-style components (aurora backgrounds, blur-in headlines, spotlight
-cards, count-up stats, border beams…) rebuilt as **plain HTML/CSS/JS** so they
-run inside the **Elementor HTML widget** — no React, no Next.js, no page
-builder lock-in. Brand palette preserved: red `#C8102E` / black `#0A0A0A` /
-white, Sora + Inter (loaded by the `bice-lms` theme).
+React-Bits-style components — plus a **real Three.js 3D layer** — rebuilt as
+**plain HTML/CSS/JS** so they run inside the **Elementor HTML widget**.
+No React, no Next.js, no Elementor Pro. Brand palette preserved: red
+`#C8102E` / black `#0A0A0A` / white, extended with pink `#FF3D6E` and violet
+`#8B5CF6` gradients. Sora + Inter (loaded by the `bice-lms` theme).
 
 ---
 
-## What's inside
+## What's inside (13 components)
 
 | File | Component | React Bits inspiration |
 | --- | --- | --- |
-| `snippets/01-hero-aurora.html` | Full-screen hero: aurora orbs, grid, blur-in headline, gradient keyword, magnetic buttons, rotating ring portrait, floating glass badges | Aurora, BlurText, GradientText |
-| `snippets/02-countup-stats.html` | Stats strip that counts up when scrolled into view | CountUp |
-| `snippets/03-marquee-loop.html` | Infinite red ticker of skills, pauses on hover | LogoLoop / Marquee |
-| `snippets/04-spotlight-courses.html` | Course cards with cursor-following glow + 3D tilt | SpotlightCard, TiltedCard |
-| `snippets/05-bento-grid.html` | "Why BICE" mixed-size bento grid with staggered reveal | BentoGrid |
-| `snippets/06-testimonials.html` | Glassmorphism testimonial cards | Glass cards |
-| `snippets/07-cta-shine.html` | CTA banner with rotating border beam + shine sweep | Border Beam, Shine Effect |
+| `snippets/13-preloader.html` | Brand splash screen (red ring + wordmark), fades on load | Preloader |
+| `snippets/10-scroll-progress.html` | 3px gradient reading-progress bar | Scroll progress |
+| `snippets/01-hero-aurora.html` | **3D hero**: Three.js particle-wave floor + floating wireframe solids + mouse parallax, aurora orbs + grid, blur-in 3D headline, scramble-in badge, gradient keyword, magnetic glare buttons, rotating ring portrait, spinning circular text badge | Aurora, BlurText, GradientText, DecryptedText |
+| `snippets/02-countup-stats.html` | Stats strip that counts up on scroll | CountUp |
+| `snippets/03-marquee-loop.html` | Infinite red skill ticker, pauses on hover | LogoLoop / Marquee |
+| `snippets/04-spotlight-courses.html` | Course cards: cursor-following glow, 3D tilt, glare sweep on images | SpotlightCard, TiltedCard |
+| `snippets/05-bento-grid.html` | "Why BICE" bento grid: 3D tile tilt, cursor glow, animated XL tile | BentoGrid |
+| `snippets/11-wave-divider.html` | Three layers of sliding red/violet waves | GradientWaves |
+| `snippets/06-testimonials.html` | Glassmorphism quotes with 3D tilt + glow | Glass cards |
+| `snippets/12-starfield-band.html` | Drifting twinkling starfield behind a bold statement | Stars / Particles |
+| `snippets/07-cta-shine.html` | CTA banner: starfield background, rotating border beam, shine sweep | Border Beam |
 | `snippets/08-faq-accordion.html` | Smooth single-open FAQ accordion | Accordion |
-| `bice-home-v2.json` | **Importable Elementor template** with all 8 sections in order | — |
-| `preview.html` | Open in any browser to see the full page without WordPress | — |
-| `assets/` | Copies of the theme images used by the components | — |
+| `snippets/09-cursor-glow.html` | Soft red-violet light blob that follows the cursor site-wide | Blob Cursor |
+| `bice-home-v3.json` | **Importable Elementor template** with all 13 sections wired in order | — |
+| `preview.html` | Open in any browser — includes a vendored Three.js so the 3D hero works offline | — |
+| `assets/` | Theme images + `vendor/three.min.js` | — |
+
+Homepage order: **13 preloader → 10 progress → 01 hero → 02 stats → 03 marquee → 04 courses → 05 bento → 11 waves → 06 testimonials → 12 starfield → 07 CTA → 08 FAQ → 09 cursor glow** (the fixed overlays 13/10/09 can sit anywhere, but keep them once per page).
 
 ---
 
-## Install (one-time, ~5 minutes)
+## Install / upgrade (one-time, ~5 minutes)
 
-1. **Install Elementor (free)**
-   WP Admin → Plugins → Add New → search **"Elementor Website Builder"** → Install → Activate.
-   (Elementor Pro is **not** required — everything here uses the free HTML widget.)
+1. **Install Elementor (free)** — Plugins → Add New → search **"Elementor Website Builder"** → Install → Activate. (Pro not required.)
+2. **If you imported the older `bice-home-v2` template**: delete it first (Templates → Saved Templates → trash) to avoid confusion.
+3. **Import** — Templates → Saved Templates → Import Templates → upload `bice-home-v3.json`. It shows up as **"BICE Home — React Bits 3D Edition"**.
+4. **Create the page** — Pages → Add New "Home" → Edit with Elementor → folder icon → My Templates → insert it (apply page settings: **Yes**).
+5. **Set as homepage** — Settings → Reading → *A static page* → Homepage: `Home` → Save.
 
-2. **Import the template**
-   WP Admin → Templates → Saved Templates → **Import Templates** → upload `bice-home-v2.json`.
-   It appears in your template library as **"BICE Home — React Bits Edition"**.
-
-3. **Create the page**
-   Pages → Add New → title it `Home` → click **Edit with Elementor**.
-   In the Elementor editor, click the grey **folder icon** (Add Template) →
-   **My Templates** → insert **"BICE Home — React Bits Edition"** → when asked
-   to apply page settings, choose **Yes** (it sets the page background + hides
-   the page title).
-
-4. **Make it the homepage**
-   WP Admin → Settings → Reading → *Your homepage displays* → **A static page**
-   → Homepage: `Home` → Save.
-
-5. **Reload the site** — the new homepage should be live at `https://bice.annaadhya.com`.
-
-> Keep the `bice-lms` theme active: it loads the Sora/Inter fonts, the header,
-> footer, and all Tutor LMS course pages. The Elementor page only replaces the
-> front page content.
+> Keep the `bice-lms` theme active: it loads the Sora/Inter fonts, header,
+> footer, and all Tutor LMS pages. The Elementor page only replaces the front
+> page content.
 
 ---
 
 ## Editing content
 
-Every section is an Elementor **HTML widget** — click the section, open the
-widget, and edit the code. All editable spots are marked with
-`✏️ EDIT` comments inside the HTML:
+Every section is an Elementor **HTML widget** — click it, open the widget, edit
+the code. All editable spots are marked `✏️ EDIT`:
 
-- **Headline / subtext** — `01-hero-aurora.html` (the `<span class="bz-grad">career</span>` word gets the animated gradient).
-- **Stats** — change `data-target`, `data-suffix`, `data-decimals` and the label text in `02-countup-stats.html`.
-- **Marquee keywords** — keep BOTH `.bz-mq__group` blocks identical.
-- **Courses** — titles, meta, prices, links and images in `04-spotlight-courses.html`.
-  Point the **Enroll** buttons at the real course URLs (e.g. `/courses/advanced-microsoft-excel-zero-to-analyst`).
-- **Testimonials / FAQ / CTA** — plain text edits in files 06–08.
-- **Images** — currently using the theme artwork at
-  `/wp-content/themes/bice-lms/assets/img/…`. Replace with uploads from the
-  Media Library when you have real photography (upload in Elementor's Media
-  panel, copy the URL, paste into the `src`).
-
----
-
-## Reusing components on other pages
-
-Each file in `snippets/` is fully self-contained (its own `<style>`, markup and
-`<script>`). To use one anywhere:
-
-1. Edit any page with Elementor.
-2. Drag in an **HTML** widget.
-3. Paste the entire contents of the snippet file.
-
-Order of sections on the homepage (top → bottom):
-**01 hero → 02 stats → 03 marquee → 04 courses → 05 bento → 06 testimonials → 07 CTA → 08 FAQ**.
+- **Headline / subtext** — `01` (the `<span class="bz-grad">career</span>` word gets the animated gradient).
+- **Stats** — `data-target`, `data-suffix`, `data-decimals` + labels in `02`.
+- **Marquee keywords** — keep BOTH `.bz-mq__group` blocks identical in `03`.
+- **Courses** — titles, meta, prices, links, images in `04`. Point the Enroll buttons at real course URLs.
+- **Statement band** — headline + sub in `12`.
+- **Testimonials / FAQ / CTA / preloader** — plain text edits in `06`–`08`, `13`.
+- **Images** — currently the theme artwork; swap `src` for Media Library URLs when you have real photos.
 
 ---
 
 ## Notes & troubleshooting
 
-- **Animations don't run in the Elementor editor?** They run on the live page.
-  In the editor, some scripts only fire after a reload of the editor iframe —
+- **3D hero**: loads Three.js `0.152.2` from jsDelivr. If the CDN is blocked or
+  the browser can't do WebGL, the hero silently falls back to the animated CSS
+  aurora — nothing breaks. To self-host instead: upload
+  `assets/vendor/three.min.js` via the Media Library (or your theme folder) and
+  replace the CDN URL inside snippet 01's first `<script>` block.
+- **Once-per-page components**: 09 (cursor glow), 10 (scroll progress) and 13
+  (preloader) are fixed overlays — use exactly one copy each per page.
+- **Animations in the Elementor editor**: some scripts fire on the live page;
   reload the editor or check the published page.
-- **Reduced motion**: every component respects `prefers-reduced-motion` and
-  falls back to static, fully readable layouts.
-- **Fonts**: Sora + Inter are enqueued by the `bice-lms` theme. If you switch
-  themes someday, add the Google Fonts `<link>` shown at the top of
-  `preview.html` to your child theme or an HTML widget.
-- **Colors**: the palette variables (`--bz-red`, `--bz-red2`, `--bz-amber`) sit
-  at the top of each component's `<style>` block — tweak in one place per
-  component.
-- **Performance**: all animations are CSS-driven (no canvas, no external JS
-  libraries), so the page stays light.
-- **Prices** (`₹1,999`, `₹999`, `FREE`) are placeholders — edit them to match
-  the real WooCommerce/Tutor LMS prices.
+- **Reduced motion**: every component respects `prefers-reduced-motion` with
+  static, fully readable fallbacks (the preloader and cursor glow disable
+  themselves completely).
+- **Performance**: everything is CSS/canvas-driven; the Three.js scene is a
+  single particle mesh + three low-poly wireframes — light on GPUs. On touch
+  devices the cursor glow is off; the hero keeps full effect.
+- **Fonts/colors**: Sora + Inter come from the theme; palette vars (`--bz-red`,
+  `--bz-pink`, `--bz-violet`, `--bz-amber`) sit at the top of each component.
+- **Prices** (`₹1,999`, `₹999`, `FREE`) are placeholders — match them to your
+  real WooCommerce/Tutor LMS prices.
 
 ---
 
@@ -113,6 +91,6 @@ Order of sections on the homepage (top → bottom):
 
 Component effects inspired by [reactbits.dev](https://reactbits.dev)
 (Aurora, BlurText, GradientText, CountUp, LogoLoop, SpotlightCard, TiltedCard,
-BentoGrid, Border Beam), re-implemented dependency-free for WordPress +
-Elementor. Brand: BICE Learning (Annaadhya) — red/white/black Stitch design
-system.
+BentoGrid, Border Beam, DecryptedText, Blob Cursor, GradientWaves), rebuilt
+dependency-light (Three.js only) for WordPress + Elementor. 3D layer uses
+[three.js](https://threejs.org) r152 (MIT). Brand: BICE Learning (Annaadhya).
