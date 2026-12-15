@@ -1,4 +1,4 @@
-# BICE Elementor Kit v2 — React Bits 3D Edition
+# BICE Elementor Kit v3 — React Bits 3D Edition
 
 A drop-in visual upgrade for the BICE Learning homepage. All the animated,
 React-Bits-style components — plus a **real Three.js 3D layer** — rebuilt as
@@ -38,7 +38,7 @@ Homepage order: **13 preloader → 10 progress → 01 hero → 02 stats → 03 m
 
 1. **Install Elementor (free)** — Plugins → Add New → search **"Elementor Website Builder"** → Install → Activate. (Pro not required.)
 2. **If you imported the older `bice-home-v2` template**: delete it first (Templates → Saved Templates → trash) to avoid confusion.
-3. **Import** — Templates → Saved Templates → Import Templates → upload `bice-home-v3.json`. It shows up as **"BICE Home — React Bits 3D Edition"**.
+3. **Import** — Templates → Saved Templates → Import Templates → upload `bice-home-v3.json` (it ships inside `website.zip` → extracted to `public_html/elementor-kit/`; download it from the GitHub repo or from `https://your-domain/elementor-kit/bice-home-v3.json`). It shows up as **"BICE Home — React Bits 3D Edition"**.
 4. **Create the page** — Pages → Add New "Home" → Edit with Elementor → folder icon → My Templates → insert it (apply page settings: **Yes**).
 5. **Set as homepage** — Settings → Reading → *A static page* → Homepage: `Home` → Save.
 

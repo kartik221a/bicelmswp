@@ -8,16 +8,16 @@ The package has exactly three deliverables:
 
 | File | What it is |
 | --- | --- |
-| `database.sql` | Full database dump: content, courses, lessons, pages, menus, users, plugin settings. Table prefix: `bwp_`. All URLs are set to the placeholder `https://YOUR-DOMAIN.com` — one search-replace at the end points them to your real domain. |
-| `website.zip` | The complete WordPress install (core + custom theme + all plugins + media + secure video store). Extract directly inside `public_html`. |
+| `database.sql` | Full database dump: content, courses, lessons, pages, menus, users, plugin settings. Table prefix: `bwp_`. All 108 URLs are already pointed at `https://bice.annaadhya.com` — no search-replace needed unless you deploy under a different domain. |
+| `website.zip` | The complete WordPress install (core + custom theme + all plugins + media + secure video store) **plus `elementor-kit/` (the 3D animated homepage template) and `tools/` (CLI search-replace script)**. Extract directly inside `public_html`. |
 | `DEPLOYMENT.md` | This guide. |
 
 Pre-configured accounts inside the database:
 
 | Role | Login | Password |
 | --- | --- | --- |
-| Administrator | `bice_admin` | *(the password is set during Step 5)* |
-| Demo student | `demo_student` | *(reset in Step 5 too)* |
+| Administrator | `Gourav` (gourav@annaadhya.com) | the admin password you set for Gourav (reset in Step 5 if forgotten) |
+| Demo student | `demo_student` | *(reset in Step 5 too — or delete it)* |
 
 ---
 
@@ -26,7 +26,7 @@ Pre-configured accounts inside the database:
 1. A Hostinger hosting plan (Business/Premium or better) with an empty `public_html`.
 2. A domain (e.g. `bicelearning.in`) added to the hosting plan, **SSL enabled**.
 3. Your Cashfree merchant **App ID** and **Secret Key** (test first: dashboard.cashfree.com → Development/Merchant dashboard).
-4. A Firebase project (free Spark plan is enough) — see Step 9.
+4. A Firebase project (free Spark plan is enough) — see Step 10.
 
 Total time: roughly 30–45 minutes.
 
@@ -36,10 +36,10 @@ Total time: roughly 30–45 minutes.
 
 1. Hostinger hPanel → **Websites → Manage → Databases → Management** (or the standalone *MySQL Databases* panel).
 2. Create a database:
-   - **Database name:** `bice_lms` (Hostinger prepends your account prefix, e.g. `u123456789_bice_lms` — note the FULL name).
-   - **Username:** `bice` (full name again with prefix, e.g. `u123456789_bice`).
+   - **Database name:** `bice` (Hostinger prepends your account prefix — on this account it becomes `u921418187_bice`, which is already pre-filled in wp-config.php).
+   - **Username:** `bice` (full name with prefix: `u921418187_bice` — also pre-filled).
    - **Password:** generate a strong one and save it.
-3. The database host is always `localhost` on Hostinger.
+3. On this account the host is `srv687.hstgr.io:3306` — wp-config.php already ships with it.
 
 ---
 
@@ -60,52 +60,48 @@ Total time: roughly 30–45 minutes.
 2. Delete any default files (`default.php`, `wp-config-sample.php` from other installs, etc.).
 3. **Upload** `website.zip` (57 MB).
 4. Right-click the zip → **Extract** → path: `public_html` (extract HERE — the zip already contains the correct structure: `index.php`, `wp-admin/`, `wp-content/`… at the top level).
-5. Delete `website.zip` after extraction.
+5. Confirm the two bundled helper folders landed in `public_html`: `elementor-kit/` (Step 7) and `tools/` (Step 5). Both carry `index.php` guards against directory listing; `tools/search-replace.php` is CLI-only and refuses to run over HTTP.
+6. Delete `website.zip` after extraction.
 
 ---
 
 ## 4. Configure wp-config.php
 
 1. In File Manager, right-click `wp-config.php` → **Edit**.
-2. Fill in, marked with `EDIT ME`:
-   - `DB_NAME`, `DB_USER`, `DB_PASSWORD` — from Step 1. `DB_HOST` stays `localhost`.
-   - **Keys and salts:** open <https://api.wordpress.org/secret-key/1.1/salt/>, copy the generated block, and replace the whole `AUTH_KEY … NONCE_SALT` section.
-   - `WP_HOME` / `WP_SITEURL` — your live domain, e.g. `https://bicelearning.com` (twice).
-   - `BICE_FIREBASE_PROJECT_ID` and `BICE_FIREBASE_API_KEY` — from Step 9 (can be left empty until Firebase is ready; email/password login then falls back to the standard WordPress form).
+2. Almost everything is pre-filled — only fill what is marked `EDIT ME`:
+   - `DB_PASSWORD` — the database password from Step 1 (name `u921418187_bice`, user and host `srv687.hstgr.io:3306` are already set).
+   - `BICE_FIREBASE_PROJECT_ID` and `BICE_FIREBASE_API_KEY` — from Step 10 (can stay empty until Firebase is ready; email/password login then falls back to the standard WordPress form).
+   - The salts block and `WP_HOME` / `WP_SITEURL` (`https://bice.annaadhya.com`) are already baked in — touch them only if the domain changes.
 3. Save. Do **not** change `$table_prefix = 'bwp_';`.
 
 ---
 
-## 5. Fix account passwords + domain references (search & replace)
+## 5. Passwords & (only if needed) domain search-replace
 
-The database was exported with the placeholder domain `https://YOUR-DOMAIN.com`
-(110 references in posts, menus, media and settings).
+**Domain:** the dump already points everything at `https://bice.annaadhya.com`
+(108 references), so no search-replace is needed. Only if you deploy under a
+different domain: update `WP_HOME` / `WP_SITEURL` in wp-config.php first, then
+replace the old domain serialization-safe — easiest over SSH (Hostinger
+Business+), from `public_html`:
 
-**Option A — the included script (recommended, no plugins needed):**
-
-1. Upload `scripts/search-replace.php` (from the repository, `hostable/tools/`)
-   to `public_html`.
-2. Visit `https://YOUR-DOMAIN.com/search-replace.php?from=YOUR-DOMAIN.com&to=yourdomain.com`… no — this script is **CLI-only** for security. Use Option B if you cannot run SSH.
-
-**Option B — Better Search Replace plugin (no SSH needed):**
-
-1. WP Admin → Plugins → Add New → install **Better Search Replace**.
-2. Tools → Better Search Replace:
-   - Search for: `YOUR-DOMAIN.com`
-   - Replace with: `yourdomain.com` (no `https://`, no trailing slash)
-   - Select **all tables** → check **"Run as dry run?"** first → then run for real.
-3. Deactivate + delete the plugin afterwards.
-
-**With SSH (Hostinger Business+):** from `public_html`:
 ```bash
-wp search-replace 'https://YOUR-DOMAIN.com' 'https://yourdomain.com' --all-tables
+wp search-replace 'https://bice.annaadhya.com' 'https://your-new-domain.com' --all-tables
 ```
+
+A CLI-only helper ships in the zip at `tools/search-replace.php`
+(`wp eval-file tools/search-replace.php` — it reads the domain from `WP_HOME`
+and refuses to run over HTTP). No SSH? Use the **Better Search Replace**
+plugin instead: search `bice.annaadhya.com`, replace with the new domain,
+select all tables, dry-run first, then delete the plugin afterwards.
 
 **Passwords (do this right after first login):**
 
-1. Go to `https://yourdomain.com/wp-admin` → log in? You cannot yet — first run:
-   `https://yourdomain.com/wp-login.php` → **Lost your password?** → enter `admin@bice-learning.local`… email delivery needs SMTP. Fastest path: **hPanel → Databases → phpMyAdmin → `bwp_users`** → edit `bice_admin` → set `user_pass` to a new value with function `MD5` (temporary) → log in → **Users → Profile** → set a real password (WordPress re-hashes it).
-2. Repeat for `demo_student` (`student@bice-learning.local`) — or simply delete the demo student once you create real students.
+1. Log in at `https://bice.annaadhya.com/wp-login.php` as **Gourav** with the
+   admin password you chose. Forgotten it? **hPanel → Databases → phpMyAdmin
+   → `bwp_users`** → edit the `Gourav` row → set `user_pass` to a new value
+   with function **MD5** (temporary) → log in → **Users → Profile** → set a
+   real password (WordPress re-hashes it).
+2. Reset or delete `demo_student` the same way once real students exist.
 
 > Emails (password resets, order receipts) need SMTP: install **WP Mail SMTP** free
 > plugin and connect any provider (Hostinger's own SMTP works).
@@ -120,7 +116,26 @@ wp search-replace 'https://YOUR-DOMAIN.com' 'https://yourdomain.com' --all-table
 
 ---
 
-## 7. Connect Cashfree payments
+## 7. Turn on the 3D homepage (elementor-kit)
+
+The zip ships the animated React-Bits-style homepage in
+`public_html/elementor-kit/` (Three.js 3D hero, aurora, tilt cards, marquee,
+bento grid, starfields). The base site works without this step — it upgrades
+the front page only.
+
+1. **Install Elementor (free)** — Plugins → Add New → "Elementor Website Builder" → Install → Activate.
+2. **Get the template file** — download `elementor-kit/bice-home-v3.json` from the GitHub repo, or straight from `https://bice.annaadhya.com/elementor-kit/bice-home-v3.json`.
+3. **Import** — Templates → Saved Templates → Import Templates → upload the JSON → shows up as **"BICE Home — React Bits 3D Edition"**.
+4. **Create the page** — Pages → Add New "Home" → Edit with Elementor → folder icon → My Templates → insert it (apply page settings: **Yes**).
+5. **Set as homepage** — Settings → Reading → *A static page* → Homepage: `Home` → Save.
+
+Live design preview (no import needed):
+`https://bice.annaadhya.com/elementor-kit/preview.html`. Full component and
+content-editing guide: `elementor-kit/README.md`.
+
+---
+
+## 8. Connect Cashfree payments
 
 1. WP Admin → **WooCommerce → Settings → Payments** (or Payments in the sidebar):
    - **Cashfree Payments** → toggle **Enable**.
@@ -141,7 +156,7 @@ wp search-replace 'https://YOUR-DOMAIN.com' 'https://yourdomain.com' --all-table
 
 ---
 
-## 8. Protected video library (admin how-to)
+## 9. Protected video library (admin how-to)
 
 Videos and study materials live in `wp-content/bice-secure-media/` (deny-all —
 direct URLs return 403). Delivery happens only through signed, 10-minute,
@@ -179,7 +194,7 @@ a paid CDN/Vimeo/Bunny-level service).
 
 ---
 
-## 9. Connect Firebase authentication
+## 10. Connect Firebase authentication
 
 1. console.firebase.google.com → **Add project** (e.g. `bice-lms`) → skip Analytics if you like.
 2. **Build → Authentication → Get started**:
@@ -199,9 +214,10 @@ a paid CDN/Vimeo/Bunny-level service).
 
 ---
 
-## 10. Post-deployment checklist
+## 11. Post-deployment checklist
 
 - [ ] Homepage, catalog, course page render in the red/white/black theme
+- [ ] 3D homepage imported from `elementor-kit/bice-home-v3.json` and set as the static front page (Step 7)
 - [ ] `/sign-in/` shows the BICE auth screen; register a test user (Firebase)
 - [ ] Buy the paid course with Cashfree **Sandbox** → order completed → enrolment logged
 - [ ] Student dashboard shows the course; video plays with the watermark; `Lesson downloads` shows the PDF
@@ -242,6 +258,8 @@ a paid CDN/Vimeo/Bunny-level service).
 - `wp-content/plugins/cashfree` — Cashfree Payments 4.8.1 (GPLv3, bundled)
 - `wp-content/bice-secure-media/` — protected video + resource store (deny-all)
 - `wp-content/uploads/` — demo media
+- `elementor-kit/` — the 3D animated homepage: `bice-home-v3.json` Elementor template, 13 component snippets, live preview, assets (Step 7)
+- `tools/` — CLI-only `search-replace.php` for future domain changes (Step 5)
 
 License note: all bundled third-party plugins are GPL-licensed and legal to
 redistribute. Keep their update channels active (WP Admin → Updates).
