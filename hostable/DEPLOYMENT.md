@@ -261,7 +261,7 @@ a paid CDN/Vimeo/Bunny-level service).
 ## What is inside website.zip
 
 - WordPress 6.x core (vanilla, no jailbreak edits)
-- `wp-content/themes/bice-lms` v1.2.0 — the custom BICE theme (red/white/black Stitch design system: Sora + Inter, #C8102E / #0A0A0A / #FFFFFF) **with the full 3D design system built in: 3D homepage (`front-page.php` + `template-parts/home/`) AND the same design on courses catalog, sign-in, 404, blog and all content pages (`bz-pages.css` + `bz-shared.js` + `inc/bz-components.php`) (Step 7)**
+- `wp-content/themes/bice-lms` v1.3.0 — the custom BICE theme (red/white/black Stitch design system: Sora + Inter, #C8102E / #0A0A0A / #FFFFFF) **with the full 3D design system built in: 3D homepage (`front-page.php` + `template-parts/home/`) AND the same design on courses catalog, sign-in, 404, blog and all content pages (`bz-pages.css` + `bz-shared.js` + `inc/bz-components.php`) — plus dark-glass sticky navbar site-wide, no gap above the footer, and the Privacy Policy page auto-published by the theme (`inc/content-pages.php`, runs once on first load; footer link `/privacy-policy` works out of the box) (Step 7)**
 - `wp-content/plugins/bice-core` — custom engine: verified-payment enrolment, protected streaming, resource guard, certificates, audit trail, hardening
 - `wp-content/plugins/bice-firebase-auth` — custom Firebase authentication (JWT server verification, Google sign-in, user sync)
 - `wp-content/plugins/tutor` — Tutor LMS free 4.2.3 (GPL, bundled)
