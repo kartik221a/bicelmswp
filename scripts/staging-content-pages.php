@@ -14,7 +14,7 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+        exit;
 }
 
 /**
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ✏️ EDIT: company legal name / address if this policy should carry them.
  */
 function bice_privacy_policy_content() {
-	return <<<HTML
+        return <<<HTML
 <p>This policy explains what data the BICE learning platform (<strong>bice.annaadhya.com</strong>) collects, why we collect it, and the control you have over it. It applies to every visitor, student and instructor using the platform. <em>Last updated: December 16, 2026.</em></p>
 
 <h2>1. What we collect</h2>
@@ -77,37 +77,49 @@ HTML;
  * Seed / repair core content pages. Runs once (option-flag guarded).
  */
 function bice_seed_content_pages() {
-	if ( get_option( 'bice_pages_seeded_v1' ) ) {
-		return;
-	}
+        if ( get_option( 'bice_pages_seeded_v1' ) ) {
+                return;
+        }
 
-	// 1. Publish the real privacy policy at /privacy-policy.
-	$page = get_page_by_path( 'privacy-policy' );
-	$args = array(
-		'post_title'   => __( 'Privacy Policy', 'bice-lms' ),
-		'post_content' => bice_privacy_policy_content(),
-		'post_excerpt' => __( 'How BICE collects, uses and protects your data — in plain language.', 'bice-lms' ),
-		'post_type'    => 'page',
-		'post_status'  => 'publish',
-	);
-	if ( $page ) {
-		$args['ID'] = $page->ID;
-		wp_update_post( $args );
-		$page_id = $page->ID;
-	} else {
-		$args['post_name'] = 'privacy-policy';
-		$page_id           = wp_insert_post( $args );
-	}
-	if ( $page_id ) {
-		update_option( 'wp_page_for_privacy_policy', (int) $page_id );
-	}
+        try {
+                bice_seed_content_pages_run();
+                update_option( 'bice_pages_seeded_v1', 1 );
+        } catch ( Throwable $e ) {
+                // A seeding hiccup must never take the whole site down.
+                // The flag stays unset, so the next request retries.
+        }
+}
 
-	// 2. Retire the stray /privacy stub (outdated copy, wrong payment provider).
-	$stub = get_page_by_path( 'privacy' );
-	if ( $stub && (int) $stub->ID !== (int) $page_id ) {
-		wp_update_post( array( 'ID' => $stub->ID, 'post_status' => 'draft' ) );
-	}
+/**
+ * Actual seeding work — split out in v1.3.1 so a failure here is contained
+ * by bice_seed_content_pages() instead of crashing every page load.
+ */
+function bice_seed_content_pages_run() {
+        // 1. Publish the real privacy policy at /privacy-policy.
+        $page = get_page_by_path( 'privacy-policy' );
+        $args = array(
+                'post_title'   => __( 'Privacy Policy', 'bice-lms' ),
+                'post_content' => bice_privacy_policy_content(),
+                'post_excerpt' => __( 'How BICE collects, uses and protects your data — in plain language.', 'bice-lms' ),
+                'post_type'    => 'page',
+                'post_status'  => 'publish',
+        );
+        if ( $page ) {
+                $args['ID'] = $page->ID;
+                wp_update_post( $args );
+                $page_id = $page->ID;
+        } else {
+                $args['post_name'] = 'privacy-policy';
+                $page_id           = wp_insert_post( $args );
+        }
+        if ( $page_id ) {
+                update_option( 'wp_page_for_privacy_policy', (int) $page_id );
+        }
 
-	update_option( 'bice_pages_seeded_v1', 1 );
+        // 2. Retire the stray /privacy stub (outdated copy, wrong payment provider).
+        $stub = get_page_by_path( 'privacy' );
+        if ( $stub && (int) $stub->ID !== (int) $page_id ) {
+                wp_update_post( array( 'ID' => $stub->ID, 'post_status' => 'draft' ) );
+        }
 }
 add_action( 'init', 'bice_seed_content_pages', 20 );

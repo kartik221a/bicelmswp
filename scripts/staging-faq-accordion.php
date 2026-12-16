@@ -1,5 +1,7 @@
 <!-- ══════════════════════════════════════════════════════════════════
-  BICE COMPONENT 08 — FAQ ACCORDION  v2 (animated +/- toggle buttons)
+  BICE COMPONENT 08 — FAQ ACCORDION  v2.1 (animated +/- toggle buttons;
+  cache/defer-safe init — delegated clicks + DOMContentLoaded-safe arming
+  + watchdog, survives LiteSpeed JS optimization and stale/re-rendered DOM)
   Circular glass chip per question: flips 180° and morphs plus → minus,
   answer fades + slides open (grid-row animation, single-open, ARIA-wired).
   Paste into an Elementor "HTML" widget.
@@ -100,10 +102,39 @@
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.bz-faq').forEach(function (root) {
+
+  /* v2.1 — clicks use ONE delegated document listener, so the accordion
+     keeps working no matter when this script runs (cache plugins that
+     defer/combine JS, late DOM, or re-rendered markup). */
+  if (!document.bzFaqWired) {
+    document.bzFaqWired = true;
+    document.addEventListener('click', function (e) {
+      var el = e.target;
+      if (!el || !el.closest) return;
+      var btn = el.closest('.bz-faq__q');
+      var item = el.closest('.bz-faq__item');
+      var root = el.closest('.bz-faq');
+      if (!btn || !item || !root) return;
+      var items = root.querySelectorAll('.bz-faq__item');
+      var isOpen = item.classList.contains('bz-open');
+      items.forEach(function (other) {
+        other.classList.remove('bz-open');
+        var b = other.querySelector('.bz-faq__q');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('bz-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
+  /* Entrance: arm → reveal on scroll (IntersectionObserver), initialized
+     DOM-ready-safe with a watchdog so items can never stay invisible if
+     the observer is delayed, blocked, or unavailable. */
+  function bzFaqInit(root) {
     if (root.dataset.bzInit) return;
     root.dataset.bzInit = '1';
-
     if (reduce) { root.classList.add('bz-in'); return; }
     root.classList.add('bz-armed');
     if ('IntersectionObserver' in window) {
@@ -113,26 +144,26 @@
         });
       }, { threshold: 0.1 });
       io.observe(root);
-    } else { root.classList.add('bz-in'); }
+    } else {
+      root.classList.add('bz-in');
+    }
+    var ticks = 0;
+    var guard = setInterval(function () {
+      if (root.classList.contains('bz-in') || ++ticks > 75) { clearInterval(guard); return; }
+      var r = root.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        root.classList.add('bz-in');
+        clearInterval(guard);
+      }
+    }, 800);
+  }
 
-    /* Single-open accordion — class toggle drives the +/- chip animation */
-    var items = root.querySelectorAll('.bz-faq__item');
-    items.forEach(function (item) {
-      var btn = item.querySelector('.bz-faq__q');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var isOpen = item.classList.contains('bz-open');
-        items.forEach(function (other) {
-          other.classList.remove('bz-open');
-          var b = other.querySelector('.bz-faq__q');
-          if (b) b.setAttribute('aria-expanded', 'false');
-        });
-        if (!isOpen) {
-          item.classList.add('bz-open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.bz-faq').forEach(bzFaqInit);
     });
-  });
+  } else {
+    document.querySelectorAll('.bz-faq').forEach(bzFaqInit);
+  }
 })();
 </script>
