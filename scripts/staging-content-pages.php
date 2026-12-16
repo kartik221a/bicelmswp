@@ -123,3 +123,66 @@ function bice_seed_content_pages_run() {
         }
 }
 add_action( 'init', 'bice_seed_content_pages', 20 );
+
+/**
+ * FAQ page — force-render through the dedicated animated template.
+ *
+ * The DB ships the FAQ page (slug `faq`) with legacy static markup that
+ * has no behaviour. Rather than rewriting DB content, any page whose
+ * slug is `faq`/`faqs` is rendered through page-templates/page-faq.php,
+ * which carries the animated accordion (single-open, +/- chips). This
+ * keeps it a zero-manual-step fix and immune to DB content edits.
+ */
+function bice_is_faq_page() {
+        if ( ! is_page() ) {
+                return false;
+        }
+        $q = get_queried_object();
+        if ( ! $q || empty( $q->post_name ) ) {
+                return false;
+        }
+        $slug = (string) $q->post_name;
+        return ( 'faq' === $slug || 'faqs' === $slug );
+}
+
+function bice_faq_page_template( $template ) {
+        if ( bice_is_faq_page() ) {
+                $custom = locate_template( 'page-templates/page-faq.php' );
+                if ( $custom ) {
+                        return $custom;
+                }
+        }
+        return $template;
+}
+add_filter( 'template_include', 'bice_faq_page_template', 20 );
+
+/**
+ * Seed v2: make sure a published page exists at /faq (installs built
+ * without the DB dump still get the working FAQ page). One-time,
+ * flag-guarded; failure retries on the next request without fatals.
+ */
+function bice_seed_faq_page() {
+        if ( get_option( 'bice_pages_seeded_v2' ) ) {
+                return;
+        }
+        try {
+                $page = get_page_by_path( 'faq' );
+                if ( ! $page ) {
+                        wp_insert_post( array(
+                                'post_title'   => __( 'FAQ', 'bice-lms' ),
+                                'post_name'    => 'faq',
+                                'post_content' => '',
+                                'post_excerpt' => __( 'Payments, certificates, refunds, team training — the short version.', 'bice-lms' ),
+                                'post_status'  => 'publish',
+                                'post_type'    => 'page',
+                        ) );
+                } elseif ( 'publish' !== $page->post_status ) {
+                        wp_update_post( array( 'ID' => $page->ID, 'post_status' => 'publish' ) );
+                }
+                update_option( 'bice_pages_seeded_v2', 1 );
+        } catch ( Throwable $e ) {
+                // A seeding hiccup must never take the whole site down.
+                // The flag stays unset, so the next request retries.
+        }
+}
+add_action( 'init', 'bice_seed_faq_page', 20 );

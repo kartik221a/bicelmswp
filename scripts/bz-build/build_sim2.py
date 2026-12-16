@@ -285,4 +285,15 @@ privacy = (header('Privacy Policy')
     + '</div></div></section>' + FOOTER)
 open(f'{SIM}/privacy.html', 'w').write(privacy)
 
+# ---------- faq.html (component extracted verbatim from page-templates/page-faq.php) ----------
+tpl = open(f'{THEME}/page-templates/page-faq.php').read()
+comp = tpl.split('<!-- BZ-FAQ-COMPONENT-START -->')[1].split('<!-- BZ-FAQ-COMPONENT-END -->')[0]
+faq = (header('FAQ')
+    + hero('FAQ', 'FAQ', 'Your questions, <span class="bz-grad">answered</span>',
+           'Payments, certificates, refunds, team training — the short version.')
+    + '<section class="bzpg"><div class="bzpg__wrap"><div class="bzpg__card" data-bzr style="--d:1">'
+    + comp
+    + '</div></div></section>' + FOOTER)
+open(f'{SIM}/faq.html', 'w').write(faq)
+
 print('SIM2 built:', os.listdir(SIM))
