@@ -78,7 +78,20 @@ function bice_fa_send_verification_email( $id_token ) {
                 'continueUrl' => $continue,
         ) );
 
-        return ! is_wp_error( $result );
+        if ( is_wp_error( $result ) ) {
+                // Make failures visible (wp-admin → Settings → BICE Firebase Auth)
+                // so a silent mail outage can never disable the gate unnoticed.
+                update_option( 'bice_fa_last_mail_failure', array(
+                        'at'      => time(),
+                        'context' => 'verify_email',
+                        'code'    => $result->get_error_code(),
+                        'message' => $result->get_error_message(),
+                ), false );
+                return false;
+        }
+
+        delete_option( 'bice_fa_last_mail_failure' );
+        return true;
 }
 
 /**

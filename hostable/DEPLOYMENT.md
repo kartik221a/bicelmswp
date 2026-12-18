@@ -223,6 +223,7 @@ a paid CDN/Vimeo/Bunny-level service).
    keep working together.
 6. Optional hardening: enable **Email enumeration protection** (default on) and set an email-verification template under **Templates**.
 7. **Email verification is automatic (plugin v1.1.0+):** every email/password signup receives a "Verify your email" message from Firebase (sent by Firebase itself, from a `noreply@` address — tell students to check spam). Signing in with an unverified email returns a friendly notice **and re-sends the link**, so a lost email self-heals on the next sign-in attempt. Google sign-ins carry a verified address and skip the gate. After clicking the email's "Continue" button the student lands back on `/sign-in/`.
+8. **Confirming the deployed plugin version (v1.1.1+):** view the source of `/sign-in/` (Ctrl+U) and look for the `<!-- BICE Firebase Auth v... -->` comment — that is the version actually running on the server. The same version is shown under **wp-admin → Settings → BICE Firebase Auth**. If a mail outage ever disables the verification gate (safety fallback admits students without verification), that settings page shows a warning with the exact Firebase error; the notice clears itself on the next successful send.
 
 ---
 
@@ -255,6 +256,7 @@ a paid CDN/Vimeo/Bunny-level service).
 | Videos 403 for enrolled students | WordPress → Settings → BICE LMS shows the status panel; if rewrites were lost, Settings → Permalinks → Save; confirm `wp-content/bice-secure-media/.htaccess` exists. |
 | Firebase login "Firebase is not configured" | `BICE_FIREBASE_API_KEY`/`PROJECT_ID` empty in wp-config.php. |
 | "Please verify your email before signing in" at login | Expected for unverified email/password accounts. The verification link was (re-)sent automatically — check inbox AND spam; then sign in again. |
+| Updated the site but behavior/versions look old | Hostinger's extractor SKIPS files that already exist — an over-extract keeps the old plugin. Delete the folder first (`wp-content/plugins/bice-firebase-auth` for auth updates, `wp-content/themes/bice-lms` for theme updates), then extract. Verify with the version comment in the `/sign-in/` page source. |
 | Cashfree payment completes but no enrolment | Cashfree webhook/notify URL wrong, or order stuck at `pending`. WooCommerce → Orders → check the order; run **Settings → BICE LMS → Repair enrolments** (idempotent). |
 | Emails not arriving | Install WP Mail SMTP (Hostinger SMTP: `smtp.hostinger.com`, port 465). |
 | Admin bar/dashboard slow on shared hosting | Enable LiteSpeed Cache object cache; the platform needs ≥256 MB PHP memory (wp-config sets 512M). |
@@ -266,7 +268,7 @@ a paid CDN/Vimeo/Bunny-level service).
 - WordPress 6.x core (vanilla, no jailbreak edits)
 - `wp-content/themes/bice-lms` v1.4.0 — the custom BICE theme (red/white/black Stitch design system: Sora + Inter, #C8102E / #0A0A0A / #FFFFFF) **with the full 3D design system built in: 3D homepage (`front-page.php` + `template-parts/home/`) AND the same design on courses catalog, sign-in, 404, blog and all content pages (`bz-pages.css` + `bz-shared.js` + `inc/bz-components.php`) — plus dark-glass sticky navbar site-wide, no gap above the footer, and the Privacy Policy page auto-published by the theme (`inc/content-pages.php`, runs once on first load; footer link `/privacy-policy` works out of the box), and the FAQ page force-rendered through a dedicated animated accordion template (`page-templates/page-faq.php` auto-applied to `/faq` — single-open, +/- chips, ignores the legacy DB markup) (Step 7)**
 - `wp-content/plugins/bice-core` — custom engine: verified-payment enrolment, protected streaming, resource guard, certificates, audit trail, hardening
-- `wp-content/plugins/bice-firebase-auth` v1.1.0 — custom Firebase authentication (JWT server verification, Google sign-in, user sync, email-verification gate with auto-resend for email/password signups)
+- `wp-content/plugins/bice-firebase-auth` v1.1.1 — custom Firebase authentication (JWT server verification, Google sign-in, user sync, email-verification gate with auto-resend for email/password signups, version fingerprint + mail-failure visibility in wp-admin)
 - `wp-content/plugins/tutor` — Tutor LMS free 4.2.3 (GPL, bundled)
 - `wp-content/plugins/woocommerce` — WooCommerce 11.3.1 (GPL, bundled)
 - `wp-content/plugins/cashfree` — Cashfree Payments 4.8.1 (GPLv3, bundled)

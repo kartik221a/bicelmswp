@@ -3,7 +3,7 @@
  * Plugin Name: BICE Firebase Auth
  * Plugin URI: https://github.com/kartik221a/bicelmswp
  * Description: Firebase Authentication for the BICE LMS WordPress theme. Email/password + Google sign-in via Firebase, automatic WordPress user sync, password reset. Pairs with the BICE LMS theme auth page.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: BICE Web
  * License: GPL v2 or later
  * Text Domain: bice-firebase-auth
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         exit;
 }
 
-define( 'BICE_FA_VERSION', '1.1.0' );
+define( 'BICE_FA_VERSION', '1.1.1' );
 define( 'BICE_FA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BICE_FA_URL', plugin_dir_url( __FILE__ ) );
 
@@ -69,6 +69,13 @@ function bice_firebase_auth_assets() {
         }
         wp_enqueue_style( 'bice-fa-auth', BICE_FA_URL . 'assets/auth.css', array(), BICE_FA_VERSION );
         wp_enqueue_script( 'bice-fa-auth', BICE_FA_URL . 'assets/auth.js', array(), BICE_FA_VERSION, true );
+
+        // Deploy fingerprint: view-source on the auth page shows the LIVE plugin
+        // version in one glance (Hostinger's extractor skips existing files, so
+        // an over-extract can silently keep the old plugin — this makes it visible).
+        add_action( 'wp_head', function () {
+                echo '<!-- BICE Firebase Auth v' . esc_html( BICE_FA_VERSION ) . " -->\n";
+        }, 99 );
 
         $config   = bice_firebase_auth_config();
         $dash_url = function_exists( 'tutor_utils' ) ? tutor_utils()->tutor_dashboard_url() : home_url( '/dashboard' );
